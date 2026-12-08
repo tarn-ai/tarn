@@ -32,3 +32,8 @@ A free, Apache 2.0, self-hosted, agentic-first **control plane for data work**: 
 - **Adapters**: one contract per backend (connect with short-lived creds, execute returning Arrow, branch/merge, estimate cost, report lineage, provision compute). Prefer protocols over products: Spark Connect, ADBC.
 
 Roadmap phases 0–4 each end at a gate; don't build later-phase pieces (e.g. data adapters in Phase 1) ahead of their gate. Unresolved choices (Orca confirmation, Temporal vs DBOS, Cedar vs OPA, Snowflake vs BigQuery) are listed under "Open decisions" in `architecture.md`; don't treat either option as settled.
+
+## Git workflow
+
+- Never commit to `main`. Work on a feature branch; if the current branch's PR is already merged, start a new branch from the latest `origin/main`.
+- After every commit, push the branch. If the branch has no open PR, open one against `main` with `gh pr create`. If it already has one, the push updates it.
