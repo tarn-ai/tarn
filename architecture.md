@@ -49,7 +49,7 @@ We build the ADE, the control plane and the adapters. Models, external agents an
 
 | Area | Approach | Our part |
 | --- | --- | --- |
-| ADE (desktop/web) | Build, on a fork of T3 Code | Data-specific views, review and approvals |
+| ADE (desktop/web) | Build, on a fork of Orca (T3 Code as fallback) | Data-specific views, review and approvals |
 | Agent runtime and bots | Build, on existing parts | Data bots, harness, sandbox orchestration |
 | Guardrails | Build | All of it: branching, policy, budgets, audit |
 | Context layer | Build the tools, reuse the plumbing | MCP tools and context assembly |
@@ -61,7 +61,7 @@ We build the ADE, the control plane and the adapters. Models, external agents an
 
 ## ADE (agentic development environment)
 
-The ADE starts as a fork of T3 Code (MIT; the T3 name and logos are reserved, so we rebrand). Its server-plus-clients design matches our control plane, and it already provides agent sessions, ACP hosting, threads and diff review. We keep those and add the data-specific layer.
+The ADE starts as a fork of [Orca](https://github.com/stablyai/orca) (MIT), rebranded, with T3 Code as the fallback if the Phase 0 spike fails. Orca already provides agent sessions (terminal, ACP and chat), workspaces with git worktrees or plain folders, diff review, a web build and a versioned plugin API. Tarn's data-specific layer ships as a bundled Orca plugin, so the fork stays close to upstream. A Tarn thread is an Orca workspace underneath.
 
 Core concepts:
 
@@ -74,14 +74,14 @@ Views to add: notebook panel, SQL editor, catalog browser, lineage graph, jobs a
 
 | Concern | Technology |
 | --- | --- |
-| Shell | Electron + React + TypeScript (forked from T3 Code); same React app serves web |
+| Shell | Electron + React + TypeScript (forked from Orca); same React app serves web |
 | Code and SQL editing | Monaco |
 | Notebook execution | Jupyter kernel protocol via jupyter-server |
 | Result tables | Glide Data Grid |
 | Charts | Vega-Lite |
 | Lineage and pipeline graphs | React Flow |
 
-Before committing to the fork, spike T3 Code and Orca for one week each: code quality, how tightly they are tied to git, and how fast upstream moves. Decide early whether to diverge permanently or contribute a plugin layer upstream.
+Before committing to the fork, spike Orca; spike T3 Code only if Orca fails. Stance: fork for brand and distribution, keep Tarn code in a plugin, and propose plugin API gaps upstream. See [`docs/plans/phase-0.md`](docs/plans/phase-0.md).
 
 ## Control plane server
 
@@ -256,12 +256,12 @@ The platform ships in five phases. Each phase ends at a gate that must pass befo
 
 ```mermaid
 flowchart TB
-  p0["Phase 0 · Foundations<br/>Fork and rebrand the ADE, public Apache 2.0 repo"]
+  p0["Phase 0 · Foundations<br/>Pick and fork the ADE, prove a Tarn extension layer on it"]
   p1["Phase 1 · Agentic ADE (standalone)<br/>Threads, notebooks and SQL, bring-your-own-model runtime, ACP agents; no data connections yet"]
   p2["Phase 2 · First connections and team control plane<br/>Databricks and Spark Connect adapters, server, scheduler, guardrails, data-diff review, approvals"]
   p3["Phase 3 · Migration and breadth<br/>Migration bot, move-this-job with cost comparison, warehouse adapter, pipelines and dbt"]
   p4["Phase 4 · Managed offering and enterprise<br/>Managed control plane in the customer's cloud, SCIM, compliance reporting, support SLAs"]
-  p0 -- "Gate: forked ADE runs an agent session with a user's own model" --> p1
+  p0 -- "Gate: extension layer works and survives an upstream merge" --> p1
   p1 -- "Gate: threads run with own models and external agents; design partners use it daily" --> p2
   p2 -- "Gate: scheduled production jobs with approvals; one job runs off Databricks" --> p3
   p3 -- "Gate: one full workspace migration with validated outputs" --> p4
@@ -269,12 +269,13 @@ flowchart TB
 
 ### Phase 0: Foundations
 
-Settles the base so later phases build on fixed decisions.
+Proves Tarn can be built on a forked ADE without fighting it. Detailed plan: [`docs/plans/phase-0.md`](docs/plans/phase-0.md).
 
-- One-week spikes on T3 Code and Orca; fork the winner and rebrand it.
+- Spike Orca (T3 Code as fallback); fork it from a stable release tag and rebrand it.
+- A Tarn extension layer kept apart from upstream code: per-thread data metadata (data branch, budget), one stub data panel, one server endpoint.
 - Public repo under Apache 2.0 with the no-relicense commitment and a contribution guide.
 
-**Gate:** the forked ADE runs one agent session with a user's own model.
+**Gate:** the extension layer works in the rebranded fork and survives one upstream merge with small, contained conflicts.
 
 ### Phase 1: Agentic ADE (standalone)
 
@@ -327,8 +328,8 @@ Revenue starts, without removing anything from the open-source product.
 
 ## Open decisions and risks
 
-- [ ] Fork T3 Code or Orca? Decide after a one-week spike on each.
-- [ ] Diverge from upstream permanently, or contribute a plugin layer and stay compatible?
+- [ ] Confirm Orca as the ADE base (T3 Code fallback) after the Phase 0 spike.
+- [x] Diverge from upstream permanently, or contribute a plugin layer and stay compatible? Decided: fork for brand, Tarn code as a bundled plugin, plugin API gaps proposed upstream.
 - [ ] Temporal or DBOS for durable execution (operational weight vs. Postgres-only)?
 - [ ] Cedar or OPA for policy?
 - [ ] Which warehouse is the third adapter: Snowflake or BigQuery?
