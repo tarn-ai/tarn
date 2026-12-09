@@ -1,3 +1,4 @@
+import { TARN_ORCA_CATALOGS_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import {
   findKilledPlugin,
   isPluginKillListTooFarInFuture,
@@ -37,7 +38,9 @@ export class PluginKillListService {
     fetcher?: PluginKillListFetcher
   }) {
     this.store = options.store ?? new PluginKillListStore(options.pluginsDataDir)
-    this.fetcher = options.fetcher ?? (() => fetchPluginKillList())
+    this.fetcher =
+      options.fetcher ??
+      (TARN_ORCA_CATALOGS_ENABLED ? () => fetchPluginKillList() : async () => emptyKillList())
   }
 
   async initialize(): Promise<void> {
