@@ -73,8 +73,8 @@ Each item links its evidence when checked.
 9. **Thread metadata** (R3). Done. Keyed by the workspace ID that `workspace.list`, `readContext` and `workspace.removed` share (`identity:<key>` for worktrees). Validated on write; deleted on `workspace.removed`; orphans swept on activation.
 10. **Data panel** (R4). Done. Asks the worker for the focused thread (`thread.current`), then reads and writes metadata. Labelled as a Phase 0 preview.
 11. **Worker seam** (R5). Done. The worker calls `<server>/health`; the server URL is a plugin setting (http/https only, no credentials), checked from the panel.
-12. **Propose hook points upstream:** one issue per plugin API gap.
-13. **Update `CLAUDE.md`:** build/lint/test commands, `tarn/` vs upstream rules.
+12. **Propose hook points upstream.** Drafted in `tarn/docs/upstream-proposals.md` (P1–P5, covering every hook point except Tarn-specific ones). Filing waits for the maintainer's OK.
+13. **Update `CLAUDE.md`.** Done: Tarn commands, layout, DCO.
 14. **Merge drill** (R6) on the next stable release tag.
 15. **Release:** final app ID, tag `v0.0.1`, unsigned builds, repo public.
 
@@ -90,7 +90,7 @@ Each item links its evidence when checked.
 
 1. R1–R7 checked with evidence links.
 2. After the R6 merge: CI green, E2E passes unchanged.
-3. `git diff vendor/orca --stat -- ':!tarn' ':!CLAUDE.md'` lists only hook points in `tarn/docs/upstream-sync.md` (plus `LICENSE`, `NOTICE`, `CONTRIBUTING.md`, README and brand assets).
+3. Every change outside `tarn/` is a listed hook point or Tarn-owned file: `node tarn/scripts/check-hook-points.mjs`, also a CI job in `.github/workflows/tarn.yml`. Passing as of 2026-12-08 (31 files).
 4. Egress check: run a full session (thread, agent, Data panel) while capturing traffic; no request reaches any orca.dev or other Orca-run host.
 5. Fresh clone on a clean machine: README steps → app runs → Data panel works.
 6. Set status **Done** here; tick the Phase 0 gate in `architecture.md`.

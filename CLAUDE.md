@@ -14,7 +14,9 @@ This repo is a fork of [Orca](https://github.com/stablyai/orca) (MIT) plus Tarn'
   - `tarn/docs/adr/<nnnn>-<slug>.md`: architecture decision records, one decision each, with the evidence behind it.
   - `tarn/docs/plans/phase-<n>.md`: the execution plan for one roadmap phase: exit requirements (the gate checklist), steps, testing and sign-off. `tarn/architecture.md` stays the source of truth; keep the plan consistent with it.
   - `tarn/docs/upstream-sync.md`: how to take an Orca release, and the hook-point list.
-  - `tarn/plugin/` (Phase 0 step 8): the bundled Tarn plugin.
+  - `tarn/plugin/`: the bundled Tarn plugin (`tarn-ai.tarn`). `tarn/tests/`: Tarn's unit tests. `tarn/e2e/`: the e2e runner. `tarn/scripts/`, `tarn/build/`: packaging, bundling, licence scan, builder overlay.
+  - `tarn/docs/upstream-proposals.md`: drafts of the Orca issues that would retire hook points. Filing one posts publicly, so ask first.
+- Tarn-owned files outside `tarn/` (`src/shared/tarn/`, `.github/README.md`, `NOTICE`, `.github/workflows/tarn.yml`) are listed in `upstream-sync.md`.
 
 ## Commands (Orca's toolchain)
 
@@ -27,7 +29,20 @@ pnpm check:changed                       # format, lint, typecheck and affected 
 pnpm test <file.test.ts> --maxWorkers=2  # one test file
 ```
 
-Always launch apps and tests with `ORCA_BACKGROUND_LAUNCH=1`. Tarn plugin commands get added here in step 8.
+Always launch apps and tests with `ORCA_BACKGROUND_LAUNCH=1`.
+
+Tarn commands:
+
+```bash
+node tarn/scripts/bundle-plugin.mjs        # after any change in tarn/plugin/: refresh the bundled copy (hook point 13)
+pnpm test tarn/tests --maxWorkers=2        # Tarn's unit tests (also run in Orca's unit shards)
+node tarn/e2e/run-thread-metadata.mjs      # e2e: real dev app, throwaway profile (needs a desktop session)
+node config/scripts/development/launch/orca-dev.mjs plugin check tarn/plugin   # validate manifest, render the panel
+node tarn/scripts/license-scan.mjs         # licence scan (--strict before a release)
+node tarn/scripts/package.mjs [--dist]     # unsigned Tarn package for this OS
+```
+
+Commits need a DCO sign-off (`git commit -s`); `.github/workflows/tarn.yml` checks it.
 
 Research and reports cite sources inline as markdown links next to the claim, and flag unverified or conflicting figures rather than smoothing them over. Keep that convention.
 
