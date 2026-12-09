@@ -36,7 +36,11 @@ for (const [licence, packages] of Object.entries(byLicence)) {
     if (FORBIDDEN.test(licence) && !permissiveChoice) {
       problems.push(`${pkg.name}: ${licence} is not allowed`)
     } else if (NEEDS_REVIEW.test(licence) && !permissiveChoice) {
-      const entry = review[pkg.name]
+      const entry =
+        review[pkg.name] ??
+        Object.entries(review).find(
+          ([key]) => key.endsWith('*') && pkg.name.startsWith(key.slice(0, -1))
+        )?.[1]
       if (!entry) {
         problems.push(`${pkg.name}: ${licence} needs a decision in tarn/license-review.json`)
       } else if (strict && entry.status !== 'accepted') {
