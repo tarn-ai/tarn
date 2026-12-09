@@ -14,16 +14,25 @@ const root = resolve(import.meta.dirname, '../..')
 const review = JSON.parse(readFileSync(resolve(root, 'tarn/license-review.json'), 'utf8')).packages
 const strict = process.argv.includes('--strict')
 
-const raw = execFileSync(
-  process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
-  ['licenses', 'list', '--json'],
-  {
-    cwd: root,
-    encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024
+// Every pnpm project whose code ships in the desktop app: the root, and the mobile web client
+// Orca's build bundles. cloud/, docs/site/ and config/audit-tools/ don't ship.
+const SHIPPED_PROJECTS = ['.', 'mobile']
+
+function listLicences(dir) {
+  const raw = execFileSync(
+    process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
+    ['licenses', 'list', '--json'],
+    { cwd: resolve(root, dir), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }
+  )
+  return JSON.parse(raw)
+}
+
+const byLicence = {}
+for (const dir of SHIPPED_PROJECTS) {
+  for (const [licence, packages] of Object.entries(listLicences(dir))) {
+    byLicence[licence] = [...(byLicence[licence] ?? []), ...packages]
   }
-)
-const byLicence = JSON.parse(raw)
+}
 
 const problems = []
 const reviewed = []
@@ -36,7 +45,11 @@ for (const [licence, packages] of Object.entries(byLicence)) {
     if (FORBIDDEN.test(licence) && !permissiveChoice) {
       problems.push(`${pkg.name}: ${licence} is not allowed`)
     } else if (NEEDS_REVIEW.test(licence) && !permissiveChoice) {
-      const entry = review[pkg.name]
+      const entry =
+        review[pkg.name] ??
+        Object.entries(review).find(
+          ([key]) => key.endsWith('*') && pkg.name.startsWith(key.slice(0, -1))
+        )?.[1]
       if (!entry) {
         problems.push(`${pkg.name}: ${licence} needs a decision in tarn/license-review.json`)
       } else if (strict && entry.status !== 'accepted') {

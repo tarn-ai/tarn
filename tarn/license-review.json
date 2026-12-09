@@ -1,5 +1,5 @@
 {
-  "$comment": "Dependencies whose licence needs a human decision before Tarn ships them. tarn/scripts/license-scan.mjs fails on any such package missing here. status: accepted | open.",
+  "$comment": "Dependencies whose licence needs a human decision before Tarn ships them. tarn/scripts/license-scan.mjs fails on any such package missing here. status: accepted | open. A key ending in * matches every package name with that prefix.",
   "packages": {
     "heic-to": {
       "license": "LGPL-3.0",
@@ -16,10 +16,10 @@
       "status": "accepted",
       "note": "Build tool only; not shipped."
     },
-    "lightningcss-darwin-arm64": {
+    "lightningcss-*": {
       "license": "MPL-2.0",
       "status": "accepted",
-      "note": "Build tool only; not shipped."
+      "note": "Platform binaries of lightningcss; build tool only, not shipped."
     },
     "@stablyai/playwright": {
       "license": "Unknown",
