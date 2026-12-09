@@ -16,28 +16,29 @@ Tooling worked out of the box: `pnpm install --frozen-lockfile` took 18 s, and `
 
 ## Fallback criteria
 
-| Criterion | Result | Evidence |
-| --- | --- | --- |
+| Criterion                                                                                 | Result                     | Evidence                                                                                                                                                                                                                                  |
+| ----------------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A workspace carries Tarn metadata through the plugin plus at most a couple of hook points | **Pass, zero hook points** | `meta.set`/`meta.get` keyed by workspace ID in plugin storage (`<userData>/plugins-data/<plugin-key>/storage.json`). Values survived a full app restart. Startup orphan sweep removed a fake key (`sweep: 1 live workspaces, removed 1`). |
-| A plugin can add a panel | **Pass** | Right-sidebar "Data" panel rendered the focused thread's ID, data branch and budget after restart (`orca plugin shot`). |
-| The plugin worker can make outbound HTTP calls | **Pass** | Worker `fetch('http://127.0.0.1:8765/ping')` returned 200 from a local stub. The worker is a plain Node `fork` with a scrubbed environment and no network sandbox (`src/main/plugins/workers/parent-process/plugin-host-process.ts`). |
+| A plugin can add a panel                                                                  | **Pass**                   | Right-sidebar "Data" panel rendered the focused thread's ID, data branch and budget after restart (`orca plugin shot`).                                                                                                                   |
+| The plugin worker can make outbound HTTP calls                                            | **Pass**                   | Worker `fetch('http://127.0.0.1:8765/ping')` returned 200 from a local stub. The worker is a plain Node `fork` with a scrubbed environment and no network sandbox (`src/main/plugins/workers/parent-process/plugin-host-process.ts`).     |
 
 ## Spike answers
 
-1. **Bundling a plugin.** Orca installs bundled plugins at startup from `resources/plugins/launch/bundled-plugins.json`, pinned by content hash (`src/main/plugins/bootstrap/plugin-bundled-bootstrap.ts`). The index only accepts the official publisher `stablyai` (`OFFICIAL_PLUGIN_PUBLISHER` in `src/shared/plugins/catalog/plugin-marketplace.ts`). **Hook point 1:** let bundled plugins use a fork-defined publisher (`tarn-ai`). Upstream proposal: a configurable bundled-publisher allowlist.
+1. **Bundling a plugin.** Orca installs bundled plugins at startup from `resources/plugins/launch/bundled-plugins.json`, pinned by content hash (`src/main/plugins/bootstrap/plugin-bundled-bootstrap.ts`). The index only accepts the official publisher `stablyai` (`OFFICIAL_PLUGIN_PUBLISHER` in `src/shared/plugins/catalog/plugin-marketplace.ts`). **Planned hook point A:** let bundled plugins use a fork-defined publisher (`tarn-ai`). Upstream proposal: a configurable bundled-publisher allowlist.
 2. **Worker network.** Unrestricted outbound HTTP (see above).
 3. **Plugin storage.** One JSON file per plugin under the profile's `plugins-data/`. It survives restarts; the profile folder persists across upgrades. Workspace IDs from `workspace.readContext` (worker) match `workspace.list` IDs.
 4. **Turning off phone-home.**
 
-   | Item | Default in a non-official build | Action |
-   | --- | --- | --- |
-   | PostHog telemetry | Off: the write key is injected only by Orca's release CI; otherwise compiled to `null` (`electron.vite.config.ts`) | None. Also honours `DO_NOT_TRACK` and `ORCA_TELEMETRY_DISABLED`. |
-   | Crash reporting | Local only: Crashpad runs with `uploadToServer: false` | None |
-   | Diagnostics upload | Off unless `ORCA_DIAGNOSTICS_TOKEN_URL` is set at build or run time | None |
-   | Auto-updater | Off in dev; **on in packaged builds**, feed from Orca's GitHub releases | **Hook point 2:** disable, later point at Tarn releases |
-   | Bots, cloud VMs, accounts, relay, plugin catalogs | Not contacted at startup in the egress capture | Hide their entry points; exact switches found in step 5 |
+   | Item                                              | Default in a non-official build                                                                                    | Action                                                           |
+   | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+   | PostHog telemetry                                 | Off: the write key is injected only by Orca's release CI; otherwise compiled to `null` (`electron.vite.config.ts`) | None. Also honours `DO_NOT_TRACK` and `ORCA_TELEMETRY_DISABLED`. |
+   | Crash reporting                                   | Local only: Crashpad runs with `uploadToServer: false`                                                             | None                                                             |
+   | Diagnostics upload                                | Off unless `ORCA_DIAGNOSTICS_TOKEN_URL` is set at build or run time                                                | None                                                             |
+   | Auto-updater                                      | Off in dev; **on in packaged builds**, feed from Orca's GitHub releases                                            | **Planned hook point B:** disable, later point at Tarn releases  |
+   | Bots, cloud VMs, accounts, relay, plugin catalogs | Not contacted at startup in the egress capture                                                                     | Hide their entry points; exact switches found in step 5          |
 
    Egress capture (90 s after launch, `lsof`): no connection to `orca.dev` (Cloudflare) or any Orca-run host. Two outbound connections, both from dev-mode or agent tooling: the npm registry (agent-CLI version checks in `src/main/agent-cli-update/`, plus the dev-only React Grab version check) and one Vercel-hosted address not attributed. The packaged-build egress check (verification step 4) must confirm these.
+
 5. **CI workflows.** 58 workflows; 17 use repository secrets (release, signing, mirrors, docs deploy, bots). The other 41, including `pr.yml`, `unit-tests.yml` and `e2e.yml`, need no secrets.
 6. **Upstream churn.** Very high: about 18.8k commits and 94 stable tags in the 90 days before `v1.4.299`. Hot files: `package.json` (241 commits), `config/electron-builder.config.cjs` (133), `electron.vite.config.ts` (55). The hook-point files are cool: `plugin-marketplace.ts` (6), `plugin-bundled-bootstrap.ts` (2), `updater-setup.ts` (12).
 
@@ -49,9 +50,11 @@ Tooling worked out of the box: `pnpm install --frozen-lockfile` took 18 s, and `
 - **Merge cadence is a policy choice.** Orca tags a stable release about daily; `tarn/docs/upstream-sync.md` sets which tags we take.
 - **Phase 2 guardrail risk stands.** `agent.tool.before` blocks only for Claude Code, so Phase 2 guardrails cannot rely on it for other agents.
 
-## Hook points so far
+## Planned hook points
 
-| # | File | Change | Upstream proposal |
-| --- | --- | --- | --- |
-| 1 | `src/shared/plugins/catalog/plugin-marketplace.ts` | Allow publisher `tarn-ai` for bundled plugins | Configurable bundled-publisher allowlist |
-| 2 | `src/main/updater/lifecycle/updater-setup.ts` | Disable the updater in Tarn builds | Build-time switch to disable the updater |
+The live, numbered list is in [`upstream-sync.md`](../upstream-sync.md#hook-points).
+
+| #   | File                                               | Change                                        | Upstream proposal                        |
+| --- | -------------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
+| A   | `src/shared/plugins/catalog/plugin-marketplace.ts` | Allow publisher `tarn-ai` for bundled plugins | Configurable bundled-publisher allowlist |
+| B   | `src/main/updater/lifecycle/updater-setup.ts`      | Disable the updater in Tarn builds            | Build-time switch to disable the updater |
