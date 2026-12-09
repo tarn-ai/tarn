@@ -1,73 +1,42 @@
-# Contributing to Orca
+# Contributing to Tarn
 
-Thanks for contributing to Orca.
+Thanks for helping. Tarn is an unofficial fork of [Orca](https://github.com/stablyai/orca); please read this before opening a pull request.
 
-Found a security vulnerability? Do not open a public issue or PR; report it privately as described in [`SECURITY.md`](https://github.com/stablyai/orca/blob/main/.github/SECURITY.md).
+Found a security vulnerability? Don't open a public issue or PR; report it privately as described in [`SECURITY.md`](SECURITY.md).
 
-## Local Setup
+## Licence and sign-off (DCO)
 
-Install Node 24, the pnpm version in `packageManager` in [`package.json`](https://github.com/stablyai/orca/blob/main/package.json), and the Bun version in [`config/.bun-version`](https://github.com/stablyai/orca/blob/main/config/.bun-version). `pnpm install` compiles native modules, so you also need a C++ toolchain and Python 3 (Xcode Command Line Tools on macOS, Visual Studio Build Tools on Windows, `build-essential` and Electron's libraries on Linux).
+- Tarn's own code is [Apache 2.0](../LICENSE). Orca's code keeps its MIT licence ([`NOTICE`](../NOTICE)).
+- **No relicensing.** Tarn will stay Apache 2.0. There is no CLA: you keep the copyright to your contribution, so nobody can later relicense the project without every contributor's consent.
+- Every commit must carry a [Developer Certificate of Origin](https://developercertificate.org/) sign-off, certifying you have the right to submit it under the project's licence. Add it with `git commit -s`, which appends:
 
-```bash
-pnpm install
-pnpm -C mobile install --frozen-lockfile   # mobile/ has its own lockfile; build and lint need it
-pnpm dev
-```
+  ```
+  Signed-off-by: Your Name <you@example.com>
+  ```
 
-`pnpm dev` in a linked Git worktree uses its own profile and ports, so instances in different worktrees run side by side.
+  CI rejects pull requests with unsigned commits. To fix a branch: `git rebase --signoff main`, then force-push.
 
-See [`docs/development.md`](https://github.com/stablyai/orca/blob/main/docs/development.md) for per-OS packages, Corepack and Windows notes, dev profiles and seeding, cross-architecture and Linux (Docker) builds, and troubleshooting.
+## Where your change goes
 
-## Branch Naming
+- **Tarn's code** lives in `tarn/` (plus a few Tarn-owned files listed in [`tarn/docs/upstream-sync.md`](../tarn/docs/upstream-sync.md)). Most changes belong here, usually in the bundled plugin.
+- **Orca's code** is everything else. Change it only at a hook point: the smallest edit that lets Tarn's code plug in, listed in `tarn/docs/upstream-sync.md` in the same PR. Bug fixes that aren't Tarn-specific should go to [Orca](https://github.com/stablyai/orca) first; we pick them up on the next sync.
+- Orca's code follows Orca's conventions in [`AGENTS.md`](../AGENTS.md).
+- Product and architecture decisions are in [`tarn/architecture.md`](../tarn/architecture.md) and [`tarn/docs/adr/`](../tarn/docs/adr/). Bigger changes start with an issue or ADR.
 
-Use a clear, descriptive branch name that reflects the change, such as `fix/ctrl-backspace-delete-word`, `feat/shift-enter-newline`, or `chore/update-contributor-guide`. Avoid vague names like `test`, `misc`, or `changes`.
+## Setup and checks
 
-## Code Guidelines
-
-- Keep changes scoped to a clear user-facing improvement, bug fix, or refactor.
-- Orca targets macOS, Linux, and Windows. Guard platform-specific code with runtime checks, use `CmdOrCtrl` in Electron menu accelerators, show `⌘`/`⇧` labels on macOS and `Ctrl+`/`Shift+` elsewhere, and build paths with `path.join`. See [cross-platform support](https://github.com/stablyai/orca/blob/main/docs/agents-md-refs/cross-platform-support.md).
-- Orca must work against local repositories, remote servers, and SSH worktrees. Do not assume a process, file, credential, shell, or network path exists only on the local machine.
-- Keep generic behavior provider-neutral across CLI agents, integrations, and git providers; guard integration-specific logic behind explicit checks.
-- Follow existing architecture, avoid unnecessary work in hot paths, clean up owned resources, and use concrete module names.
-- For UI work, follow [`docs/STYLEGUIDE.md`](https://github.com/stablyai/orca/blob/main/docs/STYLEGUIDE.md) and verify behavior across platforms, light/dark mode, and SSH latency.
-
-### Type Declarations: Prefer `.ts` Over `.d.ts`
-
-Put project-owned types in `.ts` files. `.d.ts` is reserved for ambient shims (e.g., `env.d.ts`). `skipLibCheck: true` applies to our own `.d.ts` files too, so an unresolved type reference there silently becomes `any`. CI enforces this for `src/preload/` and `src/shared/`.
-
-## Checks Before Opening a PR
-
-Run the same checks CI runs, after the `mobile/` install above:
+Node 24, the pnpm version in `package.json` (`packageManager`) and Bun from `config/.bun-version`. `pnpm install` compiles native modules, so you need a C++ toolchain and Python 3.
 
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+pnpm install --frozen-lockfile
+pnpm -C mobile install --frozen-lockfile   # Orca's build bundles its mobile web client
+pnpm dev                                   # run the app
+pnpm check:changed                         # format, lint, typecheck, affected tests
+node tarn/scripts/license-scan.mjs         # licence scan
 ```
 
-For faster repeat typechecks use `pnpm tc` (or `pnpm tc:node`, `pnpm tc:web`, `pnpm tc:cli`); run `pnpm tc:node` after editing shared tests.
+## Pull requests
 
-Tests are the exception: add one only for logic where a silent regression is costly (parsers, security boundaries, data integrity, concurrency invariants), never for UI behavior or wiring; see [test anti-patterns](https://github.com/stablyai/orca/blob/main/docs/agents-md-refs/test-antipatterns.md). If your change affects UI or interaction behavior, verify it on the platforms it could impact.
-
-### Targeting Local Tests
-
-Use `pnpm test`, not raw `vitest`: only it keeps the transform cache that makes repeat runs fast.
-
-```bash
-pnpm test src/shared/automations/scheduling/automation-cron-input-validation.test.ts --maxWorkers=2
-pnpm test:changed src/main/runtime --maxWorkers=2   # staged, unstaged, and untracked changes
-pnpm test --changed=origin/main --maxWorkers=2      # also commits since the merge base
-```
-
-Affected tests follow Vitest's static import graph, so run suites explicitly for dynamic imports, fixtures, or subprocess inputs. Local affected tests do not replace CI. If a file passes alone but fails after others, add `// @orca-isolated-worker` to it.
-
-## Pull Requests
-
-Fill in every section of [`.github/pull_request_template.md`](https://github.com/stablyai/orca/blob/main/.github/pull_request_template.md): an ELI5, what changed and why, a linked issue (required for outside contributors), a before and after (screenshots or videos) for any UI or behavior change (only if there is truly no visual or interaction change, write exactly `N/A` and briefly say why), how you tested it, the risk, its performance impact (one line such as `None, because …` is fine when nothing gets slower or heavier), and under Review a short summary from your AI coding agent covering cross-platform, SSH/remote, agent and integration compatibility, performance, UI quality, and security. Keep each PR small and focused on one topic.
-
-Version bumps, tags, and releases are maintainer-managed. Do not include release version changes unless a maintainer asks. Maintainers cut releases with the [Cut Release](https://github.com/stablyai/orca/actions/workflows/release-cut.yml) workflow.
-
-## Getting Help
-
-Ask questions on [Discord](https://discord.gg/fzjDKHxv8Q), or open an [issue](https://github.com/stablyai/orca/issues/new/choose) for bugs and feature requests.
+- Branch from `main`; one change per PR; describe what it does and how you checked it.
+- Add or update tests: Tarn's live in `tarn/tests/` and run with Orca's unit suite.
+- Don't edit `vendor/orca`; it only ever holds Orca releases.
