@@ -1,6 +1,6 @@
 # Phase 0 plan: Foundations
 
-As of 2026-12-08. Status: **Not started**. Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
+As of 2026-12-08. Status: **In progress** (R1 done). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
 
 ## Purpose
 
@@ -17,11 +17,11 @@ Prove we can build Tarn on a forked ADE without fighting it. Forking alone adds 
 | Approach | Fork for brand and distribution. All Tarn code is one bundled Orca plugin. Plugin API gaps become hook points in our fork **and** are proposed upstream as plugin API changes (issue first, small PR, per Orca's `.github/CONTRIBUTING.md`). |
 | Upstream tracking | Fork from the latest stable release tag; merge release tags, never `main`. |
 | Repo | This repo (`tarn-ai` org) imports Orca's history; not a GitHub fork, so it stays private until the gate. |
-| Layout | Everything Tarn-owned under top-level `tarn/`: `tarn/plugin/` (in the pnpm workspace), `tarn/docs/` (plans, reports, research notes, ADRs), `tarn/architecture.md`. `CLAUDE.md` at root. Orca's `AGENTS.md`, `.claude/` and `docs/` untouched. |
+| Layout | Everything Tarn-owned under top-level `tarn/`: `tarn/plugin/` (build-less; copied into the app's bundled plugins at package time, not in the pnpm workspace), `tarn/docs/` (plans, reports, research notes, ADRs), `tarn/architecture.md`. `CLAUDE.md` at root. Orca's `AGENTS.md`, `.claude/` and `docs/` untouched. |
 | Terminology | Tarn UI and docs say **thread**; underneath it is an Orca workspace. "Workspace" is reserved for Databricks workspaces. Orca's own UI strings are not renamed in Phase 0. |
 | Metadata store | Plugin key-value storage (`storage:own`), keyed by workspace ID. Orphans removed at startup by diffing against `workspace.list` (folder workspaces have no delete event). |
 | Server | No Tarn code in Orca's server. The plugin worker is the seam; in Phase 2 it calls our own control-plane API. |
-| Rebrand | User-facing only: app name, icons, app ID, CLI command, data folder (Tarn and Orca installable side by side), window titles, installer names, links to orca.dev. Internal names (`@orca/*`, `orca-plugin.json`, `orca-plugin-frame://`) stay. App ID placeholder `io.github.tarn-ai.tarn`. |
+| Rebrand | Applied through overlays (a Tarn electron-builder config that imports Orca's and overrides fields, plus a packaging script), not edits to `package.json` or Orca's builder config. User-facing only: app name, icons, app ID, CLI command, data folder (Tarn and Orca installable side by side), window titles, installer names, links to orca.dev. Internal names (`@orca/*`, `orca-plugin.json`, `orca-plugin-frame://`) stay. App ID placeholder `io.github.tarn-ai.tarn`. |
 | Disabled, not deleted | PostHog telemetry, `electron-updater`, crash reporting, Orca Bots, cloud/VM features, accounts, relay, official and community plugin catalogs. Via flags or hook points. Only the bundled Tarn plugin and locally added plugins load. |
 | Mobile | Out. `mobile/` untouched, not built, not published. |
 | CI | Keep Orca's PR checks (lint, typecheck, unit, e2e) on macOS, Linux, Windows. Disable release, deploy, mirror, Homebrew, docs-site and mobile workflows. Add one Tarn release workflow for unsigned dev builds. |
@@ -34,7 +34,7 @@ Out of scope (Phase 1+): our agent harness, real notebook/SQL/results views, Jup
 
 Each item links its evidence when checked.
 
-- [ ] **R1. Base confirmed.** `tarn/docs/adr/0001-ade-base.md`: Orca confirmed (or T3 Code, citing the failed criterion), spike answers, upstream stance (fork + plugin layer, gaps proposed upstream). `architecture.md` open decisions updated.
+- [x] **R1. Base confirmed.** Orca `v1.4.299`; evidence: [ADR 0001](../adr/0001-ade-base.md). `tarn/docs/adr/0001-ade-base.md`: Orca confirmed (or T3 Code, citing the failed criterion), spike answers, upstream stance (fork + plugin layer, gaps proposed upstream). `architecture.md` open decisions updated.
 - [ ] **R2. Plugin isolation.** All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link.
 - [ ] **R3. Thread metadata.** Each thread has `dataBranchId` (placeholder string) and `budget` (amount + unit) in plugin storage, keyed by workspace ID. Survives app restart. Orphans are removed at startup.
 - [ ] **R4. Stub Data panel.** Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
@@ -64,9 +64,9 @@ Each item links its evidence when checked.
 5. **Disable phone-home** (telemetry, updater, crash reporting, bots, cloud, accounts, relay, catalogs). Record each hook point.
 6. **Rebrand** user-facing surfaces; placeholder app ID; separate data folder. Add the rebrand check to CI.
 7. **Licensing and governance:** `LICENSE`, `NOTICE`, `CONTRIBUTING.md` (DCO, no-relicense pledge), license scan in CI.
-8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup.
+8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup via `resources/plugins/launch/bundled-plugins.json` (hook point 1 in ADR 0001).
 9. **Thread metadata** (R3): worker-side read/write by workspace ID; orphan sweep on activation.
-10. **Data panel** (R4): panel reads focused workspace (`workspace.readContext`, `workspace.changed`), calls the worker via `plugin.request` for get/set.
+10. **Data panel** (R4): on load and on `workspace.changed`, the panel asks the worker for the focused workspace (panels' `workspace.readContext` omits `workspaceId`), then gets/sets metadata via `plugin.request`.
 11. **Worker seam** (R5): outbound HTTP to a local test endpoint.
 12. **Propose hook points upstream:** one issue per plugin API gap.
 13. **Update `CLAUDE.md`:** build/lint/test commands, `tarn/` vs upstream rules.

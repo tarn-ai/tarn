@@ -49,7 +49,7 @@ We build the ADE, the control plane and the adapters. Models, external agents an
 
 | Area | Approach | Our part |
 | --- | --- | --- |
-| ADE (desktop/web) | Build, on a fork of Orca (T3 Code as fallback) | Data-specific views, review and approvals |
+| ADE (desktop/web) | Build, on a fork of Orca | Data-specific views, review and approvals |
 | Agent runtime and bots | Build, on existing parts | Data bots, harness, sandbox orchestration |
 | Guardrails | Build | All of it: branching, policy, budgets, audit |
 | Context layer | Build the tools, reuse the plumbing | MCP tools and context assembly |
@@ -61,7 +61,7 @@ We build the ADE, the control plane and the adapters. Models, external agents an
 
 ## ADE (agentic development environment)
 
-The ADE starts as a fork of [Orca](https://github.com/stablyai/orca) (MIT), rebranded, with T3 Code as the fallback if the Phase 0 spike fails. Orca already provides agent sessions (terminal, ACP and chat), workspaces with git worktrees or plain folders, diff review, a web build and a versioned plugin API. Tarn's data-specific layer ships as a bundled Orca plugin, so the fork stays close to upstream. A Tarn thread is an Orca workspace underneath.
+The ADE is a fork of [Orca](https://github.com/stablyai/orca) (MIT), rebranded ([ADR 0001](docs/adr/0001-ade-base.md)). Orca already provides agent sessions (terminal, ACP and chat), workspaces with git worktrees or plain folders, diff review, a web build and a versioned plugin API. Tarn's data-specific layer ships as a bundled Orca plugin, so the fork stays close to upstream. A Tarn thread is an Orca workspace underneath.
 
 Core concepts:
 
@@ -81,7 +81,7 @@ Views to add: notebook panel, SQL editor, catalog browser, lineage graph, jobs a
 | Charts | Vega-Lite |
 | Lineage and pipeline graphs | React Flow |
 
-Before committing to the fork, spike Orca; spike T3 Code only if Orca fails. Stance: fork for brand and distribution, keep Tarn code in a plugin, and propose plugin API gaps upstream. See [`docs/plans/phase-0.md`](docs/plans/phase-0.md).
+Stance: fork for brand and distribution, keep Tarn code in a plugin, and propose plugin API gaps upstream. See [`docs/plans/phase-0.md`](docs/plans/phase-0.md).
 
 ## Control plane server
 
@@ -328,7 +328,7 @@ Revenue starts, without removing anything from the open-source product.
 
 ## Open decisions and risks
 
-- [ ] Confirm Orca as the ADE base (T3 Code fallback) after the Phase 0 spike.
+- [x] Confirm Orca as the ADE base (T3 Code fallback) after the Phase 0 spike. Decided: Orca `v1.4.299`, see [ADR 0001](docs/adr/0001-ade-base.md).
 - [x] Diverge from upstream permanently, or contribute a plugin layer and stay compatible? Decided: fork for brand, Tarn code as a bundled plugin, plugin API gaps proposed upstream.
 - [ ] Temporal or DBOS for durable execution (operational weight vs. Postgres-only)?
 - [ ] Cedar or OPA for policy?
