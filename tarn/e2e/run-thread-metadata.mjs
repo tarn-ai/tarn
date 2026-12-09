@@ -80,13 +80,19 @@ async function launchApp() {
       reject(new Error(`pnpm dev exited (${code}):\n${output.slice(-3000)}`))
     )
   })
-  const info = await instance
-  await waitFor(
-    'the runtime',
-    () => cli(['plugin', 'list'], { allowFailure: true }).includes(PLUGIN_KEY),
-    180_000
-  )
-  return { child, cdpPort: info.cdpPort }
+  const app = { child, cdpPort: (await instance).cdpPort }
+  try {
+    // A fresh clone's first dev build compiles everything, so allow several minutes.
+    await waitFor(
+      'the runtime',
+      () => cli(['plugin', 'list'], { allowFailure: true }).includes(PLUGIN_KEY),
+      600_000
+    )
+  } catch (error) {
+    await stopApp(app)
+    throw error
+  }
+  return app
 }
 
 async function stopApp(app) {
@@ -98,10 +104,13 @@ async function stopApp(app) {
   try {
     process.kill(-app.child.pid, 'SIGKILL')
   } catch {}
-  // Orca's terminal daemon outlives the app on purpose; stop the ones this profile started.
-  try {
-    execFileSync('pkill', ['-f', profile], { stdio: 'ignore' })
-  } catch {}
+  // Electron can outlive the dev runner, and Orca's terminal daemon outlives the app on
+  // purpose. This instance's DevTools port and profile path identify what it started.
+  for (const pattern of [`remote-debugging-port=${app.cdpPort}`, profile]) {
+    try {
+      execFileSync('pkill', ['-f', pattern], { stdio: 'ignore' })
+    } catch {}
+  }
 }
 
 async function mainWindow(cdpPort) {
@@ -261,7 +270,9 @@ async function main() {
     await waitFor('metadata to be removed', () => !(`thread:${workspaceId}` in storedMetadata()))
     log('R3: deleting the thread removes its metadata')
   } finally {
-    await stopApp(app)
+    if (app) {
+      await stopApp(app)
+    }
     health.close()
     if (!process.env.TARN_E2E_KEEP) {
       rmSync(work, { recursive: true, force: true })
