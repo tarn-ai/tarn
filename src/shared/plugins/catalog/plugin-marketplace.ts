@@ -1,3 +1,4 @@
+import { TARN_PLUGIN_PUBLISHER } from '../../tarn/tarn-identity'
 import { z } from 'zod'
 import { safePluginDisplayText } from '../manifest/plugin-display-text'
 import { isAllowedPluginGitUrl } from '../installation/plugin-install-lockfile'
@@ -255,7 +256,9 @@ export function isReservedPluginIdentity(pluginKey: string): boolean {
 
 /** Orca's own publisher; reserved, so only the official catalog and bundled content carry it. */
 export function hasOfficialPluginPublisher(pluginKey: string): boolean {
-  return splitQualifiedPluginKey(pluginKey)?.publisher === OFFICIAL_PLUGIN_PUBLISHER
+  const publisher = splitQualifiedPluginKey(pluginKey)?.publisher
+  // Tarn hook point A: Tarn's own publisher ships bundled (tarn/docs/upstream-sync.md).
+  return publisher === OFFICIAL_PLUGIN_PUBLISHER || publisher === TARN_PLUGIN_PUBLISHER
 }
 
 export {

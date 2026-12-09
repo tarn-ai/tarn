@@ -69,10 +69,10 @@ Each item links its evidence when checked.
    - The Windows uninstaller deletes `%LOCALAPPDATA%\Orca\daemon-host`, which belongs to Orca when both are installed.
    - Bundle-ID lookups for macOS managed preferences, permission prompts and notification settings still use `com.stablyai.orca`.
 7. **Licensing and governance.** Done. `LICENSE` is Apache 2.0 (hook point 10); `NOTICE` keeps Orca's MIT text, and both ship in packaged builds. `.github/CONTRIBUTING.md` (DCO, no-relicense pledge) and `.github/SECURITY.md` are Tarn's (hook points 11–12). `.github/workflows/tarn.yml` checks DCO sign-off and runs `tarn/scripts/license-scan.mjs`. The scan covers about 1,000 packages: no GPL, AGPL or other strong copyleft. Reviewed exceptions are in `tarn/license-review.json`: two LGPL runtime modules (accepted), MPL build tools and Orca's test tooling (accepted). **Open:** `@anthropic-ai/claude-agent-sdk`, a proprietary runtime dependency of Orca's Claude integration; `--strict` fails until it's decided, so it blocks `v0.0.1`.
-8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup via `resources/plugins/launch/bundled-plugins.json` (planned hook point A in ADR 0001).
-9. **Thread metadata** (R3): worker-side read/write by workspace ID; orphan sweep on activation.
-10. **Data panel** (R4): on load and on `workspace.changed`, the panel asks the worker for the focused workspace (panels' `workspace.readContext` omits `workspaceId`), then gets/sets metadata via `plugin.request`.
-11. **Worker seam** (R5): outbound HTTP to a local test endpoint.
+8. **Tarn plugin.** Done. `tarn/plugin/` (`tarn-ai.tarn`, `trusted-worker`, `storage:own` + `workspace:read`). `node tarn/scripts/bundle-plugin.mjs` copies it into Orca's bundled-plugin folder (hook point 13), and hook point A lets the `tarn-ai` publisher ship bundled. Orca still asks the user to approve its access once, like any trusted-worker plugin; we kept that gate rather than hook around a security check.
+9. **Thread metadata** (R3). Done. Keyed by the workspace ID that `workspace.list`, `readContext` and `workspace.removed` share (`identity:<key>` for worktrees). Validated on write; deleted on `workspace.removed`; orphans swept on activation.
+10. **Data panel** (R4). Done. Asks the worker for the focused thread (`thread.current`), then reads and writes metadata. Labelled as a Phase 0 preview.
+11. **Worker seam** (R5). Done. The worker calls `<server>/health`; the server URL is a plugin setting (http/https only, no credentials), checked from the panel.
 12. **Propose hook points upstream:** one issue per plugin API gap.
 13. **Update `CLAUDE.md`:** build/lint/test commands, `tarn/` vs upstream rules.
 14. **Merge drill** (R6) on the next stable release tag.
@@ -81,9 +81,9 @@ Each item links its evidence when checked.
 ## Testing
 
 - Orca's PR checks stay green on all three OSes.
-- `tarn/plugin` unit tests (Vitest): metadata get/set, defaults for threads without metadata, orphan sweep.
-- E2E (Orca's Playwright Electron setup, `ORCA_BACKGROUND_LAUNCH=1`): create thread → set `dataBranchId` and `budget` in the Data panel → restart app → values shown → delete thread → restart → metadata gone.
-- Worker seam test: worker reaches a local stub HTTP server.
+- `tarn/plugin` unit tests (Vitest, `tarn/tests/plugin/`, run in Orca's unit shards): validation, orphan sweep, seam; plus a check that the bundled copy matches `tarn/plugin`.
+- E2E: `ORCA_BACKGROUND_LAUNCH=1 node tarn/e2e/run-thread-metadata.mjs`. It drives the real dev app through Orca's CLI and DevTools port in a throwaway profile: approve plugin → create thread → set `dataBranchId` and `budget` in the Data panel → seam reaches a local stub server → restart → values shown → delete thread → metadata gone. A standalone script rather than a Playwright spec, since registering a Tarn spec with Orca's test runners would need another hook point. Not in CI yet (it needs a desktop session); run it before merging plugin changes.
+- The deleted-while-not-running path (orphan sweep on start) is covered by unit tests only.
 - CI checks: rebrand grep, license scan, secrets scan.
 
 ## Verification (gate sign-off)
