@@ -1,3 +1,5 @@
+import { TARN_ORCA_CATALOGS_ENABLED } from '../../../shared/tarn/tarn-build-switches'
+import { isOrcaPublishedCatalog } from '../../../shared/tarn/tarn-orca-catalogs'
 import type { OrcaCloudCapabilities } from '../../../shared/orca-profiles/orca-cloud-capabilities'
 import {
   ORCA_CLOUD_TEAM_POLICY_FLAGS as flags,
@@ -79,6 +81,9 @@ export class PluginMarketplaceTeamPolicy {
   constructor(private readonly getCapabilities?: () => OrcaCloudCapabilities | undefined) {}
 
   allows(source: PluginMarketplaceGitSource, capabilities = this.getCapabilities?.()): boolean {
+    if (!TARN_ORCA_CATALOGS_ENABLED && isOrcaPublishedCatalog(source.url)) {
+      return false
+    }
     return allowsTeamCatalogSource(source, capabilities)
   }
 
