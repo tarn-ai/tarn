@@ -54,4 +54,5 @@ Planned (from [ADR 0001](adr/0001-ade-base.md)): allow the `tarn-ai` publisher f
 
 Repository settings that change upstream behaviour without touching files (not hook points, but re-check on each sync):
 
-- GitHub Actions disabled for the repo during Phase 0 step 3; step 4 re-enables it with only the PR-check workflows active.
+- **GitHub Actions workflows.** Actions is on, but only Orca's PR gate runs. Active (6): `pr.yml` and the workflows it calls: `unit-plan.yml`, `unit-tests.yml`, `unit-selection-evidence.yml`, `e2e.yml`, `windows-wsl-e2e.yml`. The other 52 are disabled through the API (`gh workflow disable`), with no file edits, so they never conflict on a sync. `e2e.yml` also runs once a day on its own schedule (Linux runners).
+- **On each sync**, list workflows that are new or newly triggered: `gh api repos/tarn-ai/tarn/actions/workflows --paginate -q '.workflows[] | "\(.state) \(.path)"'`. A new workflow starts active once it lands on `main`, so disable it right after merging unless it is part of the PR gate.
