@@ -58,6 +58,15 @@ describe('Tarn rebrand', () => {
     expect(html).toContain('<title>Tarn</title>')
   })
 
+  it("ships Tarn's licence and Orca's MIT notice", () => {
+    const shipped = builder.extraResources.map((entry: { to: string }) => entry.to)
+    expect(shipped).toEqual(expect.arrayContaining(['LICENSE', 'NOTICE']))
+    expect(readFileSync(resolve(root, 'LICENSE'), 'utf8')).toContain('Apache License')
+    const notice = readFileSync(resolve(root, 'NOTICE'), 'utf8')
+    expect(notice).toContain('Copyright (c) 2026 Lovecast Inc.')
+    expect(notice).toContain('MIT License')
+  })
+
   it('says it is an unofficial fork of Orca', () => {
     const readme = readFileSync(resolve(root, '.github/README.md'), 'utf8')
     expect(readme).toMatch(/unofficial fork of \[Orca\]/i)
