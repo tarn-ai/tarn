@@ -1,3 +1,4 @@
+import { TARN_ORCA_FEEDBACK_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { net } from 'electron'
 import { appendFeedbackImagesToFormData } from './feedback-image-attachments'
 import type {
@@ -38,6 +39,9 @@ export async function postFeedback(
   timeoutMs = FEEDBACK_REQUEST_TIMEOUT_MS,
   readResponse?: (response: Response) => Promise<void>
 ): Promise<Response> {
+  if (!TARN_ORCA_FEEDBACK_ENABLED) {
+    throw new Error("Feedback goes to Orca's maintainers, so Tarn builds don't send it.")
+  }
   const controller = new AbortController()
   // Bound IPC even when the endpoint stays silent.
   const timeout = setTimeout(() => controller.abort(), timeoutMs)
