@@ -1,0 +1,48 @@
+// Tarn's electron-builder config: Orca's config with Tarn's user-facing identity.
+// An overlay, so Orca's own config file stays untouched across syncs.
+const { resolve } = require('node:path')
+
+const orca = require('../../config/electron-builder.config.cjs')
+
+const PRODUCT_NAME = 'Tarn'
+// Placeholder until the name check; set the final ID before v0.0.1 (phase-0 plan, step 15).
+const APP_ID = 'io.github.tarn-ai.tarn'
+const ICONS = resolve(__dirname, 'icons')
+
+module.exports = {
+  ...orca,
+  appId: APP_ID,
+  productName: PRODUCT_NAME,
+  // Electron names the user-data folder after the packaged package.json, so Tarn and Orca
+  // keep separate data and can be installed side by side.
+  extraMetadata: { ...orca.extraMetadata, name: 'tarn', productName: PRODUCT_NAME },
+  mac: {
+    ...orca.mac,
+    icon: resolve(ICONS, 'icon.icns'),
+    artifactName: 'tarn-macos-${arch}.${ext}'
+  },
+  dmg: { ...orca.dmg, title: PRODUCT_NAME, artifactName: 'tarn-macos-${arch}.${ext}' },
+  win: {
+    ...orca.win,
+    icon: resolve(ICONS, 'icon.png'),
+    artifactName: 'tarn-windows-setup-${arch}.${ext}'
+  },
+  linux: {
+    ...orca.linux,
+    icon: resolve(ICONS, 'icon.icns'),
+    maintainer: 'tarn-ai',
+    desktop: {
+      ...orca.linux?.desktop,
+      entry: {
+        ...orca.linux?.desktop?.entry,
+        StartupWMClass: 'tarn',
+        Keywords: 'data;notebook;sql;agent;'
+      }
+    }
+  },
+  appImage: { ...orca.appImage, artifactName: 'tarn-linux-${arch}.${ext}' },
+  deb: { ...orca.deb, packageName: 'tarn', artifactName: 'tarn_${version}_${arch}.${ext}' },
+  rpm: { ...orca.rpm, packageName: 'tarn', artifactName: 'tarn-${version}.${arch}.${ext}' },
+  // No update feed until Tarn publishes releases of its own (the updater is off: hook point 2).
+  publish: null
+}
