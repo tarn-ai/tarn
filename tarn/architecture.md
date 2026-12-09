@@ -47,17 +47,17 @@ Users bring models and agents. The open-source control plane runs in their own a
 
 We build the ADE, the control plane and the adapters. Models, external agents and the user's infrastructure are integrated, never built. Our defensible IP is three things: guardrails (data branching and safe writes), data-specific bots and context, and the ADE experience.
 
-| Area | Approach | Our part |
-| --- | --- | --- |
-| ADE (desktop/web) | Build, on a fork of Orca | Data-specific views, review and approvals |
-| Agent runtime and bots | Build, on existing parts | Data bots, harness, sandbox orchestration |
-| Guardrails | Build | All of it: branching, policy, budgets, audit |
-| Context layer | Build the tools, reuse the plumbing | MCP tools and context assembly |
-| Scheduler | Reuse an engine | Jobs as code, Databricks job import, bots that author and fix jobs |
-| Adapters | Build | Connect, auth, branch, cost, lineage per backend |
-| Models | Integrate | Routing only |
-| External agents | Integrate | Host over ACP, expose tools over MCP |
-| Data plane | Integrate | Nothing; it belongs to the user |
+| Area                   | Approach                            | Our part                                                           |
+| ---------------------- | ----------------------------------- | ------------------------------------------------------------------ |
+| ADE (desktop/web)      | Build, on a fork of Orca            | Data-specific views, review and approvals                          |
+| Agent runtime and bots | Build, on existing parts            | Data bots, harness, sandbox orchestration                          |
+| Guardrails             | Build                               | All of it: branching, policy, budgets, audit                       |
+| Context layer          | Build the tools, reuse the plumbing | MCP tools and context assembly                                     |
+| Scheduler              | Reuse an engine                     | Jobs as code, Databricks job import, bots that author and fix jobs |
+| Adapters               | Build                               | Connect, auth, branch, cost, lineage per backend                   |
+| Models                 | Integrate                           | Routing only                                                       |
+| External agents        | Integrate                           | Host over ACP, expose tools over MCP                               |
+| Data plane             | Integrate                           | Nothing; it belongs to the user                                    |
 
 ## ADE (agentic development environment)
 
@@ -72,14 +72,14 @@ Core concepts:
 
 Views to add: notebook panel, SQL editor, catalog browser, lineage graph, jobs and pipelines, run history, approvals inbox.
 
-| Concern | Technology |
-| --- | --- |
-| Shell | Electron + React + TypeScript (forked from Orca); same React app serves web |
-| Code and SQL editing | Monaco |
-| Notebook execution | Jupyter kernel protocol via jupyter-server |
-| Result tables | Glide Data Grid |
-| Charts | Vega-Lite |
-| Lineage and pipeline graphs | React Flow |
+| Concern                     | Technology                                                                  |
+| --------------------------- | --------------------------------------------------------------------------- |
+| Shell                       | Electron + React + TypeScript (forked from Orca); same React app serves web |
+| Code and SQL editing        | Monaco                                                                      |
+| Notebook execution          | Jupyter kernel protocol via jupyter-server                                  |
+| Result tables               | Glide Data Grid                                                             |
+| Charts                      | Vega-Lite                                                                   |
+| Lineage and pipeline graphs | React Flow                                                                  |
 
 Stance: fork for brand and distribution, keep Tarn code in a plugin, and propose plugin API gaps upstream. See [`docs/plans/phase-0.md`](docs/plans/phase-0.md).
 
@@ -92,14 +92,14 @@ It is split by language:
 - **TypeScript (Node or Bun) API server.** Owns users, threads, agent sessions, approvals, policy decisions and the ADE's API. Shares types with the ADE.
 - **Python execution worker.** Owns everything that touches data: adapters, SQL analysis, data diffs, branching operations. Most data tooling (Spark Connect clients, sqlglot, dbt, table-format libraries) is Python-first.
 
-| Concern | Technology |
-| --- | --- |
-| Metadata store | Postgres (threads, runs, audit, policies, lineage, embeddings) |
-| Identity | OIDC against the company's identity provider; Keycloak or Dex as optional default |
-| Cloud credentials | Short-lived only: AWS STS, GCP and Azure workload identity |
-| Secrets | Cloud secret managers; OpenBao optional |
-| Packaging | Docker Compose for small teams, Helm chart for Kubernetes |
-| Telemetry | OpenTelemetry, GenAI semantic conventions for agent traces |
+| Concern           | Technology                                                                        |
+| ----------------- | --------------------------------------------------------------------------------- |
+| Metadata store    | Postgres (threads, runs, audit, policies, lineage, embeddings)                    |
+| Identity          | OIDC against the company's identity provider; Keycloak or Dex as optional default |
+| Cloud credentials | Short-lived only: AWS STS, GCP and Azure workload identity                        |
+| Secrets           | Cloud secret managers; OpenBao optional                                           |
+| Packaging         | Docker Compose for small teams, Helm chart for Kubernetes                         |
+| Telemetry         | OpenTelemetry, GenAI semantic conventions for agent traces                        |
 
 ## Agent runtime and bring your own model
 
@@ -108,14 +108,14 @@ Agents reach the platform two ways, and both pass through the same guardrails:
 1. **Our bots** run in our own harness, on whatever model the user configures.
 2. **External agents** (Claude Code, Codex, Gemini CLI, OpenCode) are hosted by the ADE over ACP and call our tools over MCP, under the user's own subscription or key.
 
-| Concern | Technology |
-| --- | --- |
+| Concern                      | Technology                                                   |
+| ---------------------------- | ------------------------------------------------------------ |
 | Harness and provider routing | Vercel AI SDK (TypeScript); LiteLLM proxy as the alternative |
-| Local models | Ollama, vLLM via OpenAI-compatible endpoints |
-| Hosting external agents | Agent Client Protocol (ACP) TypeScript SDK |
-| Exposing our tools | Official MCP TypeScript SDK |
-| Code sandbox | Containers hardened with gVisor, or Firecracker microVMs |
-| Stateful execution | Jupyter kernels inside the sandbox |
+| Local models                 | Ollama, vLLM via OpenAI-compatible endpoints                 |
+| Hosting external agents      | Agent Client Protocol (ACP) TypeScript SDK                   |
+| Exposing our tools           | Official MCP TypeScript SDK                                  |
+| Code sandbox                 | Containers hardened with gVisor, or Firecracker microVMs     |
+| Stateful execution           | Jupyter kernels inside the sandbox                           |
 
 Rules:
 
@@ -140,20 +140,20 @@ Every action follows the same path:
 
 Default posture: read-only by default, writes only to branches, and outbound network or external sends blocked once a session has read sensitive data (the "lethal trifecta" rule).
 
-| Concern | Technology |
-| --- | --- |
-| SQL analysis, dialect translation, column lineage | sqlglot |
-| Policy | Cedar or OPA |
-| Branch: Iceberg | Branches and tags |
-| Branch: Delta | Shallow clone |
-| Branch: Snowflake | Zero-copy clone |
-| Branch: BigQuery | Table clones and snapshots |
-| Branch: Postgres | Neon branches |
-| Branch: fallback | Per-thread dev schema |
-| Cost dry run | BigQuery dry run, Snowflake EXPLAIN, Spark EXPLAIN COST |
-| Data diff | reladiff, or our own on sqlglot |
-| Audit | Append-only Postgres table plus OpenTelemetry traces |
-| PII | Column tags from the catalog drive masking and model pinning |
+| Concern                                           | Technology                                                   |
+| ------------------------------------------------- | ------------------------------------------------------------ |
+| SQL analysis, dialect translation, column lineage | sqlglot                                                      |
+| Policy                                            | Cedar or OPA                                                 |
+| Branch: Iceberg                                   | Branches and tags                                            |
+| Branch: Delta                                     | Shallow clone                                                |
+| Branch: Snowflake                                 | Zero-copy clone                                              |
+| Branch: BigQuery                                  | Table clones and snapshots                                   |
+| Branch: Postgres                                  | Neon branches                                                |
+| Branch: fallback                                  | Per-thread dev schema                                        |
+| Cost dry run                                      | BigQuery dry run, Snowflake EXPLAIN, Spark EXPLAIN COST      |
+| Data diff                                         | reladiff, or our own on sqlglot                              |
+| Audit                                             | Append-only Postgres table plus OpenTelemetry traces         |
+| PII                                               | Column tags from the catalog drive masking and model pinning |
 
 ## Context layer
 
@@ -168,24 +168,24 @@ MCP tools exposed:
 - Cost estimates and budget status
 - Team conventions (AGENTS.md-style docs, metric definitions)
 
-| Concern | Technology |
-| --- | --- |
-| Lineage | OpenLineage events (emitted by Spark, dbt, Airflow), stored in our Postgres |
-| Catalogs | Clients for Iceberg REST, Unity Catalog API, AWS Glue API |
-| Semantic search | pgvector in the metadata Postgres |
-| Tool server | Official MCP TypeScript SDK |
+| Concern         | Technology                                                                  |
+| --------------- | --------------------------------------------------------------------------- |
+| Lineage         | OpenLineage events (emitted by Spark, dbt, Airflow), stored in our Postgres |
+| Catalogs        | Clients for Iceberg REST, Unity Catalog API, AWS Glue API                   |
+| Semantic search | pgvector in the metadata Postgres                                           |
+| Tool server     | Official MCP TypeScript SDK                                                 |
 
 ## Scheduler and workflows
 
 We do not build a new workflow engine. Temporal runs the control plane's durable work (agent runs, approvals that wait days for a human, retries), and user pipelines are defined as code in formats teams already use.
 
-| Concern | Technology |
-| --- | --- |
-| Durable execution | Temporal; DBOS if Postgres must be the only dependency |
-| Databricks compatibility | Import Databricks Asset Bundles YAML and Jobs definitions as-is |
-| Declarative pipelines | Spark Declarative Pipelines (in Apache Spark 4.1), the open core of Databricks Lakeflow pipelines |
-| Transformations | dbt Core |
-| Existing orchestrators | Optional hand-off to the user's Airflow or Dagster |
+| Concern                  | Technology                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| Durable execution        | Temporal; DBOS if Postgres must be the only dependency                                            |
+| Databricks compatibility | Import Databricks Asset Bundles YAML and Jobs definitions as-is                                   |
+| Declarative pipelines    | Spark Declarative Pipelines (in Apache Spark 4.1), the open core of Databricks Lakeflow pipelines |
+| Transformations          | dbt Core                                                                                          |
+| Existing orchestrators   | Optional hand-off to the user's Airflow or Dagster                                                |
 
 Task types: notebook, SQL, Python script, Spark job, declarative pipeline, dbt run, agent task. An agent task is a bot run on a schedule or trigger, with the same guardrails as an interactive thread.
 
@@ -202,13 +202,13 @@ Every adapter implements the same contract:
 5. **Report lineage** as OpenLineage events.
 6. **Provision and tear down** compute, where the backend supports it.
 
-| Backend | Technology |
-| --- | --- |
-| Spark (Databricks, EMR, Dataproc, self-run) | Spark Connect |
-| Databricks platform | Databricks SDK: Jobs API, SQL Statement Execution API, Unity Catalog API |
-| Compute provisioning | EMR Serverless API, Dataproc Serverless API, Kubeflow Spark Operator on Kubernetes |
-| Warehouses | ADBC drivers (Snowflake, BigQuery, Postgres, Flight SQL); vendor clients where ADBC lacks a feature |
-| Object storage | obstore or fsspec (S3, ADLS, GCS) |
+| Backend                                     | Technology                                                                                          |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Spark (Databricks, EMR, Dataproc, self-run) | Spark Connect                                                                                       |
+| Databricks platform                         | Databricks SDK: Jobs API, SQL Statement Execution API, Unity Catalog API                            |
+| Compute provisioning                        | EMR Serverless API, Dataproc Serverless API, Kubeflow Spark Operator on Kubernetes                  |
+| Warehouses                                  | ADBC drivers (Snowflake, BigQuery, Postgres, Flight SQL); vendor clients where ADBC lacks a feature |
+| Object storage                              | obstore or fsspec (S3, ADLS, GCS)                                                                   |
 
 First three adapters: Databricks, Spark Connect on EMR or Kubernetes, and Snowflake or BigQuery. Ship them complete before going wide.
 
@@ -243,12 +243,12 @@ Everything runs in the user's account: control plane, metadata, sandboxes and da
 
 Free versus paid (all safety stays free):
 
-| Free and open source | Paid (managed offering) |
-| --- | --- |
-| Full self-hosted platform, all bots and adapters | Managed control plane run by us in the user's cloud |
-| SSO (OIDC/SAML), basic roles | SCIM provisioning, advanced access policies at scale |
-| All guardrails, audit log, budgets | Compliance reporting (SOC 2, HIPAA evidence) |
-| Community support | Support SLAs, multi-region managed runtime |
+| Free and open source                             | Paid (managed offering)                              |
+| ------------------------------------------------ | ---------------------------------------------------- |
+| Full self-hosted platform, all bots and adapters | Managed control plane run by us in the user's cloud  |
+| SSO (OIDC/SAML), basic roles                     | SCIM provisioning, advanced access policies at scale |
+| All guardrails, audit log, budgets               | Compliance reporting (SOC 2, HIPAA evidence)         |
+| Community support                                | Support SLAs, multi-region managed runtime           |
 
 ## Roadmap
 
