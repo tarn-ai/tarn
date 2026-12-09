@@ -35,7 +35,7 @@ Out of scope (Phase 1+): our agent harness, real notebook/SQL/results views, Jup
 Each item links its evidence when checked.
 
 - [x] **R1. Base confirmed.** Orca `v1.4.299`; evidence: [ADR 0001](../adr/0001-ade-base.md).
-- [ ] **R2. Plugin isolation.** All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link.
+- [ ] **R2. Plugin isolation.** All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link, or a Tarn-owned file under `src/shared/tarn/` that upstream never touches.
 - [ ] **R3. Thread metadata.** Each thread has `dataBranchId` (placeholder string) and `budget` (amount + unit) in plugin storage, keyed by workspace ID. Survives app restart. Orphans are removed at startup.
 - [ ] **R4. Stub Data panel.** Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
 - [ ] **R5. Worker seam.** The plugin worker makes an outbound HTTP call to a local test endpoint. One-paragraph note in ADR 0001 on how Phase 2 uses this seam.
@@ -61,7 +61,7 @@ Each item links its evidence when checked.
 2. **ADR 0001** (R1). Update `architecture.md`.
 3. **Import upstream.** Done: `orca` remote, `vendor/orca` branch with the squashed `v1.4.299` tree, merged into the Tarn branch; `architecture.md` and `docs/` moved to `tarn/`; [`upstream-sync.md`](../upstream-sync.md) started.
 4. **CI.** Done: 52 of 58 Orca workflows disabled through the API; only `pr.yml` and its 5 callees run (listed in [`upstream-sync.md`](../upstream-sync.md)). The full PR gate gets confirmed on the first code PR, since docs-only PRs skip most jobs.
-5. **Disable phone-home** (telemetry, updater, crash reporting, bots, cloud, accounts, relay, catalogs). Record each hook point.
+5. **Disable phone-home.** Done. Telemetry, crash uploads and diagnostics were already off in non-official builds (ADR 0001). Hook points 2–4, 6 and 7 turn off the updater, Orca Cloud defaults (accounts and everything behind them: bots, relay, sharing, push), Orca's plugin catalogs with their safety list and install counts, and in-app feedback to orca.dev. Hosted-feature UI stays visible but reports that Orca Cloud isn't configured; hiding it waits for an upstream build switch.
 6. **Rebrand** user-facing surfaces; placeholder app ID; separate data folder. Add the rebrand check to CI.
 7. **Licensing and governance:** `LICENSE`, `NOTICE`, `CONTRIBUTING.md` (DCO, no-relicense pledge), license scan in CI.
 8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup via `resources/plugins/launch/bundled-plugins.json` (planned hook point A in ADR 0001).

@@ -1,3 +1,4 @@
+import { TARN_ORCA_CLOUD_DEFAULTS_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import {
   cleanCloudServiceUrl as cleanUrl,
   cleanCloudServiceOrigin as cleanOrigin
@@ -52,11 +53,12 @@ export function getOrcaCloudAuthConfig(
   // Packaged builds need defaults; first-party endpoints and public client IDs are not secrets.
   const apiBaseUrl = configuredApiBaseUrl
     ? cleanEndpointUrl(configuredApiBaseUrl)
-    : packaged
+    : packaged && TARN_ORCA_CLOUD_DEFAULTS_ENABLED
       ? PRODUCTION_API_BASE_URL
       : null
   const clientId =
-    effectiveEnv.ORCA_CLOUD_CLIENT_ID?.trim() || (packaged ? PRODUCTION_CLIENT_ID : undefined)
+    effectiveEnv.ORCA_CLOUD_CLIENT_ID?.trim() ||
+    (packaged && TARN_ORCA_CLOUD_DEFAULTS_ENABLED ? PRODUCTION_CLIENT_ID : undefined)
   if (!apiBaseUrl || !clientId) {
     return {
       configured: false,

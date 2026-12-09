@@ -1,3 +1,4 @@
+import { TARN_UPDATER_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { app } from 'electron'
 import { translateMain } from '../../i18n/main-i18n'
 import { normalizeTagToVersion } from '../../../shared/updater/release-channel'
@@ -20,7 +21,7 @@ export abstract class UpdaterRemoteStatus extends UpdaterNudge {
   }
 
   protected getRemoteServerUpdateSupport(): RemoteServerUpdateSupport {
-    if (!app.isPackaged) {
+    if (!(app.isPackaged && TARN_UPDATER_ENABLED)) {
       return {
         installMode: this.updateInstallMode,
         automatic: false,

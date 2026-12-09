@@ -1,3 +1,4 @@
+import { TARN_UPDATER_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { app } from 'electron'
 import { isMacInstallRequested } from '../mac-install/updater-mac-install'
 import type { UpdateCheckOptions } from '../../../shared/updater/update-status-types'
@@ -24,7 +25,7 @@ export abstract class UpdaterMenuChecks extends UpdaterScheduling {
     ) {
       return
     }
-    if (!app.isPackaged) {
+    if (!(app.isPackaged && TARN_UPDATER_ENABLED)) {
       this.sendStatus({ state: 'not-available', userInitiated: true })
       return
     }
