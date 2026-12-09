@@ -46,9 +46,9 @@ Then:
 
 Every change to a file outside `tarn/` and `CLAUDE.md`. Each one needs a reason, and an upstream issue or PR once filed.
 
-| #   | File | Change   | Why | Upstream |
-| --- | ---- | -------- | --- | -------- |
-| –   | –    | None yet | –   | –        |
+| #   | File                                                              | Change                                                                  | Why                                                                                         | Upstream                                  |
+| --- | ----------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1   | `config/scripts/workflow/source-routing/pr-code-change-scope.mjs` | Add `tarn/docs/` and `tarn/architecture.md` to the docs-only path lists | Tarn docs PRs skip Orca's typecheck and 24-shard unit tests; only the formatting check runs | Not filed: Tarn-specific, no upstream use |
 
 Planned (from [ADR 0001](adr/0001-ade-base.md)): allow the `tarn-ai` publisher for bundled plugins (`src/shared/plugins/catalog/plugin-marketplace.ts`), and disable the updater in Tarn builds (`src/main/updater/lifecycle/updater-setup.ts`).
 
