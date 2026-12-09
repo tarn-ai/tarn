@@ -1,6 +1,6 @@
 # Phase 0 plan: Foundations
 
-As of 2026-12-08. Status: **In progress** (R1 done). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
+As of 2026-12-08. Status: **In progress** (R1, R3–R5 done; R2 and R7 partly done; R6 waits for Orca's next stable tag). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
 
 ## Purpose
 
@@ -35,12 +35,12 @@ Out of scope (Phase 1+): our agent harness, real notebook/SQL/results views, Jup
 Each item links its evidence when checked.
 
 - [x] **R1. Base confirmed.** Orca `v1.4.299`; evidence: [ADR 0001](../adr/0001-ade-base.md).
-- [ ] **R2. Plugin isolation.** All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link, or a Tarn-owned file under `src/shared/tarn/` that upstream never touches.
-- [ ] **R3. Thread metadata.** Each thread has `dataBranchId` (placeholder string) and `budget` (amount + unit) in plugin storage, keyed by workspace ID. Survives app restart. Orphans are removed at startup.
-- [ ] **R4. Stub Data panel.** Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
-- [ ] **R5. Worker seam.** The plugin worker makes an outbound HTTP call to a local test endpoint. One-paragraph note in ADR 0001 on how Phase 2 uses this seam.
+- [ ] **R2. Plugin isolation.** _Partly done: every change is listed and checked in CI (`tarn/scripts/check-hook-points.mjs`); upstream links wait for the [proposals](../upstream-proposals.md) to be filed._ All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link, or a Tarn-owned file under `src/shared/tarn/` that upstream never touches.
+- [x] **R3. Thread metadata.** Evidence: `tarn/e2e/run-thread-metadata.mjs` (save, restart, delete), `tarn/tests/plugin/`. Each thread has `dataBranchId` (placeholder string) and `budget` (amount + unit) in plugin storage, keyed by workspace ID. Survives app restart. Orphans are removed at startup.
+- [x] **R4. Stub Data panel.** Evidence: same e2e; `plugin check` renders it. Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
+- [x] **R5. Worker seam.** Evidence: same e2e (stub server); [ADR 0001, worker seam](../adr/0001-ade-base.md#the-worker-seam-in-phase-2). The plugin worker makes an outbound HTTP call to a local test endpoint. One-paragraph note in ADR 0001 on how Phase 2 uses this seam.
 - [ ] **R6. Upstream merge.** Merge the next stable Orca release tag. Pass: R3–R5 still work, CI green, conflicts only in listed hook points. Conflicts recorded in ADR 0001.
-- [ ] **R7. Housekeeping.**
+- [ ] **R7. Housekeeping.** _Done: rebrand and its check, README, LICENSE/NOTICE, licence scan, CONTRIBUTING (DCO, pledge), phone-home off. Open: name check and final app ID, the Claude Agent SDK licence decision, tag `v0.0.1`, repo public._
   - Rebrand per Decisions; rebrand check in CI passes; README says unofficial fork of Orca.
   - Name check for "Tarn" (npm, GitHub, app stores, trademark search) recorded; final app ID set before `v0.0.1`.
   - Apache 2.0 `LICENSE`; `NOTICE` keeps Orca's MIT notice (© 2026 Lovecast Inc.); license scan in CI passes, including subfolder licenses.
@@ -84,15 +84,15 @@ Each item links its evidence when checked.
 - `tarn/plugin` unit tests (Vitest, `tarn/tests/plugin/`, run in Orca's unit shards): validation, orphan sweep, seam; plus a check that the bundled copy matches `tarn/plugin`.
 - E2E: `ORCA_BACKGROUND_LAUNCH=1 node tarn/e2e/run-thread-metadata.mjs`. It drives the real dev app through Orca's CLI and DevTools port in a throwaway profile: approve plugin → create thread → set `dataBranchId` and `budget` in the Data panel → seam reaches a local stub server → restart → values shown → delete thread → metadata gone. A standalone script rather than a Playwright spec, since registering a Tarn spec with Orca's test runners would need another hook point. Not in CI yet (it needs a desktop session); run it before merging plugin changes.
 - The deleted-while-not-running path (orphan sweep on start) is covered by unit tests only.
-- CI checks: rebrand grep, license scan, secrets scan.
+- CI checks (`.github/workflows/tarn.yml` plus Orca's unit shards): rebrand check, licence scan (root and `mobile/`), secrets scan (gitleaks over each PR's commits), DCO, hook points.
 
 ## Verification (gate sign-off)
 
 1. R1–R7 checked with evidence links.
 2. After the R6 merge: CI green, E2E passes unchanged.
-3. Every change outside `tarn/` is a listed hook point or Tarn-owned file: `node tarn/scripts/check-hook-points.mjs`, also a CI job in `.github/workflows/tarn.yml`. Passing as of 2026-12-08 (31 files).
-4. Egress check: run a full session (thread, agent, Data panel) while capturing traffic; no request reaches any orca.dev or other Orca-run host.
-5. Fresh clone on a clean machine: README steps → app runs → Data panel works.
+3. Every change outside `tarn/` is a listed hook point or Tarn-owned file: `node tarn/scripts/check-hook-points.mjs`, also a CI job in `.github/workflows/tarn.yml`. Passing as of 2026-12-08 (32 files).
+4. Egress check: run a full session (thread, agent, Data panel) while capturing traffic; no request reaches any orca.dev or other Orca-run host. _2026-12-08: passed for the packaged app at startup and for a dev session without an agent ([ADR 0001](../adr/0001-ade-base.md)). Still to do: a session with an agent running on the user's own model._
+5. Fresh clone on a clean machine: README steps → app runs → Data panel works. _2026-12-08: a fresh `--depth 1` clone on the development Mac passed `pnpm install --frozen-lockfile`, Tarn's unit tests and the full e2e. Not yet done on a machine without the toolchain already installed._
 6. Set status **Done** here; tick the Phase 0 gate in `architecture.md`.
 
 ## Risks

@@ -54,9 +54,20 @@ Tooling worked out of the box: `pnpm install --frozen-lockfile` took 18 s, and `
 
 ## Planned hook points
 
-The live, numbered list is in [`upstream-sync.md`](../upstream-sync.md#hook-points).
+Both are now live: A as hook point A, and B as hook point 2 (which covers six updater gates, not only `updater-setup.ts`). The numbered list is in [`upstream-sync.md`](../upstream-sync.md#hook-points); upstream proposal drafts are in [`upstream-proposals.md`](../upstream-proposals.md).
 
-| #   | File                                               | Change                                        | Upstream proposal                        |
-| --- | -------------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
-| A   | `src/shared/plugins/catalog/plugin-marketplace.ts` | Allow publisher `tarn-ai` for bundled plugins | Configurable bundled-publisher allowlist |
-| B   | `src/main/updater/lifecycle/updater-setup.ts`      | Disable the updater in Tarn builds            | Build-time switch to disable the updater |
+## The worker seam in Phase 2
+
+Phase 0 proved the plugin worker can make outbound HTTP calls: `server.ping` in `tarn/plugin/worker/thread-meta.mjs` calls `<server>/health`, where the server URL is a plugin setting. In Phase 2, the same worker becomes the desktop client of Tarn's control-plane server (the TypeScript API server):
+
+- it registers threads and their data branch and budget there;
+- it forwards agent actions to the guardrail pipeline;
+- it fetches review items (data diff, schema diff, lineage, cost) for the Data panel.
+
+The panel never calls the server itself. Phase 2 adds to this seam:
+
+- authentication (short-lived tokens in OS-keychain-backed storage, not plugin storage);
+- typed request schemas shared with the server;
+- retries, and an offline state in the panel.
+
+The seam check runs unchanged in the e2e (`tarn/e2e/run-thread-metadata.mjs`).
