@@ -206,6 +206,11 @@ async function main() {
   const serverUrl = `http://127.0.0.1:${health.address().port}`
 
   log(`profile ${profile}`)
+  // A fresh clone hasn't built Orca's CLI yet; the dev runner doesn't build it.
+  if (cli(['--help'], { allowFailure: true }).includes('CLI not built')) {
+    log('building the Orca CLI')
+    execFileSync('pnpm', ['run', 'build:cli'], { cwd: repoRoot, env, stdio: 'inherit' })
+  }
   let app = await launchApp()
   try {
     // The bundled plugin is installed, official, and waits for the user's one-time approval.
