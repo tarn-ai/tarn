@@ -62,7 +62,12 @@ Each item links its evidence when checked.
 3. **Import upstream.** Done: `orca` remote, `vendor/orca` branch with the squashed `v1.4.299` tree, merged into the Tarn branch; `architecture.md` and `docs/` moved to `tarn/`; [`upstream-sync.md`](../upstream-sync.md) started.
 4. **CI.** Done: 52 of 58 Orca workflows disabled through the API; only `pr.yml` and its 5 callees run (listed in [`upstream-sync.md`](../upstream-sync.md)). The full PR gate gets confirmed on the first code PR, since docs-only PRs skip most jobs.
 5. **Disable phone-home.** Done. Telemetry, crash uploads and diagnostics were already off in non-official builds (ADR 0001). Hook points 2–4, 6 and 7 turn off the updater, Orca Cloud defaults (accounts and everything behind them: bots, relay, sharing, push), Orca's plugin catalogs with their safety list and install counts, and in-app feedback to orca.dev. Hosted-feature UI stays visible but reports that Orca Cloud isn't configured; hiding it waits for an upstream build switch.
-6. **Rebrand** user-facing surfaces; placeholder app ID; separate data folder. Add the rebrand check to CI.
+6. **Rebrand.** Done. App name, app ID (placeholder), icons (placeholder), window title, installer and package names, separate data folder and README go through the builder overlay, `tarn-identity.ts` and hook points 8–9. The rebrand check is `tarn/tests/rebrand.test.ts`, which Orca's unit shards run in CI. Not rebranded yet, each needing more hook points than it's worth before the merge drill shows how upstream churns:
+   - CLI command: still installs as `orca` (Linux `orca-ide`), so installing Tarn's CLI replaces Orca's.
+   - `orca://` URL scheme, and the Windows `Orca.exe` and Linux `orca-ide` executable names (Orca's installer scripts and launchers name them).
+   - In-app copy that says "Orca" (about 1,800 mentions in the English strings) and about 60 links to orca.dev docs, which still describe the features accurately.
+   - The Windows uninstaller deletes `%LOCALAPPDATA%\Orca\daemon-host`, which belongs to Orca when both are installed.
+   - Bundle-ID lookups for macOS managed preferences, permission prompts and notification settings still use `com.stablyai.orca`.
 7. **Licensing and governance:** `LICENSE`, `NOTICE`, `CONTRIBUTING.md` (DCO, no-relicense pledge), license scan in CI.
 8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup via `resources/plugins/launch/bundled-plugins.json` (planned hook point A in ADR 0001).
 9. **Thread metadata** (R3): worker-side read/write by workspace ID; orphan sweep on activation.

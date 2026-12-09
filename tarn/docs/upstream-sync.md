@@ -55,6 +55,8 @@ Every change to a file outside `tarn/` and `CLAUDE.md`. Each one needs a reason,
 | 5   | `config/scripts/ci/unit-selection/dependency-graph/ci-unit-files.mjs`                                                                                                                            | Add `tarn/**/*.test.ts` to `UNIT_INCLUDE`                                                        | Orca's unit runner (and its CI shards) collect Tarn's tests                                                                                        | Not filed: Tarn-specific                                    |
 | 6   | `src/main/plugins/catalog/plugin-kill-list-service.ts`, `src/main/startup/plugin-startup/main-process-plugins.ts`                                                                                | Kill-list fetcher and install-stats fetch also require `TARN_ORCA_CATALOGS_ENABLED`              | Both fetch orca.dev; they only describe Orca's catalog plugins                                                                                     | Proposal C                                                  |
 | 7   | `src/main/ipc/feedback/feedback-request.ts`                                                                                                                                                      | `postFeedback` refuses unless `TARN_ORCA_FEEDBACK_ENABLED`                                       | In-app feedback posts to orca.dev, which is Orca's inbox                                                                                           | Proposal B                                                  |
+| 8   | `src/main/startup/profile-startup/dev-instance-identity.ts`                                                                                                                                      | `BASE_APP_NAME` and `BASE_APP_USER_MODEL_ID` come from `src/shared/tarn/tarn-identity.ts`        | The running app (dock, menus, Keychain service, Windows app ID) is named Tarn, matching the packaged bundle                                        | Proposal D: one identity module a fork can replace          |
+| 9   | `src/renderer/index.html`                                                                                                                                                                        | `<title>Orca</title>` becomes `<title>Tarn</title>`                                              | Main window title                                                                                                                                  | Proposal D                                                  |
 
 Planned: allow the `tarn-ai` publisher for bundled plugins (`src/shared/plugins/catalog/plugin-marketplace.ts`, [ADR 0001](adr/0001-ade-base.md) planned hook point A).
 
@@ -64,6 +66,10 @@ Upstream never touches these, so they never conflict. Hook points import them.
 
 - `src/shared/tarn/tarn-build-switches.ts`: the switches above. Under Vitest they're on, so Orca's own tests keep testing Orca's behaviour; `tarn/tests/build-switches.test.ts` checks they're off in real builds.
 - `src/shared/tarn/tarn-orca-catalogs.ts`: recognises catalogs published by Orca's maintainers.
+- `src/shared/tarn/tarn-identity.ts`: Tarn's product name, app ID and repository URL.
+- `.github/README.md`: GitHub shows it in place of Orca's root `README.md`, which stays untouched.
+
+Overlays that need no hook point: `tarn/build/electron-builder.config.cjs` (imports Orca's builder config and overrides the user-facing fields) and `tarn/scripts/package.mjs` (builds with it).
 
 Repository settings that change upstream behaviour without touching files (not hook points, but re-check on each sync):
 

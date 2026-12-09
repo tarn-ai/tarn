@@ -1,0 +1,45 @@
+{
+  "$comment": "Dependencies whose licence needs a human decision before Tarn ships them. tarn/scripts/license-scan.mjs fails on any such package missing here. status: accepted | open.",
+  "packages": {
+    "heic-to": {
+      "license": "LGPL-3.0",
+      "status": "accepted",
+      "note": "Runtime. Used unmodified as a separate module; LGPL allows that in an Apache/MIT app if its licence and source location ship with the build."
+    },
+    "jschardet": {
+      "license": "LGPL-2.1+",
+      "status": "accepted",
+      "note": "Runtime. Same as heic-to."
+    },
+    "lightningcss": {
+      "license": "MPL-2.0",
+      "status": "accepted",
+      "note": "Build tool only; not shipped."
+    },
+    "lightningcss-darwin-arm64": {
+      "license": "MPL-2.0",
+      "status": "accepted",
+      "note": "Build tool only; not shipped."
+    },
+    "@stablyai/playwright": {
+      "license": "Unknown",
+      "status": "accepted",
+      "note": "Orca's e2e test tooling; dev only, not shipped."
+    },
+    "@stablyai/playwright-base": {
+      "license": "Unknown",
+      "status": "accepted",
+      "note": "Orca's e2e test tooling; dev only, not shipped."
+    },
+    "@stablyai/playwright-test": {
+      "license": "Unknown",
+      "status": "accepted",
+      "note": "Orca's e2e test tooling; dev only, not shipped."
+    },
+    "@anthropic-ai/claude-agent-sdk": {
+      "license": "Proprietary (Anthropic legal agreements)",
+      "status": "open",
+      "note": "Runtime dependency of Orca's Claude integration. Not open source; redistribution in an Apache 2.0 app needs a decision before v0.0.1: keep under Anthropic's terms, make it optional, or drop it in favour of Claude Code over ACP."
+    }
+  }
+}
