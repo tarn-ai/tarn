@@ -17,6 +17,7 @@ describe('Tarn build switches', () => {
     expect(switches.TARN_UPDATER_ENABLED).toBe(false)
     expect(switches.TARN_ORCA_CLOUD_DEFAULTS_ENABLED).toBe(false)
     expect(switches.TARN_ORCA_CATALOGS_ENABLED).toBe(false)
+    expect(switches.TARN_ORCA_FEEDBACK_ENABLED).toBe(false)
   })
 })
 
