@@ -6,3 +6,6 @@ export const TARN_PRODUCT_NAME = 'Tarn'
 export const TARN_APP_ID = 'io.github.tarn-ai.tarn'
 export const TARN_URL_SCHEME = 'tarn'
 export const TARN_REPOSITORY_URL = 'https://github.com/tarn-ai/tarn'
+
+/** Publisher of Tarn's bundled plugin (`tarn-ai.tarn`), trusted like Orca's official publisher. */
+export const TARN_PLUGIN_PUBLISHER = 'tarn-ai'
