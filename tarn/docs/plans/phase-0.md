@@ -1,0 +1,98 @@
+# Phase 0 plan: Foundations
+
+As of 2026-12-08. Status: **In progress** (R1 done). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
+
+## Purpose
+
+Prove we can build Tarn on a forked ADE without fighting it. Forking alone adds nothing; the deliverable is a Tarn plugin that adds data-specific state and a view to the fork and survives upstream merges cheaply.
+
+**Gate:** the Tarn plugin (thread metadata + stub Data panel) works in the rebranded fork and survives a merge of the next upstream release with conflicts only in listed hook points.
+
+## Decisions
+
+| Topic                 | Decision                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base                  | [Orca](https://github.com/stablyai/orca) (MIT, © Lovecast Inc.). T3 Code only if Orca fails a fallback criterion.                                                                                                                                                                                                                                                                                                                                                             |
+| Fallback criteria     | Fall back if any holds: a workspace can't carry Tarn metadata via the plugin plus at most a couple of hook points; a plugin can't add a panel; the plugin worker can't make outbound HTTP calls.                                                                                                                                                                                                                                                                              |
+| Approach              | Fork for brand and distribution. All Tarn code is one bundled Orca plugin. Plugin API gaps become hook points in our fork **and** are proposed upstream as plugin API changes (issue first, small PR, per Orca's `.github/CONTRIBUTING.md`).                                                                                                                                                                                                                                  |
+| Upstream tracking     | Fork from the latest stable release tag; merge release tags, never `main`. Each tag we take lands as one squashed commit on `vendor/orca`, which `main` merges ([procedure](../upstream-sync.md)).                                                                                                                                                                                                                                                                            |
+| Repo                  | This repo (`tarn-ai` org) imports Orca's release trees, not its per-commit history (about 4.6 GB, over GitHub's 2 GB push limit). Not a GitHub fork, so it stays private until the gate.                                                                                                                                                                                                                                                                                      |
+| Layout                | Everything Tarn-owned under top-level `tarn/`: `tarn/plugin/` (build-less; copied into the app's bundled plugins at package time, not in the pnpm workspace), `tarn/docs/` (plans, reports, research notes, ADRs), `tarn/architecture.md`. `CLAUDE.md` at root. Orca's `AGENTS.md`, `.claude/` and `docs/` untouched.                                                                                                                                                         |
+| Terminology           | Tarn UI and docs say **thread**; underneath it is an Orca workspace. "Workspace" is reserved for Databricks workspaces. Orca's own UI strings are not renamed in Phase 0.                                                                                                                                                                                                                                                                                                     |
+| Metadata store        | Plugin key-value storage (`storage:own`), keyed by workspace ID. Orphans removed at startup by diffing against `workspace.list` (folder workspaces have no delete event).                                                                                                                                                                                                                                                                                                     |
+| Server                | No Tarn code in Orca's server. The plugin worker is the seam; in Phase 2 it calls our own control-plane API.                                                                                                                                                                                                                                                                                                                                                                  |
+| Rebrand               | Applied through overlays (a Tarn electron-builder config that imports Orca's and overrides fields, plus a packaging script), not edits to `package.json` or Orca's builder config. User-facing only: app name, icons, app ID, CLI command, data folder (Tarn and Orca installable side by side), window titles, installer names, links to orca.dev. Internal names (`@orca/*`, `orca-plugin.json`, `orca-plugin-frame://`) stay. App ID placeholder `io.github.tarn-ai.tarn`. |
+| Disabled, not deleted | PostHog telemetry, `electron-updater`, crash reporting, Orca Bots, cloud/VM features, accounts, relay, official and community plugin catalogs. Via flags or hook points. Only the bundled Tarn plugin and locally added plugins load.                                                                                                                                                                                                                                         |
+| Mobile                | Out. `mobile/` untouched, not built, not published.                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| CI                    | GitHub Actions is off for the repo until step 4. Keep Orca's PR checks (lint, typecheck, unit, e2e) on macOS, Linux, Windows. Disable release, deploy, mirror, Homebrew, docs-site and mobile workflows with `gh workflow disable` (repo state, no file edits). Add one Tarn release workflow for unsigned dev builds.                                                                                                                                                        |
+| Agent instructions    | Upstream code follows Orca's `AGENTS.md`. `tarn/` follows `CLAUDE.md`, including its test policy.                                                                                                                                                                                                                                                                                                                                                                             |
+| Agents                | Orca's agent integrations used as shipped. No AI or agent work in Phase 0.                                                                                                                                                                                                                                                                                                                                                                                                    |
+
+Out of scope (Phase 1+): our agent harness, real notebook/SQL/results views, Jupyter, control-plane server, Python worker, Postgres, adapters, guardrails, MCP tools.
+
+## Exit requirements
+
+Each item links its evidence when checked.
+
+- [x] **R1. Base confirmed.** Orca `v1.4.299`; evidence: [ADR 0001](../adr/0001-ade-base.md).
+- [ ] **R2. Plugin isolation.** All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link.
+- [ ] **R3. Thread metadata.** Each thread has `dataBranchId` (placeholder string) and `budget` (amount + unit) in plugin storage, keyed by workspace ID. Survives app restart. Orphans are removed at startup.
+- [ ] **R4. Stub Data panel.** Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
+- [ ] **R5. Worker seam.** The plugin worker makes an outbound HTTP call to a local test endpoint. One-paragraph note in ADR 0001 on how Phase 2 uses this seam.
+- [ ] **R6. Upstream merge.** Merge the next stable Orca release tag. Pass: R3–R5 still work, CI green, conflicts only in listed hook points. Conflicts recorded in ADR 0001.
+- [ ] **R7. Housekeeping.**
+  - Rebrand per Decisions; rebrand check in CI passes; README says unofficial fork of Orca.
+  - Name check for "Tarn" (npm, GitHub, app stores, trademark search) recorded; final app ID set before `v0.0.1`.
+  - Apache 2.0 `LICENSE`; `NOTICE` keeps Orca's MIT notice (© 2026 Lovecast Inc.); license scan in CI passes, including subfolder licenses.
+  - `CONTRIBUTING.md` (DCO) with the no-relicense pledge.
+  - Everything in "Disabled, not deleted" is off.
+  - Tag `v0.0.1` with unsigned dev builds for macOS, Linux, Windows; repo made public.
+
+## Implementation steps
+
+1. **Spike Orca.** Build and run it. Build a throwaway plugin covering R3–R5, and answer:
+   - Can a plugin be bundled/preinstalled? If not, where is the one hook point?
+   - Does the worker get outbound network access?
+   - Where is plugin storage on disk, and does it survive restart and upgrades?
+   - What does each item in "Disabled, not deleted" need to be switched off (flag, env, hook point)?
+   - Which CI workflows need Orca secrets?
+   - Upstream churn in the files we'd hook (`git log` on those paths).
+     If a fallback criterion fails, repeat on T3 Code.
+2. **ADR 0001** (R1). Update `architecture.md`.
+3. **Import upstream.** Done: `orca` remote, `vendor/orca` branch with the squashed `v1.4.299` tree, merged into the Tarn branch; `architecture.md` and `docs/` moved to `tarn/`; [`upstream-sync.md`](../upstream-sync.md) started.
+4. **CI.** Disable release/deploy/mirror/Homebrew/docs/mobile workflows. Confirm PR checks run green on the fork as-is.
+5. **Disable phone-home** (telemetry, updater, crash reporting, bots, cloud, accounts, relay, catalogs). Record each hook point.
+6. **Rebrand** user-facing surfaces; placeholder app ID; separate data folder. Add the rebrand check to CI.
+7. **Licensing and governance:** `LICENSE`, `NOTICE`, `CONTRIBUTING.md` (DCO, no-relicense pledge), license scan in CI.
+8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup via `resources/plugins/launch/bundled-plugins.json` (hook point 1 in ADR 0001).
+9. **Thread metadata** (R3): worker-side read/write by workspace ID; orphan sweep on activation.
+10. **Data panel** (R4): on load and on `workspace.changed`, the panel asks the worker for the focused workspace (panels' `workspace.readContext` omits `workspaceId`), then gets/sets metadata via `plugin.request`.
+11. **Worker seam** (R5): outbound HTTP to a local test endpoint.
+12. **Propose hook points upstream:** one issue per plugin API gap.
+13. **Update `CLAUDE.md`:** build/lint/test commands, `tarn/` vs upstream rules.
+14. **Merge drill** (R6) on the next stable release tag.
+15. **Release:** final app ID, tag `v0.0.1`, unsigned builds, repo public.
+
+## Testing
+
+- Orca's PR checks stay green on all three OSes.
+- `tarn/plugin` unit tests (Vitest): metadata get/set, defaults for threads without metadata, orphan sweep.
+- E2E (Orca's Playwright Electron setup, `ORCA_BACKGROUND_LAUNCH=1`): create thread → set `dataBranchId` and `budget` in the Data panel → restart app → values shown → delete thread → restart → metadata gone.
+- Worker seam test: worker reaches a local stub HTTP server.
+- CI checks: rebrand grep, license scan, secrets scan.
+
+## Verification (gate sign-off)
+
+1. R1–R7 checked with evidence links.
+2. After the R6 merge: CI green, E2E passes unchanged.
+3. `git diff vendor/orca --stat -- ':!tarn' ':!CLAUDE.md'` lists only hook points in `tarn/docs/upstream-sync.md` (plus `LICENSE`, `NOTICE`, `CONTRIBUTING.md`, README and brand assets).
+4. Egress check: run a full session (thread, agent, Data panel) while capturing traffic; no request reaches any orca.dev or other Orca-run host.
+5. Fresh clone on a clean machine: README steps → app runs → Data panel works.
+6. Set status **Done** here; tick the Phase 0 gate in `architecture.md`.
+
+## Risks
+
+- **Plugin API is alpha.** Host API v1 promises additive changes only; feature-detect with `orca.host.has`.
+- **High upstream churn** (about 18.8k commits and 94 stable tags in 90 days, per ADR 0001). Release-tag merges and plugin isolation contain it; R6 measures it.
+- **Agent tool hooks block only for Claude Code** (`agent.tool.before`). Not a Phase 0 problem; Phase 2 guardrails must not rely on it for other agents.
+- **Orca's hosted features keep growing.** Every upstream merge must re-run the egress check.

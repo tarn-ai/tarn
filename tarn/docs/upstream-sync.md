@@ -1,0 +1,57 @@
+# Upstream sync: Orca
+
+As of 2026-12-08. How Tarn takes Orca releases, and every place Tarn changes Orca's files.
+
+## Model
+
+- **Remote `orca`**: `https://github.com/stablyai/orca.git`, with `tagOpt = --no-tags` so Orca's tags never mix with ours.
+- **Branch `vendor/orca`**: one squashed commit per Orca release we take, each holding that release's exact tree. No Tarn changes ever land here.
+- **Tarn branches** merge `vendor/orca`. Because each vendor commit's parent is the previous one, a sync is a normal 3-way merge against the release we took last.
+- Orca's per-commit history is not imported (about 4.6 GB, over GitHub's 2 GB push limit). For blame, use the upstream commit named in each vendor commit message.
+
+| Vendor commit | Orca tag   | Upstream commit                                                                                   |
+| ------------- | ---------- | ------------------------------------------------------------------------------------------------- |
+| `c3dd96da`    | `v1.4.299` | [`b6a24704a9b`](https://github.com/stablyai/orca/commit/b6a24704a9b6c1449045e8c37a91cd07b0c4f848) |
+
+## Taking a new release
+
+Only stable tags (`vX.Y.Z`), never `main` or release candidates. Orca tags about one stable release a day ([ADR 0001](adr/0001-ade-base.md)); which ones to take is decided per sync, not on a schedule.
+
+```bash
+TAG=v1.4.300   # the release to take
+git fetch --depth 1 orca "refs/tags/$TAG:refs/orca-tags/$TAG"
+C=$(git rev-parse "refs/orca-tags/$TAG^{commit}")
+T=$(git rev-parse "refs/orca-tags/$TAG^{tree}")
+V=$(git commit-tree "$T" -p vendor/orca -m "Import Orca $TAG" -m "Upstream: https://github.com/stablyai/orca/tree/$TAG (commit $C).")
+git branch -f vendor/orca "$V"
+git push origin vendor/orca
+git switch -c "sync-orca-$TAG" origin/main
+git merge vendor/orca
+```
+
+Then:
+
+1. Resolve conflicts. They must only appear in hook points listed below; a conflict anywhere else means a Tarn change leaked outside `tarn/` or the hook list is stale.
+2. Run the checks in `CLAUDE.md` and the Tarn plugin tests.
+3. Re-run the egress check (Orca adds hosted features often).
+4. Add the row to the table above, record conflicts in the PR, open the PR.
+
+## Conflict policy
+
+- Upstream wins outside hook points. Re-apply our change on top of their new code rather than keeping our old version.
+- If a hook point conflicts on most syncs, move it into an overlay or push harder on its upstream proposal.
+- When upstream ships an API that covers a hook point, delete the hook point in the same sync.
+
+## Hook points
+
+Every change to a file outside `tarn/` and `CLAUDE.md`. Each one needs a reason, and an upstream issue or PR once filed.
+
+| #   | File | Change   | Why | Upstream |
+| --- | ---- | -------- | --- | -------- |
+| –   | –    | None yet | –   | –        |
+
+Planned (from [ADR 0001](adr/0001-ade-base.md)): allow the `tarn-ai` publisher for bundled plugins (`src/shared/plugins/catalog/plugin-marketplace.ts`), and disable the updater in Tarn builds (`src/main/updater/lifecycle/updater-setup.ts`).
+
+Repository settings that change upstream behaviour without touching files (not hook points, but re-check on each sync):
+
+- GitHub Actions disabled for the repo during Phase 0 step 3; step 4 re-enables it with only the PR-check workflows active.
