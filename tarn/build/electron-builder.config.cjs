@@ -43,6 +43,11 @@ module.exports = {
   appImage: { ...orca.appImage, artifactName: 'tarn-linux-${arch}.${ext}' },
   deb: { ...orca.deb, packageName: 'tarn', artifactName: 'tarn_${version}_${arch}.${ext}' },
   rpm: { ...orca.rpm, packageName: 'tarn', artifactName: 'tarn-${version}.${arch}.${ext}' },
+  // Ship Tarn's licence and the notice that keeps Orca's MIT text.
+  extraResources: [
+    { from: resolve(__dirname, '../../LICENSE'), to: 'LICENSE' },
+    { from: resolve(__dirname, '../../NOTICE'), to: 'NOTICE' }
+  ],
   // No update feed until Tarn publishes releases of its own (the updater is off: hook point 2).
   publish: null
 }
