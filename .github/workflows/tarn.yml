@@ -74,6 +74,7 @@ jobs:
   hook-points:
     name: Hook points listed
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
