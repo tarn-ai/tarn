@@ -82,7 +82,7 @@ Each item links its evidence when checked.
 
 - Orca's PR checks stay green on all three OSes.
 - `tarn/plugin` unit tests (Vitest, `tarn/tests/plugin/`, run in Orca's unit shards): validation, orphan sweep, seam; plus a check that the bundled copy matches `tarn/plugin`.
-- E2E: `ORCA_BACKGROUND_LAUNCH=1 node tarn/e2e/run-thread-metadata.mjs`. It drives the real dev app through Orca's CLI and DevTools port in a throwaway profile: approve plugin → create thread → set `dataBranchId` and `budget` in the Data panel → seam reaches a local stub server → restart → values shown → delete thread → metadata gone. A standalone script rather than a Playwright spec, since registering a Tarn spec with Orca's test runners would need another hook point. Not in CI yet (it needs a desktop session); run it before merging plugin changes.
+- E2E: `ORCA_BACKGROUND_LAUNCH=1 node tarn/e2e/run-thread-metadata.mjs`. It drives the real dev app through Orca's CLI and DevTools port in a throwaway profile: approve plugin → create thread → set `dataBranchId` and `budget` in the Data panel → seam reaches a local stub server → restart → values shown → delete thread → metadata gone. A standalone script rather than a Playwright spec, since registering a Tarn spec with Orca's test runners would need another hook point. CI runs it on a clean macOS runner (`.github/workflows/tarn-e2e.yml`) for PRs touching the plugin, e2e or tests.
 - The deleted-while-not-running path (orphan sweep on start) is covered by unit tests only.
 - CI checks (`.github/workflows/tarn.yml` plus Orca's unit shards): rebrand check, licence scan (root and `mobile/`), secrets scan (gitleaks over each PR's commits), DCO, hook points.
 
