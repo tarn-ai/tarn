@@ -39,7 +39,7 @@ Tooling worked out of the box: `pnpm install --frozen-lockfile` took 18 s, and `
 
    Egress capture (90 s after launch, `lsof`): no connection to `orca.dev` (Cloudflare) or any Orca-run host. Two outbound connections, both from dev-mode or agent tooling: the npm registry (agent-CLI version checks in `src/main/agent-cli-update/`, plus the dev-only React Grab version check) and one Vercel-hosted address not attributed. The packaged-build egress check (verification step 4) must confirm these.
 
-   **Packaged-build check (2026-12-08, unsigned `Tarn.app` from `tarn/scripts/package.mjs`, hook points 2–9 applied, 3 launches of 50–60 s, `lsof` per process):** no connection to any Orca-run host. Every outbound connection came from the network service, all from Orca's agent-CLI update checker (`src/main/agent-cli-update/`): the npm registry (Cloudflare `2606:4700::6810:*`), `api.github.com` releases for installed agent CLIs (`140.82.11x.x`, reverse DNS `*.github.com`), and once `raw.githubusercontent.com` (GitHub's CDN `2606:50c0:8001::154`) for the model-requirements JSON kept in Orca's repo. These are third-party version checks, so they stay; the JSON is the one piece of Orca-controlled remote content Tarn still reads. The Vercel address from the dev capture didn't appear, so it was dev tooling. Still to do: an egress check during a full session (thread, agent, Data panel) once the plugin exists.
+   **Packaged-build check (2026-12-08, unsigned `Tarn.app` from `tarn/scripts/package.mjs`, hook points 2–9 applied, 3 launches of 50–60 s, `lsof` per process):** no connection to any Orca-run host. Every outbound connection came from the network service, all from Orca's agent-CLI update checker (`src/main/agent-cli-update/`): the npm registry (Cloudflare `2606:4700::6810:*`), `api.github.com` releases for installed agent CLIs (`140.82.11x.x`, reverse DNS `*.github.com`), and once `raw.githubusercontent.com` (GitHub's CDN `2606:50c0:8001::154`) for the model-requirements JSON kept in Orca's repo. These are third-party version checks, so they stay; the JSON is the one piece of Orca-controlled remote content Tarn still reads. The Vercel address from the dev capture didn't appear, so it was dev tooling. **Session check (2026-12-08, dev build, during `tarn/e2e/run-thread-metadata.mjs`: approve plugin, create thread, Data panel save, seam, restart, delete):** no Orca-run host. Orca's hosts resolve to Cloudflare (`orca.dev`, `app.orca.dev`, `oidc.orca.dev`, `onorca.dev`) and `35.190.38.250` (`login`, `relay`, `share`, `push.onorca.dev`, `connector.orca.dev`); none appeared. Outbound connections went to Vercel `216.150.1.1` and `216.150.16.1` (`react-grab.com`, Orca's dev-only React Grab check, so not in packaged builds) and Google `2607:f8b0:4004:c2f::5f` (`*.1e100.net`, a Google service; not seen in the packaged run). Not covered: a session with an agent running, which needs an agent CLI and the user's own model credentials.
 
 5. **CI workflows.** 58 workflows; 17 use repository secrets (release, signing, mirrors, docs deploy, bots). The other 41, including `pr.yml`, `unit-tests.yml` and `e2e.yml`, need no secrets.
 6. **Upstream churn.** Very high: about 18.8k commits and 94 stable tags in the 90 days before `v1.4.299`. Hot files: `package.json` (241 commits), `config/electron-builder.config.cjs` (133), `electron.vite.config.ts` (55). The hook-point files are cool: `plugin-marketplace.ts` (6), `plugin-bundled-bootstrap.ts` (2), `updater-setup.ts` (12).
@@ -54,9 +54,20 @@ Tooling worked out of the box: `pnpm install --frozen-lockfile` took 18 s, and `
 
 ## Planned hook points
 
-The live, numbered list is in [`upstream-sync.md`](../upstream-sync.md#hook-points).
+Both are now live: A as hook point A, and B as hook point 2 (which covers six updater gates, not only `updater-setup.ts`). The numbered list is in [`upstream-sync.md`](../upstream-sync.md#hook-points); upstream proposal drafts are in [`upstream-proposals.md`](../upstream-proposals.md).
 
-| #   | File                                               | Change                                        | Upstream proposal                        |
-| --- | -------------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
-| A   | `src/shared/plugins/catalog/plugin-marketplace.ts` | Allow publisher `tarn-ai` for bundled plugins | Configurable bundled-publisher allowlist |
-| B   | `src/main/updater/lifecycle/updater-setup.ts`      | Disable the updater in Tarn builds            | Build-time switch to disable the updater |
+## The worker seam in Phase 2
+
+Phase 0 proved the plugin worker can make outbound HTTP calls: `server.ping` in `tarn/plugin/worker/thread-meta.mjs` calls `<server>/health`, where the server URL is a plugin setting. In Phase 2, the same worker becomes the desktop client of Tarn's control-plane server (the TypeScript API server):
+
+- it registers threads and their data branch and budget there;
+- it forwards agent actions to the guardrail pipeline;
+- it fetches review items (data diff, schema diff, lineage, cost) for the Data panel.
+
+The panel never calls the server itself. Phase 2 adds to this seam:
+
+- authentication (short-lived tokens in OS-keychain-backed storage, not plugin storage);
+- typed request schemas shared with the server;
+- retries, and an offline state in the panel.
+
+The seam check runs unchanged in the e2e (`tarn/e2e/run-thread-metadata.mjs`).
