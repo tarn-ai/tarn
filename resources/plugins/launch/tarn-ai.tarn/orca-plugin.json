@@ -1,0 +1,26 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "publisher": "tarn-ai",
+  "id": "tarn",
+  "name": "Tarn",
+  "version": "0.0.1",
+  "description": "Tarn's data layer for threads: per-thread data branch and compute budget, the Data panel, and the link to Tarn's control plane.",
+  "repository": "https://github.com/tarn-ai/tarn",
+  "engines": { "orca": ">=1.4.247" },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "data",
+        "title": "Data",
+        "icon": "database",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "events": [{ "on": "workspace.removed" }]
+  },
+  "capabilities": [{ "kind": "storage:own" }, { "kind": "workspace:read" }]
+}
