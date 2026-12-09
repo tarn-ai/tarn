@@ -64,7 +64,7 @@ Each item links its evidence when checked.
 5. **Disable phone-home** (telemetry, updater, crash reporting, bots, cloud, accounts, relay, catalogs). Record each hook point.
 6. **Rebrand** user-facing surfaces; placeholder app ID; separate data folder. Add the rebrand check to CI.
 7. **Licensing and governance:** `LICENSE`, `NOTICE`, `CONTRIBUTING.md` (DCO, no-relicense pledge), license scan in CI.
-8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup via `resources/plugins/launch/bundled-plugins.json` (hook point 1 in ADR 0001).
+8. **Tarn plugin** in `tarn/plugin/`: manifest (`trusted-worker`, capabilities `workspace:read`, `storage:own`), bundled at startup via `resources/plugins/launch/bundled-plugins.json` (planned hook point A in ADR 0001).
 9. **Thread metadata** (R3): worker-side read/write by workspace ID; orphan sweep on activation.
 10. **Data panel** (R4): on load and on `workspace.changed`, the panel asks the worker for the focused workspace (panels' `workspace.readContext` omits `workspaceId`), then gets/sets metadata via `plugin.request`.
 11. **Worker seam** (R5): outbound HTTP to a local test endpoint.

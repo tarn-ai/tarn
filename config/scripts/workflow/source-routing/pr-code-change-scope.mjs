@@ -19,10 +19,12 @@ const DOCS_ONLY_FILES = new Set([
   'Claude.md',
   '.github/CONTRIBUTING.md',
   '.github/pull_request_template.md',
-  '.github/CODEOWNERS'
+  '.github/CODEOWNERS',
+  // Tarn hook point 1: Tarn's docs (tarn/docs/upstream-sync.md).
+  'tarn/architecture.md'
 ])
 
-const DOCS_ONLY_PREFIXES = ['docs/', '.github/ISSUE_TEMPLATE/']
+const DOCS_ONLY_PREFIXES = ['docs/', '.github/ISSUE_TEMPLATE/', 'tarn/docs/']
 
 export const PR_CHECK_JOBS = [
   'static_analysis',
