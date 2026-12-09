@@ -50,3 +50,18 @@ jobs:
         run: |
           pnpm install --frozen-lockfile --ignore-scripts
           node tarn/scripts/license-scan.mjs
+
+  hook-points:
+    name: Hook points listed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Every change outside tarn/ is a listed hook point
+        run: |
+          git fetch --no-tags origin vendor/orca
+          node tarn/scripts/check-hook-points.mjs origin/vendor/orca
