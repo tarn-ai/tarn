@@ -68,11 +68,11 @@ jobs:
       - name: Checksums
         shell: bash
         run: |
-          cd dist
           shopt -s nullglob
           files=(${{ matrix.artifacts }})
-          files=("${files[@]#dist/}")
           test ${#files[@]} -gt 0
+          files=("${files[@]#dist/}")
+          cd dist
           if command -v sha256sum >/dev/null; then sha256sum "${files[@]}"; else shasum -a 256 "${files[@]}"; fi > "SHA256SUMS-${{ runner.os }}.txt"
           cat "SHA256SUMS-${{ runner.os }}.txt"
       - uses: actions/upload-artifact@v7

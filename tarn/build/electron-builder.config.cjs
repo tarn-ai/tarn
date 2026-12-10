@@ -40,7 +40,9 @@ module.exports = {
       }
     }
   },
-  appImage: { ...orca.appImage, artifactName: 'tarn-linux-${arch}.${ext}' },
+  // Orca's afterPack checks the AppImage is named orca-linux[-arm64].AppImage, so keep Orca's
+  // name here; tarn/scripts/package.mjs renames it to tarn-linux-<arch>.AppImage afterwards.
+  appImage: { ...orca.appImage },
   deb: { ...orca.deb, packageName: 'tarn', artifactName: 'tarn_${version}_${arch}.${ext}' },
   rpm: { ...orca.rpm, packageName: 'tarn', artifactName: 'tarn-${version}.${arch}.${ext}' },
   // Ship Tarn's licence and the notice that keeps Orca's MIT text.

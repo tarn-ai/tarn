@@ -3,7 +3,7 @@
 //   node tarn/scripts/package.mjs           # unpacked app for this OS (fastest)
 //   node tarn/scripts/package.mjs --dist    # installers for this OS (dmg/zip, nsis, AppImage/deb/rpm)
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, renameSync } from 'node:fs'
 
 // On Windows the shell finds pnpm whether it's installed as pnpm.exe or a pnpm.cmd shim.
 const pnpm = 'pnpm'
@@ -51,3 +51,16 @@ run(
   // Unsigned builds: skip code signing even if a signing identity is on this machine.
   { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
 )
+
+// Orca's build insists on its own AppImage names (see tarn/build/electron-builder.config.cjs).
+if (dist && process.platform === 'linux') {
+  for (const [from, to] of [
+    ['orca-linux.AppImage', 'tarn-linux-x64.AppImage'],
+    ['orca-linux-arm64.AppImage', 'tarn-linux-arm64.AppImage']
+  ]) {
+    if (existsSync(`dist/${from}`)) {
+      renameSync(`dist/${from}`, `dist/${to}`)
+      console.log(`[tarn:package] dist/${from} -> dist/${to}`)
+    }
+  }
+}
