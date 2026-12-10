@@ -1,4 +1,3 @@
-import { TARN_UPDATER_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { app } from 'electron'
 import { isMacInstallRequested } from '../mac-install/updater-mac-install'
 import type { UpdateCheckOptions } from '../../../shared/updater/update-status-types'
@@ -12,6 +11,7 @@ import { UpdaterCodedError } from './updater-coded-error'
 import { UpdaterScheduling } from './updater-scheduling'
 import { isPendingTeamRestart, ReleaseFeedPreflightError } from './updater-state'
 import type { UpdateCheckVariant } from './updater-types'
+import { UPDATE_FEED_AVAILABLE } from '../update-feed'
 
 export abstract class UpdaterMenuChecks extends UpdaterScheduling {
   protected checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
@@ -25,7 +25,7 @@ export abstract class UpdaterMenuChecks extends UpdaterScheduling {
     ) {
       return
     }
-    if (!(app.isPackaged && TARN_UPDATER_ENABLED)) {
+    if (!app.isPackaged || !UPDATE_FEED_AVAILABLE) {
       this.sendStatus({ state: 'not-available', userInitiated: true })
       return
     }

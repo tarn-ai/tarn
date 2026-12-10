@@ -1,4 +1,3 @@
-import { TARN_ORCA_CATALOGS_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import {
   findKilledPlugin,
   isPluginKillListTooFarInFuture,
@@ -38,9 +37,9 @@ export class PluginKillListService {
     fetcher?: PluginKillListFetcher
   }) {
     this.store = options.store ?? new PluginKillListStore(options.pluginsDataDir)
-    this.fetcher =
-      options.fetcher ??
-      (TARN_ORCA_CATALOGS_ENABLED ? () => fetchPluginKillList() : async () => emptyKillList())
+    // Why empty by default: the safety list is published on orca.dev for Orca's catalogs, which
+    // Tarn doesn't load. Tarn has no catalog of its own yet.
+    this.fetcher = options.fetcher ?? (async () => emptyKillList())
   }
 
   async initialize(): Promise<void> {

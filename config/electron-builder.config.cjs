@@ -140,16 +140,21 @@ const { generateNodeCompileCache } = require('./scripts/generate-node-compile-ca
 // Dev channels need release bundle ID/signature/notarization so Squirrel.Mac accepts updates and macOS retains app identity.
 const isMacHourly = process.env.ORCA_MAC_HOURLY === '1'
 const isMacAdhoc = process.env.ORCA_MAC_ADHOC === '1'
-// Keep Windows dev flags separate: mac flags enable hardened runtime/notarization/global signing, which would demand an unavailable Windows cert.
+// Keep Windows/Linux dev flags separate: mac flags enable hardened runtime/notarization/global signing, which would demand an unavailable cert.
 const isWinHourly = process.env.ORCA_WIN_HOURLY === '1'
 const isWinAdhoc = process.env.ORCA_WIN_ADHOC === '1'
 const isWinDevChannel = isWinHourly || isWinAdhoc
+const isLinuxHourly = process.env.ORCA_LINUX_HOURLY === '1'
+const isLinuxAdhoc = process.env.ORCA_LINUX_ADHOC === '1'
+const isLinuxDevChannel = isLinuxHourly || isLinuxAdhoc
 const isMacRelease = process.env.ORCA_MAC_RELEASE === '1' || isMacHourly || isMacAdhoc
 const isLinuxArm64Release = process.env.ORCA_LINUX_ARM64_RELEASE === '1'
 const localBuildVersion =
-  isMacRelease || isWinDevChannel ? undefined : process.env.ORCA_LOCAL_BUILD_VERSION
-const isHourlyChannel = isMacHourly || isWinHourly
-const isAdhocChannel = isMacAdhoc || isWinAdhoc
+  isMacRelease || isWinDevChannel || isLinuxDevChannel
+    ? undefined
+    : process.env.ORCA_LOCAL_BUILD_VERSION
+const isHourlyChannel = isMacHourly || isWinHourly || isLinuxHourly
+const isAdhocChannel = isMacAdhoc || isWinAdhoc || isLinuxAdhoc
 const devChannelBuildVersion = isHourlyChannel
   ? process.env.ORCA_HOURLY_BUILD_VERSION
   : isAdhocChannel
@@ -157,7 +162,9 @@ const devChannelBuildVersion = isHourlyChannel
     : undefined
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
 const devChannelRepo = isHourlyChannel ? 'orca-hourly' : isAdhocChannel ? 'orca-adhoc' : null
-const appId = 'com.stablyai.orca'
+// Reverse-DNS on the tarn-ai GitHub org (docs/plans/phase-0.md, name check). Changing it moves the
+// data folder and breaks updates, so switch to an owned domain before 1.0 or not at all.
+const appId = 'io.github.tarn-ai.tarn'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -194,9 +201,9 @@ const pluginAuthorTypingsResources = {
   filter: ['declarative/*.d.ts', 'types/*.d.ts']
 }
 // Packaged main/CLI/SSH/speech paths lack pnpm links; copy runtime closure so bare requires cannot fall through to checkout dependencies.
-// Ship only the 166KB emoji dataset used by worktree naming, not all 49MB of emojibase-data.
+// Ship the vendored 166KB emoji dataset used by worktree naming at the same runtime require path.
 const emojiShortcodeDatasetResource = {
-  from: 'node_modules/emojibase-data/en/shortcodes/emojibase.json',
+  from: 'src/shared/text/emojibase-en-shortcodes.json',
   to: 'node_modules/emojibase-data/en/shortcodes/emojibase.json'
 }
 // The native dependency rebuild runs after beforePack and replaces node-pty/build.
@@ -220,6 +227,9 @@ function createPlatformRustHelperResources(platform) {
 }
 
 const commonExtraResources = [
+  // Tarn's Apache 2.0 licence and the notice that keeps Orca's MIT text.
+  { from: 'LICENSE', to: 'LICENSE' },
+  { from: 'NOTICE', to: 'NOTICE' },
   {
     from: `${journalFileLockBuildDir}/\${arch}`,
     to: 'bin',
@@ -316,15 +326,22 @@ const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Orca',
-  protocols: [{ name: 'Orca', schemes: ['orca'] }],
+  productName: 'Tarn',
+  // The `orca://` scheme stays until the code that handles deep links is renamed with it.
+  protocols: [{ name: 'Tarn', schemes: ['orca'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
-  ...(devChannelBuildVersion
-    ? { extraMetadata: { version: devChannelBuildVersion } }
-    : localBuildVersion
-      ? { extraMetadata: { version: localBuildVersion } }
-      : {}),
+  // Electron names the user-data folder after the packaged package.json name, so Tarn and Orca
+  // keep separate data and install side by side.
+  extraMetadata: {
+    name: 'tarn',
+    productName: 'Tarn',
+    ...(devChannelBuildVersion
+      ? { version: devChannelBuildVersion }
+      : localBuildVersion
+        ? { version: localBuildVersion }
+        : {})
+  },
   directories: {
     buildResources: 'resources/build'
   },
@@ -347,7 +364,6 @@ module.exports = {
     // Worktree-local build, typecheck, test, and lint caches are development inputs.
     '!.cache{,/**/*}',
     '!.tmp{,/**/*}',
-    '!.anti-slop-plugin{,/**/*}',
     '!.mcp.json',
     '!docs{,/**/*}',
     '!mobile{,/**/*}',
@@ -832,7 +848,9 @@ module.exports = {
     })
   },
   win: {
+    // Orca's launchers and installer scripts name the executable; renaming it goes with them.
     executableName: 'Orca',
+    icon: 'resources/build/icon.png',
     // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
     // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
     // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
@@ -973,14 +991,17 @@ module.exports = {
         to: 'MacOS/orca-provider-exec'
       }
     ],
+    artifactName: 'tarn-macos-${arch}.${ext}',
+    // TARN_MAC_ARCH (config/scripts/release/package.mjs --arch) packages one architecture, so
+    // each build runs on matching hardware rather than under Rosetta.
     target: [
       {
         target: 'dmg',
-        arch: ['x64', 'arm64']
+        arch: process.env.TARN_MAC_ARCH ? [process.env.TARN_MAC_ARCH] : ['x64', 'arm64']
       },
       {
         target: 'zip',
-        arch: ['x64', 'arm64']
+        arch: process.env.TARN_MAC_ARCH ? [process.env.TARN_MAC_ARCH] : ['x64', 'arm64']
       }
     ]
   },
@@ -988,7 +1009,8 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'orca-macos-${arch}.${ext}',
+    title: 'Tarn',
+    artifactName: 'tarn-macos-${arch}.${ext}',
     // LZFSE (macOS 10.11+, app requires 13.4+) is smaller and faster to mount than UDZO.
     format: 'ULFO'
   },
@@ -1004,7 +1026,7 @@ module.exports = {
       entry: {
         // Why: Electron reports WM_CLASS=orca for the visible Linux window;
         // GNOME docks need an exact match to group it with orca-ide.desktop.
-        StartupWMClass: 'orca',
+        StartupWMClass: 'tarn',
         // Why: without GenericName/Keywords, searches like "coding" or "agent" miss Orca,
         // and the bare name collides with the GNOME screen reader.
         GenericName: 'IDE',
@@ -1039,15 +1061,15 @@ module.exports = {
     ],
     // Keep local artifacts aligned with the release pipeline.
     target: ['AppImage', 'deb', 'rpm'],
-    maintainer: 'stablyai',
+    maintainer: 'tarn-ai',
     category: 'Development;IDE'
   },
   appImage: {
     artifactName: isLinuxArm64Release ? 'orca-linux-arm64.${ext}' : 'orca-linux.${ext}'
   },
   deb: {
-    packageName: 'orca-ide',
-    artifactName: 'orca-ide_${version}_${arch}.${ext}',
+    packageName: 'tarn',
+    artifactName: 'tarn_${version}_${arch}.${ext}',
     // Headless Chromium still needs display service; orca serve starts packaged Xvfb when available (ensure-virtual-display.ts).
     depends: [
       ...debElectronRuntimeDependencies,
@@ -1066,8 +1088,8 @@ module.exports = {
     fpm: appImageNodeRuntimeFpmArgs
   },
   rpm: {
-    packageName: 'orca-ide',
-    artifactName: 'orca-ide-${version}.${arch}.${ext}',
+    packageName: 'tarn',
+    artifactName: 'tarn-${version}.${arch}.${ext}',
     // Why: see deb depends. RPM distros ship Xvfb as xorg-x11-server-Xvfb (there
     // is no `xvfb` package), so the name differs from the deb here.
     depends: [
@@ -1092,8 +1114,8 @@ module.exports = {
   npmRebuild: true,
   publish: {
     provider: 'github',
-    owner: 'stablyai',
-    repo: devChannelRepo ?? 'orca',
+    owner: 'tarn-ai',
+    repo: devChannelRepo ?? 'tarn',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()

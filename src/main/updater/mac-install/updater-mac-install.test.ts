@@ -5,6 +5,8 @@ import { UpdaterSetup } from '../lifecycle/updater-setup'
 import { MAC_DEFERRED_STAGING_TIMEOUT_MS } from '../lifecycle/updater-state'
 import { beginMacUpdateDownload, isMacInstallerReady } from './updater-mac-install'
 
+// The updater's behaviour once a build has a feed (Tarn ships none yet: ../update-feed.ts).
+vi.mock('../update-feed', () => ({ UPDATE_FEED_AVAILABLE: true }))
 vi.mock('electron', async () => {
   const { EventEmitter } = await import('node:events')
   return {

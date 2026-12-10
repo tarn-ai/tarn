@@ -1,4 +1,3 @@
-import { TARN_UPDATER_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { app, powerMonitor } from 'electron'
 import { fetchNudge, shouldApplyNudge } from './nudge-campaign'
 import {
@@ -9,10 +8,11 @@ import {
 } from '../lifecycle/updater-state'
 import { isTeamUpdatesDisabled, type TeamUpdatePolicy } from '../releases/updater-release-policy'
 import { UpdaterBuildSelection } from '../releases/updater-build-selection'
+import { UPDATE_FEED_AVAILABLE } from '../update-feed'
 
 export abstract class UpdaterNudge extends UpdaterBuildSelection {
   protected async checkForUpdateNudge(): Promise<void> {
-    if (!(app.isPackaged && TARN_UPDATER_ENABLED)) {
+    if (!app.isPackaged || !UPDATE_FEED_AVAILABLE) {
       return
     }
     if (this.nudgeCheckInFlight) {

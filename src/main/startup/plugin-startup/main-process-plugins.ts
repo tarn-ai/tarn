@@ -1,4 +1,3 @@
-import { TARN_ORCA_CATALOGS_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { join } from 'node:path'
 import { PluginImageCache } from '../../plugins/media/plugin-image-cache'
 import { PLUGIN_IMAGE_SCHEME } from '../../../shared/plugins/images/plugin-image-url'
@@ -65,11 +64,8 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
     core.pluginKillListService?.find(key) ?? findTeamPluginBlock(key)
   core.pluginInstallStatsService = new PluginInstallStatsService({
     pluginsDataDir,
-    // Why packaged only (like the safety list): dev and e2e runs must not reach the network unasked.
-    isFetchAllowed: () =>
-      TARN_ORCA_CATALOGS_ENABLED &&
-      store.getSettings().pluginSystemEnabled === true &&
-      (app.isPackaged || process.env.ORCA_PLUGIN_INSTALL_STATS === '1')
+    // Why off: install counts come from orca.dev and describe Orca's catalogs, which Tarn doesn't load.
+    isFetchAllowed: () => false
   })
   core.pluginInstallStatsService.onChanged(() => {
     for (const window of BrowserWindow.getAllWindows()) {

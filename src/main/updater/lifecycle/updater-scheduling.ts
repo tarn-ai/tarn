@@ -1,4 +1,3 @@
-import { TARN_UPDATER_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { app } from 'electron'
 import { isMacInstallRequested } from '../mac-install/updater-mac-install'
 import { withUpdaterSpan } from '../../observability/instrumentation'
@@ -11,6 +10,7 @@ import {
 } from './updater-state'
 import { UpdaterCheckFailure } from './updater-check-failure'
 import { getDelayedUpdateWakeDelayMs } from '../releases/updater-release-delay'
+import { UPDATE_FEED_AVAILABLE } from '../update-feed'
 
 export abstract class UpdaterScheduling extends UpdaterCheckFailure {
   protected getAutomaticRetryInterval(): number {
@@ -83,7 +83,7 @@ export abstract class UpdaterScheduling extends UpdaterCheckFailure {
     ) {
       return false
     }
-    if (!(app.isPackaged && TARN_UPDATER_ENABLED)) {
+    if (!app.isPackaged || !UPDATE_FEED_AVAILABLE) {
       this.sendStatus({ state: 'not-available' })
       return false
     }

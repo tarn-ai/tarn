@@ -51,9 +51,9 @@ it('protects managed catalogs from both governing teams and blocks excluded sour
     await expect(marketplace.addSource(member)).rejects.toThrow('turned off by your team')
     expect(marketplace.allowsSource({ ...community, ref: 'member-branch' })).toBe(false)
 
+    // Orca's own catalogs (github.com/stablyai) stay off in Tarn whatever the team allows.
     capabilities.flags['plugins.community'] = true
     expect((await marketplace.listSources()).map(({ source }) => source.url)).toEqual([
-      community.url,
       internal.url,
       secondInternal.url
     ])
@@ -66,11 +66,14 @@ it('protects managed catalogs from both governing teams and blocks excluded sour
     ])
 
     capabilities = undefined
+    // Without a team policy the saved sources are listed as stored; allows() still refuses
+    // fetching Orca's catalogs.
     expect((await marketplace.listSources()).map(({ source }) => source.url)).toEqual([
       'https://github.com/stablyai/orca-plugins.git',
       community.url,
       member.url
     ])
+    expect(marketplace.allowsSource(community)).toBe(false)
   } finally {
     await rm(pluginsDataDir, { recursive: true, force: true })
   }

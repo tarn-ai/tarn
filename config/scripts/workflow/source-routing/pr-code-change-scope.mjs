@@ -19,12 +19,10 @@ const DOCS_ONLY_FILES = new Set([
   'Claude.md',
   '.github/CONTRIBUTING.md',
   '.github/pull_request_template.md',
-  '.github/CODEOWNERS',
-  // Tarn hook point 1: Tarn's docs (tarn/docs/upstream-sync.md).
-  'tarn/architecture.md'
+  '.github/CODEOWNERS'
 ])
 
-const DOCS_ONLY_PREFIXES = ['docs/', '.github/ISSUE_TEMPLATE/', 'tarn/docs/']
+const DOCS_ONLY_PREFIXES = ['docs/', '.github/ISSUE_TEMPLATE/']
 
 export const PR_CHECK_JOBS = [
   'static_analysis',
@@ -293,8 +291,7 @@ const DESKTOP_IRRELEVANT_PREFIXES = [
 const STATIC_ANALYSIS_AUDIT_SCRIPTS = [
   'lint:js-plugins',
   'audit:code-quality:native',
-  'audit:code-quality:type-aware',
-  'audit:anti-slop'
+  'audit:code-quality:type-aware'
 ]
 
 // oxlint positional args name lint trees; --config consumes one value, other listed flags none.

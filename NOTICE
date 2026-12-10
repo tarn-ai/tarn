@@ -1,10 +1,10 @@
 Tarn
 Copyright 2026 The Tarn Authors
 
-This product is an unofficial fork of Orca (https://github.com/stablyai/orca).
-Tarn's own code (everything under tarn/, files marked "Tarn-owned", and
-Tarn's changes at the hook points listed in tarn/docs/upstream-sync.md) is
-licensed under the Apache License, Version 2.0 (see LICENSE).
+This product is an unofficial fork of Orca (https://github.com/stablyai/orca),
+forked from Orca release v1.4.304. Tarn's own code and Tarn's changes to
+Orca's code are licensed under the Apache License, Version 2.0 (see LICENSE);
+`git diff vendor/orca` shows them.
 
 Orca's code, which is most of this repository, is licensed under the MIT
 License below. That notice must be kept in all copies or substantial

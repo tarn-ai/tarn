@@ -1,17 +1,16 @@
-# Tarn-owned workflow (not from Orca): the Phase 0 fresh-clone check.
-# A clean macOS runner follows the README's build steps, then runs Tarn's unit tests
-# and the thread-metadata e2e against the real dev app.
-name: Tarn e2e
+# Fresh-clone check: a clean macOS runner follows the README's build steps, then runs the
+# rebrand check. The Phase 0 thread-metadata e2e went with the plugin (docs/plans/clean-fork.md).
+name: Tarn fresh clone
 
 on:
   pull_request:
     branches: [main]
     paths:
-      - 'tarn/plugin/**'
-      - 'tarn/e2e/**'
-      - 'tarn/tests/**'
-      - 'resources/plugins/launch/**'
-      - 'src/shared/tarn/**'
+      - 'README.md'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'config/electron-builder.config.cjs'
+      - 'config/scripts/release/**'
       - '.github/workflows/tarn-e2e.yml'
   workflow_dispatch:
 
@@ -34,15 +33,11 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: config/.bun-version
-      - name: Git identity for the e2e's throwaway repo
-        run: |
-          git config --global user.name 'Tarn CI'
-          git config --global user.email 'ci@invalid'
       - name: Install (README step)
-        run: pnpm install --frozen-lockfile
-      - name: Tarn unit tests
-        run: pnpm test tarn/tests --maxWorkers=2
-      - name: Bundled plugin matches tarn/plugin
-        run: node tarn/scripts/bundle-plugin.mjs --check
-      - name: Thread-metadata e2e
-        run: node tarn/e2e/run-thread-metadata.mjs
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -C mobile install --frozen-lockfile
+      - name: Rebrand check
+        run: pnpm test config/scripts/release/rebrand.test.ts --maxWorkers=2
+      - name: Desktop build (README step)
+        run: pnpm run build:desktop:ci

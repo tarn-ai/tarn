@@ -10,11 +10,6 @@
       "pluginKey": "stablyai.orca-vscode-default-themes",
       "path": "stablyai.orca-vscode-default-themes",
       "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
-    },
-    {
-      "pluginKey": "tarn-ai.tarn",
-      "path": "tarn-ai.tarn",
-      "contentHash": "6b515cee87289f30565b383e2b45e16835b6959c817e06988294ed32590aeba8"
     }
   ]
 }

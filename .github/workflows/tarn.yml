@@ -1,4 +1,4 @@
-# Tarn-owned workflow (not from Orca): DCO sign-off and licence scan.
+# DCO sign-off, licence scan and secrets scan on every PR.
 name: Tarn checks
 
 on:
@@ -52,7 +52,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm -C mobile install --frozen-lockfile --ignore-scripts
-          node tarn/scripts/license-scan.mjs
+          node config/scripts/release/license-scan.mjs
 
   secrets:
     name: Secrets scan
@@ -66,23 +66,9 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        # Scans only the PR's commits: Orca's imported tree has test fixtures that look like keys.
-        run: |
-          docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.24.0 \
-            git /repo --log-opts="$BASE..$HEAD" --redact --verbose
-
-  hook-points:
-    name: Hook points listed
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: Every change outside tarn/ is a listed hook point
+        # Scans only the PR's own commits: Orca's imported tree (vendor/orca) has test fixtures
+        # that look like keys.
         run: |
           git fetch --no-tags origin vendor/orca
-          node tarn/scripts/check-hook-points.mjs origin/vendor/orca
+          docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.24.0 \
+            git /repo --log-opts="$BASE..$HEAD ^origin/vendor/orca" --redact --verbose

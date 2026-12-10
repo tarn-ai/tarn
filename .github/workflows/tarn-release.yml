@@ -1,5 +1,5 @@
-# Tarn-owned workflow (not from Orca): unsigned release builds.
-# A v* tag builds macOS, Linux and Windows installers with tarn/scripts/package.mjs and
+# Unsigned release builds. A v* tag builds macOS, Linux and Windows installers with
+# config/scripts/release/package.mjs and
 # attaches them to a GitHub pre-release. PRs that change packaging, and manual runs, only build.
 name: Tarn release
 
@@ -11,8 +11,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/tarn-release.yml'
-      - 'tarn/scripts/package.mjs'
-      - 'tarn/build/**'
+      - 'config/scripts/release/package.mjs'
+      - 'config/electron-builder.config.cjs'
+      - 'config/windows-package-architecture.cjs'
   workflow_dispatch:
 
 permissions:
@@ -73,7 +74,7 @@ jobs:
         uses: ./.github/actions/prepare-windows-package-rust
       - name: Build unsigned installers
         shell: bash
-        run: node tarn/scripts/package.mjs --dist --arch ${{ matrix.arch }}
+        run: node config/scripts/release/package.mjs --dist --arch ${{ matrix.arch }}
       - name: Stage installers and checksums
         shell: bash
         run: |
@@ -116,4 +117,4 @@ jobs:
           ls -l artifacts
           installers=$(ls artifacts | grep -vc '^SHA256SUMS-')
           test "$installers" -ge 8 || { echo "::error::only $installers installers; expected 8"; exit 1; }
-          gh release create "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --prerelease --title "Tarn $TAG" --notes "Unsigned development builds of Tarn $TAG (Phase 0). macOS and Windows will warn that the app is from an unidentified developer. SHA-256 checksums are attached. See the README and the Phase 0 plan for what works."
+          gh release create "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --prerelease --title "Tarn $TAG" --notes "Unsigned development builds of Tarn $TAG. macOS and Windows will warn that the app is from an unidentified developer. SHA-256 checksums are attached. See the README for what works."

@@ -16,8 +16,6 @@ const REVIEWED_ROOT_ENTRIES = new Set([
   '.coderabbit.yaml',
   '.mcp.json',
   'cloud',
-  // Tarn hook point 14: Tarn's NOTICE (tarn/docs/upstream-sync.md).
-  'NOTICE',
   'opencode.json'
 ])
 

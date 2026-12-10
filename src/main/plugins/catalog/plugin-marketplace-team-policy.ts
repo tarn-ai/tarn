@@ -1,5 +1,3 @@
-import { TARN_ORCA_CATALOGS_ENABLED } from '../../../shared/tarn/tarn-build-switches'
-import { isOrcaPublishedCatalog } from '../../../shared/tarn/tarn-orca-catalogs'
 import type { OrcaCloudCapabilities } from '../../../shared/orca-profiles/orca-cloud-capabilities'
 import {
   ORCA_CLOUD_TEAM_POLICY_FLAGS as flags,
@@ -12,6 +10,7 @@ import {
   type PluginMarketplaceGitSource
 } from '../../../shared/plugins/catalog/plugin-marketplace'
 import { COMMUNITY_MARKETPLACE_GIT_SOURCE } from '../../../shared/plugins/catalog/plugin-install-link'
+import { parseGitRepositoryIdentity } from '../../../shared/plugins/catalog/plugin-git-repository-identity'
 import {
   marketplaceSourceId,
   type PluginMarketplaceRegisteredSource,
@@ -81,7 +80,9 @@ export class PluginMarketplaceTeamPolicy {
   constructor(private readonly getCapabilities?: () => OrcaCloudCapabilities | undefined) {}
 
   allows(source: PluginMarketplaceGitSource, capabilities = this.getCapabilities?.()): boolean {
-    if (!TARN_ORCA_CATALOGS_ENABLED && isOrcaPublishedCatalog(source.url)) {
+    // Why: catalogs published by Orca's maintainers list Orca's plugins; Tarn loads only bundled
+    // and locally added plugins.
+    if (isOrcaPublishedCatalog(source.url)) {
       return false
     }
     return allowsTeamCatalogSource(source, capabilities)
@@ -126,4 +127,9 @@ export class PluginMarketplaceTeamPolicy {
     }
     return visible
   }
+}
+
+function isOrcaPublishedCatalog(url: string): boolean {
+  const source = parseGitRepositoryIdentity(url)
+  return source?.host === 'github.com' && source.owner.toLowerCase() === 'stablyai'
 }

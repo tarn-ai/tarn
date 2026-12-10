@@ -1,4 +1,3 @@
-import { TARN_UPDATER_ENABLED } from '../../../shared/tarn/tarn-build-switches'
 import { app } from 'electron'
 import { translateMain } from '../../i18n/main-i18n'
 import { normalizeTagToVersion } from '../../../shared/updater/release-channel'
@@ -14,6 +13,7 @@ import { hasServeUpdateSupervisor } from '../serve-update-handoff'
 import { getLinuxPackageType } from '../linux-package/linux-update-package-type'
 import { UpdaterNudge } from '../nudges/updater-nudge'
 import type { UpdateInstallMode, UpdateInstallTrigger } from './updater-state'
+import { UPDATE_FEED_AVAILABLE } from '../update-feed'
 
 export abstract class UpdaterRemoteStatus extends UpdaterNudge {
   protected getUpdateStatus(): UpdateStatus {
@@ -21,7 +21,7 @@ export abstract class UpdaterRemoteStatus extends UpdaterNudge {
   }
 
   protected getRemoteServerUpdateSupport(): RemoteServerUpdateSupport {
-    if (!(app.isPackaged && TARN_UPDATER_ENABLED)) {
+    if (!app.isPackaged || !UPDATE_FEED_AVAILABLE) {
       return {
         installMode: this.updateInstallMode,
         automatic: false,
