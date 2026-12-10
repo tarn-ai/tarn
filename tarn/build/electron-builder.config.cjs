@@ -32,6 +32,8 @@ module.exports = {
     icon: resolve(ICONS, 'icon.png'),
     artifactName: 'tarn-windows-setup-${arch}.${ext}'
   },
+  // The installer's name comes from the NSIS target, not win.artifactName.
+  nsis: { ...orca.nsis, artifactName: 'tarn-windows-setup-${arch}.${ext}' },
   linux: {
     ...orca.linux,
     icon: resolve(ICONS, 'icon.icns'),

@@ -74,22 +74,23 @@ jobs:
       - name: Build unsigned installers
         shell: bash
         run: node tarn/scripts/package.mjs --dist --arch ${{ matrix.arch }}
-      - name: Checksums
+      - name: Stage installers and checksums
         shell: bash
         run: |
           shopt -s nullglob
           files=(${{ matrix.artifacts }})
           test ${#files[@]} -gt 0
+          # upload-artifact takes one pattern per line, so stage the installers in one folder.
+          mkdir -p upload
+          cp "${files[@]}" upload/
           files=("${files[@]#dist/}")
           cd dist
-          if command -v sha256sum >/dev/null; then sha256sum "${files[@]}"; else shasum -a 256 "${files[@]}"; fi > "SHA256SUMS-${{ matrix.label }}.txt"
-          cat "SHA256SUMS-${{ matrix.label }}.txt"
+          if command -v sha256sum >/dev/null; then sha256sum "${files[@]}"; else shasum -a 256 "${files[@]}"; fi > "../upload/SHA256SUMS-${{ matrix.label }}.txt"
+          cat "../upload/SHA256SUMS-${{ matrix.label }}.txt"
       - uses: actions/upload-artifact@v7
         with:
           name: tarn-${{ matrix.label }}
-          path: |
-            ${{ matrix.artifacts }}
-            dist/SHA256SUMS-*.txt
+          path: upload/
           if-no-files-found: error
           compression-level: 0
 
@@ -111,4 +112,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          # Every OS must contribute: 2 dmg + 2 zip (macOS), AppImage + deb + rpm, and the setup exe.
+          ls -l artifacts
+          installers=$(ls artifacts | grep -vc '^SHA256SUMS-')
+          test "$installers" -ge 8 || { echo "::error::only $installers installers; expected 8"; exit 1; }
           gh release create "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --prerelease --title "Tarn $TAG" --notes "Unsigned development builds of Tarn $TAG (Phase 0). macOS and Windows will warn that the app is from an unidentified developer. SHA-256 checksums are attached. See the README and the Phase 0 plan for what works."

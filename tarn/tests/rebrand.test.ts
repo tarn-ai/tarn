@@ -21,6 +21,7 @@ function userFacingBuilderStrings(): string[] {
     builder.dmg.artifactName,
     builder.dmg.title,
     builder.win.artifactName,
+    builder.nsis.artifactName,
     builder.deb.packageName,
     builder.deb.artifactName,
     builder.rpm.packageName,
