@@ -36,3 +36,11 @@ SOFTWARE.
 
 Third-party packages bundled in Tarn's builds keep their own licences, as
 recorded by each package and checked by tarn/scripts/license-scan.mjs.
+
+--------------------------------------------------------------------------------
+Third-party software not under an open-source licence
+
+Tarn's desktop app includes @anthropic-ai/claude-agent-sdk, unmodified, as Orca
+does. It is (c) Anthropic PBC, all rights reserved, and its use is subject to
+Anthropic's terms: https://code.claude.com/docs/en/legal-and-compliance
+Tarn's Apache 2.0 licence does not cover it.

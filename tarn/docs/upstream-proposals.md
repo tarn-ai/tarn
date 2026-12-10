@@ -1,10 +1,12 @@
 # Upstream proposals for Orca
 
-Drafts of the issues Tarn would file on [stablyai/orca](https://github.com/stablyai/orca) (Phase 0 step 12). Each one would let Tarn, or any fork, replace a hook point listed in [`upstream-sync.md`](upstream-sync.md) with configuration, so syncs stop touching Orca's code. **None is filed yet:** filing posts publicly under the maintainer's account, so it waits for their go-ahead.
+Drafts of the issues Tarn would file on [stablyai/orca](https://github.com/stablyai/orca) (Phase 0 step 12). Each one would let Tarn, or any fork, replace a hook point listed in [`upstream-sync.md`](upstream-sync.md) with configuration, so syncs stop touching Orca's code. All five were filed on 2026-12-10; each section links its issue.
 
 Each draft says what we need, why, and the smallest change that would do. They're written for Orca's maintainers, so none of them asks Orca to carry Tarn-specific code.
 
 ## P1
+
+**Filed:** [stablyai/orca#62497](https://github.com/stablyai/orca/issues/62497)
 
 **Title:** Build-time switch to turn off the auto-updater
 
@@ -15,6 +17,8 @@ Forks and enterprise repackagers ship builds that must not read Orca's release f
 **Ask:** a compile-time define, such as `ORCA_UPDATER_ENABLED` (default `true`), read in the one place `UpdaterSetup` and the menu, scheduling, nudge and remote-status checks already gate on `app.isPackaged`. Release builds don't change.
 
 ## P2
+
+**Filed:** [stablyai/orca#62498](https://github.com/stablyai/orca/issues/62498)
 
 **Title:** Build-time switch for builds without Orca Cloud
 
@@ -31,6 +35,8 @@ Forks and enterprise repackagers ship builds that must not read Orca's release f
 
 ## P3
 
+**Filed:** [stablyai/orca#62499](https://github.com/stablyai/orca/issues/62499)
+
 **Title:** Configurable default plugin catalogs
 
 **Replaces hook points:** 4 and 6.
@@ -40,6 +46,8 @@ The official and community catalogs, the plugin safety list (`orca.dev/plugins/k
 **Ask:** a build-time list of default catalog sources, plus safety-list and stats URLs. An empty list turns each one off, and the defaults stay as they are.
 
 ## P4
+
+**Filed:** [stablyai/orca#62500](https://github.com/stablyai/orca/issues/62500)
 
 **Title:** Single app-identity module
 
@@ -57,6 +65,8 @@ A fork renaming the app has to find every copy.
 **Ask:** move these into one module, for example `src/shared/app-identity.ts` (name, app ID, URL scheme, CLI command), that the electron-builder config can also read. Release builds keep the same values.
 
 ## P5
+
+**Filed:** [stablyai/orca#62501](https://github.com/stablyai/orca/issues/62501)
 
 **Title:** Build-time list of first-party plugin publishers
 

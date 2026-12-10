@@ -5,7 +5,7 @@ const { resolve } = require('node:path')
 const orca = require('../../config/electron-builder.config.cjs')
 
 const PRODUCT_NAME = 'Tarn'
-// Placeholder until the name check; set the final ID before v0.0.1 (phase-0 plan, step 15).
+// Final for v0.0.1 (name check: tarn/docs/plans/phase-0.md, R7). Reverse-DNS on the tarn-ai GitHub org, which Tarn controls; move to a domain we own later.
 const APP_ID = 'io.github.tarn-ai.tarn'
 const ICONS = resolve(__dirname, 'icons')
 
@@ -18,6 +18,11 @@ module.exports = {
   extraMetadata: { ...orca.extraMetadata, name: 'tarn', productName: PRODUCT_NAME },
   mac: {
     ...orca.mac,
+    // Orca's targets name both architectures; TARN_MAC_ARCH (set by tarn/scripts/package.mjs
+    // --arch) packages one, so each runs on matching hardware rather than under Rosetta.
+    target: process.env.TARN_MAC_ARCH
+      ? orca.mac.target.map((t) => ({ ...t, arch: [process.env.TARN_MAC_ARCH] }))
+      : orca.mac.target,
     icon: resolve(ICONS, 'icon.icns'),
     artifactName: 'tarn-macos-${arch}.${ext}'
   },
@@ -40,7 +45,9 @@ module.exports = {
       }
     }
   },
-  appImage: { ...orca.appImage, artifactName: 'tarn-linux-${arch}.${ext}' },
+  // Orca's afterPack checks the AppImage is named orca-linux[-arm64].AppImage, so keep Orca's
+  // name here; tarn/scripts/package.mjs renames it to tarn-linux-<arch>.AppImage afterwards.
+  appImage: { ...orca.appImage },
   deb: { ...orca.deb, packageName: 'tarn', artifactName: 'tarn_${version}_${arch}.${ext}' },
   rpm: { ...orca.rpm, packageName: 'tarn', artifactName: 'tarn-${version}.${arch}.${ext}' },
   // Ship Tarn's licence and the notice that keeps Orca's MIT text.
