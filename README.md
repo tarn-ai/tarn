@@ -20,6 +20,7 @@ Needs Node 24, the pnpm version in `package.json` (`packageManager`) and Bun fro
 
 ```bash
 pnpm install --frozen-lockfile
+pnpm -C mobile install --frozen-lockfile        # needed to build: the desktop build bundles the mobile web client
 pnpm dev                                        # run the desktop app in development
 node config/scripts/release/package.mjs         # unsigned, unpacked app for this OS
 node config/scripts/release/package.mjs --dist  # unsigned installers for this OS

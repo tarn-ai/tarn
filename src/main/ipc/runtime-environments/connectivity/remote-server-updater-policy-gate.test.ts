@@ -20,6 +20,8 @@ import { enforceRemoteServerUpdaterPolicy } from './remote-server-updater-policy
 
 const FIXED_NOW = Date.UTC(2026, 11, 1)
 
+// The updater's behaviour once a build has a feed (Tarn ships none yet: src/main/updater/update-feed.ts).
+vi.mock('../../../updater/update-feed', () => ({ UPDATE_FEED_AVAILABLE: true }))
 vi.mock('electron', () => ({
   app: { isPackaged: true, getVersion: () => '2.0.0' }
 }))

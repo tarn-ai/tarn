@@ -34,7 +34,9 @@ jobs:
         with:
           bun-version-file: config/.bun-version
       - name: Install (README step)
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -C mobile install --frozen-lockfile
       - name: Rebrand check
         run: pnpm test config/scripts/release/rebrand.test.ts --maxWorkers=2
       - name: Desktop build (README step)
