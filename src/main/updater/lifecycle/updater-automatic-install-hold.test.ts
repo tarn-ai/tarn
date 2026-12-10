@@ -19,6 +19,8 @@ const { autoUpdater, nativeUpdater, hasAutomaticInstallBlockingWork } = await vi
   }
 )
 
+// The updater's behaviour once a build has a feed (Tarn ships none yet: ../update-feed.ts).
+vi.mock('../update-feed', () => ({ UPDATE_FEED_AVAILABLE: true }))
 vi.mock('electron', () => ({
   app: Object.assign(new EventEmitter(), { isPackaged: true, getVersion: () => '1.0.0' }),
   autoUpdater: nativeUpdater,

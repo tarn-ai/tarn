@@ -37,7 +37,9 @@ export class PluginKillListService {
     fetcher?: PluginKillListFetcher
   }) {
     this.store = options.store ?? new PluginKillListStore(options.pluginsDataDir)
-    this.fetcher = options.fetcher ?? (() => fetchPluginKillList())
+    // Why empty by default: the safety list is published on orca.dev for Orca's catalogs, which
+    // Tarn doesn't load. Tarn has no catalog of its own yet.
+    this.fetcher = options.fetcher ?? (async () => emptyKillList())
   }
 
   async initialize(): Promise<void> {

@@ -50,6 +50,9 @@ describe('account-deletion-service', () => {
     vi.useFakeTimers()
     vi.setSystemTime(FIXED_NOW_MS)
     installFakeAppEnvironment({ isPackaged: () => true })
+    // Packaged Tarn builds have no default cloud endpoint, so point at one.
+    vi.stubEnv('ORCA_CLOUD_API_URL', 'https://login.example.com')
+    vi.stubEnv('ORCA_CLOUD_CLIENT_ID', 'desktop')
     state.profile = {
       id: 'local-default',
       name: 'Personal',
@@ -76,6 +79,7 @@ describe('account-deletion-service', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+    vi.unstubAllEnvs()
     installFakeAppEnvironment()
   })
 

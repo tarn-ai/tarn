@@ -25,14 +25,21 @@ describe('Orca cloud auth config read from the installed app environment', () =>
     expect(allowsPlaintextOrcaCloudSession(DEV_OVERRIDES)).toBe(false)
     expect(getOrcaCloudAuthConfig(DEV_OVERRIDES)).toEqual({
       configured: false,
-      setupMessage: 'Orca Cloud sign-in is not configured for this build.'
+      setupMessage: 'Cloud sign-in is not configured for this build.'
     })
     expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBe(
       'https://push.onorca.dev'
     )
-    expect(getOrcaCloudAuthConfig({})).toMatchObject({
+    // Tarn builds have no default cloud endpoint.
+    expect(getOrcaCloudAuthConfig({})).toMatchObject({ configured: false })
+    expect(
+      getOrcaCloudAuthConfig({
+        ORCA_CLOUD_API_URL: 'https://cloud.example.com',
+        ORCA_CLOUD_CLIENT_ID: 'desktop'
+      })
+    ).toMatchObject({
       configured: true,
-      config: { apiBaseUrl: 'https://login.onorca.dev', clientId: 'orca-desktop' }
+      config: { apiBaseUrl: 'https://cloud.example.com', clientId: 'desktop' }
     })
   })
 
@@ -60,13 +67,9 @@ describe('Orca cloud auth config read from the installed app environment', () =>
         true,
         true
       )
-    ).toMatchObject({
-      configured: true,
-      config: {
-        apiBaseUrl: 'https://login.onorca.dev',
-        authorizeEndpoint: 'https://login.onorca.dev/v1/desktop/auth/authorize',
-        clientId: 'orca-desktop'
-      }
+    ).toEqual({
+      configured: false,
+      setupMessage: 'Cloud sign-in is not configured for this build.'
     })
   })
 
