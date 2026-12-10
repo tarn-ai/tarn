@@ -56,7 +56,7 @@ run(
     'never'
   ],
   // Unsigned builds: skip code signing even if a signing identity is on this machine.
-  { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+  { CSC_IDENTITY_AUTO_DISCOVERY: 'false', ...(arch ? { TARN_MAC_ARCH: arch } : {}) }
 )
 
 // Orca's build insists on its own AppImage names (see tarn/build/electron-builder.config.cjs).

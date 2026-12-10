@@ -18,6 +18,11 @@ module.exports = {
   extraMetadata: { ...orca.extraMetadata, name: 'tarn', productName: PRODUCT_NAME },
   mac: {
     ...orca.mac,
+    // Orca's targets name both architectures; TARN_MAC_ARCH (set by tarn/scripts/package.mjs
+    // --arch) packages one, so each runs on matching hardware rather than under Rosetta.
+    target: process.env.TARN_MAC_ARCH
+      ? orca.mac.target.map((t) => ({ ...t, arch: [process.env.TARN_MAC_ARCH] }))
+      : orca.mac.target,
     icon: resolve(ICONS, 'icon.icns'),
     artifactName: 'tarn-macos-${arch}.${ext}'
   },
