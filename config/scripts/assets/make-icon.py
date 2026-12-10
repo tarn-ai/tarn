@@ -1,6 +1,6 @@
 """Draws Tarn's placeholder icon: a mountain lake on a rounded square. Writes a 1024px PNG.
 
-Run with: python3 -I tarn/scripts/make-icon.py tarn/build/icons/icon.png
+Run with: python3 -I config/scripts/assets/make-icon.py resources/build/icon.png
 """
 import math
 import struct

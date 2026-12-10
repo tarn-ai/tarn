@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Licence scan for Tarn builds. Fails on strong-copyleft dependencies, and on any
 // dependency needing review (weak copyleft, unknown, proprietary) that isn't recorded
-// in tarn/license-review.json. Run: node tarn/scripts/license-scan.mjs [--strict]
+// in config/license-review.json. Run: node config/scripts/release/license-scan.mjs [--strict]
 // --strict also fails while a review entry is still "open" (use before a release).
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -10,8 +10,10 @@ import { resolve } from 'node:path'
 const FORBIDDEN = /(^|[^L])GPL|AGPL|SSPL|EUPL|OSL-|BUSL|CC-BY-NC|CC-BY-SA/i
 const NEEDS_REVIEW = /LGPL|MPL|Unknown|UNLICENSED|SEE LICENSE|Custom|Proprietary/i
 
-const root = resolve(import.meta.dirname, '../..')
-const review = JSON.parse(readFileSync(resolve(root, 'tarn/license-review.json'), 'utf8')).packages
+const root = resolve(import.meta.dirname, '../../..')
+const review = JSON.parse(
+  readFileSync(resolve(root, 'config/license-review.json'), 'utf8')
+).packages
 const strict = process.argv.includes('--strict')
 
 // Every pnpm project whose code ships in the desktop app: the root, and the mobile web client
@@ -51,7 +53,7 @@ for (const [licence, packages] of Object.entries(byLicence)) {
           ([key]) => key.endsWith('*') && pkg.name.startsWith(key.slice(0, -1))
         )?.[1]
       if (!entry) {
-        problems.push(`${pkg.name}: ${licence} needs a decision in tarn/license-review.json`)
+        problems.push(`${pkg.name}: ${licence} needs a decision in config/license-review.json`)
       } else if (strict && entry.status !== 'accepted') {
         problems.push(`${pkg.name}: review is still ${entry.status}: ${entry.note}`)
       } else {
