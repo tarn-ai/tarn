@@ -74,6 +74,7 @@ Upstream never touches these, so they never conflict. Hook points import them.
 - `.github/README.md`: GitHub shows it in place of Orca's root `README.md`, which stays untouched.
 - `NOTICE`: Tarn's notice, keeping Orca's MIT licence text.
 - `.github/workflows/tarn.yml`: DCO sign-off, licence scan, secrets scan and hook-point check on PRs. Active, unlike Orca's 52 disabled workflows.
+- `.github/workflows/tarn-release.yml`: unsigned macOS, Linux and Windows installers from `tarn/scripts/package.mjs`; a `v*` tag attaches them to a GitHub pre-release. Reuses Orca's composite actions in `.github/actions/`.
 - `.github/workflows/tarn-e2e.yml`: fresh-clone check on a clean macOS runner: README install, Tarn's unit tests, the thread-metadata e2e. Runs on PRs touching the plugin, e2e or tests, and on demand.
 
 Overlays that need no hook point: `tarn/build/electron-builder.config.cjs` (imports Orca's builder config and overrides the user-facing fields) and `tarn/scripts/package.mjs` (builds with it).

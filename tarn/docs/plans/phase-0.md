@@ -48,6 +48,16 @@ Each item links its evidence when checked.
   - Everything in "Disabled, not deleted" is off.
   - Tag `v0.0.1` with unsigned dev builds for macOS, Linux, Windows; repo made public.
 
+## Name check (R7)
+
+Done 2026-12-09. "Tarn" is usable but crowded; no blocker was found.
+
+- **Trademarks:** no live US registration for TARN covering software turned up in third-party databases. The closest are [TARN for clothing](https://trademarks.justia.com/859/44/tarn-85944484.html) (cancelled 2021), a [TARN application for topical analgesics](https://trademarks.justia.com/501/11/tarn-50111973.html), and [TARNOVER](https://www.trademarkia.com/tarnover-87532894) (software services, live). _Unverified on USPTO's own search, and EUIPO and other offices weren't checked._
+- **npm:** `tarn` is taken by [tarn.js](https://github.com/Vincit/tarn.js), Knex's widely used connection pool, so Tarn's packages use the `@tarn-ai/` scope (free).
+- **GitHub:** the `tarn-ai` org is ours. [Quavon-dev/tarn-browser](https://github.com/Quavon-dev/tarn-browser) is an active open-source desktop browser (GPL-3.0, since November 2026); different category, but the closest product clash.
+- **App stores:** the App Store already lists apps named "Tarn" (an e-book reader, a focus app on iOS and Mac, an app blocker), none for data work. Store listings need a distinguishing subtitle, e.g. "Tarn: agentic data control plane".
+- **App ID:** `io.github.tarn-ai.tarn`, final for `v0.0.1`. Changing it later moves the data folder and breaks updates, so switch to a domain we own before 1.0 if we get one.
+
 ## Implementation steps
 
 1. **Spike Orca.** Build and run it. Build a throwaway plugin covering R3–R5, and answer:
@@ -62,7 +72,7 @@ Each item links its evidence when checked.
 3. **Import upstream.** Done: `orca` remote, `vendor/orca` branch with the squashed `v1.4.299` tree, merged into the Tarn branch; `architecture.md` and `docs/` moved to `tarn/`; [`upstream-sync.md`](../upstream-sync.md) started.
 4. **CI.** Done: 52 of 58 Orca workflows disabled through the API; only `pr.yml` and its 5 callees run (listed in [`upstream-sync.md`](../upstream-sync.md)). The full PR gate gets confirmed on the first code PR, since docs-only PRs skip most jobs.
 5. **Disable phone-home.** Done. Telemetry, crash uploads and diagnostics were already off in non-official builds (ADR 0001). Hook points 2–4, 6 and 7 turn off the updater, Orca Cloud defaults (accounts and everything behind them: bots, relay, sharing, push), Orca's plugin catalogs with their safety list and install counts, and in-app feedback to orca.dev. Hosted-feature UI stays visible but reports that Orca Cloud isn't configured; hiding it waits for an upstream build switch.
-6. **Rebrand.** Done. App name, app ID (placeholder), icons (placeholder), window title, installer and package names, separate data folder and README go through the builder overlay, `tarn-identity.ts` and hook points 8–9. The rebrand check is `tarn/tests/rebrand.test.ts`, which Orca's unit shards run in CI. Not rebranded yet, each needing more hook points than it's worth before the merge drill shows how upstream churns:
+6. **Rebrand.** Done. App name, app ID (`io.github.tarn-ai.tarn`, final for `v0.0.1`), icons (placeholder), window title, installer and package names, separate data folder and README go through the builder overlay, `tarn-identity.ts` and hook points 8–9. The rebrand check is `tarn/tests/rebrand.test.ts`, which Orca's unit shards run in CI. Not rebranded yet, each needing more hook points than it's worth before the merge drill shows how upstream churns:
    - CLI command: still installs as `orca` (Linux `orca-ide`), so installing Tarn's CLI replaces Orca's.
    - `orca://` URL scheme, and the Windows `Orca.exe` and Linux `orca-ide` executable names (Orca's installer scripts and launchers name them).
    - In-app copy that says "Orca" (about 1,800 mentions in the English strings) and about 60 links to orca.dev docs, which still describe the features accurately.
@@ -91,7 +101,7 @@ Each item links its evidence when checked.
 1. R1–R7 checked with evidence links.
 2. After the R6 merge: CI green, E2E passes unchanged.
 3. Every change outside `tarn/` is a listed hook point or Tarn-owned file: `node tarn/scripts/check-hook-points.mjs`, also a CI job in `.github/workflows/tarn.yml`. Passing as of 2026-12-08 (32 files).
-4. Egress check: run a full session (thread, agent, Data panel) while capturing traffic; no request reaches any orca.dev or other Orca-run host. _2026-12-08: passed for the packaged app at startup and for a dev session without an agent ([ADR 0001](../adr/0001-ade-base.md)). Still to do: a session with an agent running on the user's own model._
+4. Egress check: run a full session (thread, agent, Data panel) while capturing traffic; no request reaches any orca.dev or other Orca-run host. _2026-12-08: passed for the packaged app at startup and for a dev session without an agent ([ADR 0001](../adr/0001-ade-base.md)). An agent session (OpenCode on the maintainer's own provider) passed on 2026-12-09, same ADR section._
 5. Fresh clone on a clean machine: README steps → app runs → Data panel works. _2026-12-08: a fresh `--depth 1` clone on the development Mac passed `pnpm install --frozen-lockfile`, Tarn's unit tests and the full e2e. Not yet done on a machine without the toolchain already installed._
 6. Set status **Done** here; tick the Phase 0 gate in `architecture.md`.
 

@@ -5,7 +5,7 @@ const { resolve } = require('node:path')
 const orca = require('../../config/electron-builder.config.cjs')
 
 const PRODUCT_NAME = 'Tarn'
-// Placeholder until the name check; set the final ID before v0.0.1 (phase-0 plan, step 15).
+// Final for v0.0.1 (name check: tarn/docs/plans/phase-0.md, R7). Reverse-DNS on the tarn-ai GitHub org, which Tarn controls; move to a domain we own later.
 const APP_ID = 'io.github.tarn-ai.tarn'
 const ICONS = resolve(__dirname, 'icons')
 

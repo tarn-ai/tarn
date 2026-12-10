@@ -14,7 +14,12 @@ if (!target) {
 
 function run(args, env = {}) {
   console.log(`[tarn:package] pnpm ${args.join(' ')}`)
-  execFileSync(pnpm, args, { stdio: 'inherit', env: { ...process.env, ...env } })
+  // Node refuses to spawn Windows .cmd shims without a shell.
+  execFileSync(pnpm, args, {
+    stdio: 'inherit',
+    env: { ...process.env, ...env },
+    shell: process.platform === 'win32'
+  })
 }
 
 if (!existsSync('mobile/node_modules')) {
