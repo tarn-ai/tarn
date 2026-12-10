@@ -4,7 +4,7 @@ Tarn is a free, self-hosted, agentic-first control plane for data work: notebook
 
 > **Tarn is an unofficial fork of [Orca](https://github.com/stablyai/orca)**, the MIT-licensed agentic IDE by Stably AI. It is not affiliated with or endorsed by the Orca project. Bugs in Tarn belong here, not in Orca's tracker.
 
-**Status: Phase 0 done; Phase 1 (agentic ADE) next.** The desktop app is a hard fork of Orca `v1.4.304`, rebranded, with Orca's hosted services turned off. Nothing here is ready for real data yet. See the [architecture](docs/architecture.md), [ADR 0002](docs/adr/0002-hard-fork.md) on the fork, and the [plans](docs/plans/).
+**Status: Phase 0 done; Phase 1 (agentic ADE) next.** The desktop app is a hard fork of Orca `v1.4.304`, rebranded, with Orca's hosted services turned off. Nothing here is ready for real data yet. See the [architecture](docs/architecture.md), [ADR 0002](docs/adr/0002-hard-fork.md) on the fork, and the [clean-fork plan](docs/plans/clean-fork.md).
 
 ## How this repo is laid out
 
