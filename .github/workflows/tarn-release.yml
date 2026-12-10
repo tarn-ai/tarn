@@ -48,6 +48,9 @@ jobs:
             pnpm-lock.yaml
             mobile/pnpm-lock.yaml
       - uses: ./.github/actions/install-mobile-dependencies
+      - name: macOS universal build needs both architectures' native modules
+        if: runner.os == 'macOS'
+        run: pnpm run install:release
       - name: Linux packaging tools
         if: runner.os == 'Linux'
         run: |

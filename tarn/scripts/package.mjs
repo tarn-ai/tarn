@@ -5,7 +5,8 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 
-const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
+// On Windows the shell finds pnpm whether it's installed as pnpm.exe or a pnpm.cmd shim.
+const pnpm = 'pnpm'
 const dist = process.argv.includes('--dist')
 const target = { darwin: '--mac', win32: '--win', linux: '--linux' }[process.platform]
 if (!target) {
@@ -14,7 +15,6 @@ if (!target) {
 
 function run(args, env = {}) {
   console.log(`[tarn:package] pnpm ${args.join(' ')}`)
-  // Node refuses to spawn Windows .cmd shims without a shell.
   execFileSync(pnpm, args, {
     stdio: 'inherit',
     env: { ...process.env, ...env },
@@ -26,7 +26,8 @@ if (!existsSync('mobile/node_modules')) {
   // Orca's desktop build bundles its mobile web client, which has its own lockfile.
   run(['-C', 'mobile', 'install', '--frozen-lockfile'])
 }
-run(['run', 'build:desktop'])
+// CI runners have less memory; Orca's CI variant typechecks with less parallelism.
+run(['run', process.env.CI ? 'build:desktop:ci' : 'build:desktop'])
 if (process.platform === 'darwin') {
   // Orca's mac build bundles universal Swift helpers (menu bar, computer use). Command Line Tools
   // can't link their x86_64 half, so use Xcode when it's installed but not selected.
