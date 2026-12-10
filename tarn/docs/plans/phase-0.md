@@ -1,6 +1,6 @@
 # Phase 0 plan: Foundations
 
-As of 2026-12-08. Status: **In progress** (R1, R3–R5 done; R2 and R7 partly done; R6 waits for Orca's next stable tag). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
+As of 2026-12-10. Status: **In progress** (R1–R5 and R7 done; R6, the merge drill, waits for Orca's next stable tag). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
 
 ## Purpose
 
@@ -40,7 +40,7 @@ Each item links its evidence when checked.
 - [x] **R4. Stub Data panel.** Evidence: same e2e; `plugin check` renders it. Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
 - [x] **R5. Worker seam.** Evidence: same e2e (stub server); [ADR 0001, worker seam](../adr/0001-ade-base.md#the-worker-seam-in-phase-2). The plugin worker makes an outbound HTTP call to a local test endpoint. One-paragraph note in ADR 0001 on how Phase 2 uses this seam.
 - [ ] **R6. Upstream merge.** Merge the next stable Orca release tag. Pass: R3–R5 still work, CI green, conflicts only in listed hook points. Conflicts recorded in ADR 0001.
-- [ ] **R7. Housekeeping.** _Done: rebrand and its check, README, LICENSE/NOTICE, licence scan, CONTRIBUTING (DCO, pledge), phone-home off. Open: name check and final app ID, the Claude Agent SDK licence decision, tag `v0.0.1`, repo public._
+- [x] **R7. Housekeeping.** Evidence: [`v0.0.1`](https://github.com/tarn-ai/tarn/releases/tag/v0.0.1), a pre-release with unsigned builds for macOS (arm64, x64), Linux (AppImage, deb, rpm) and Windows from `.github/workflows/tarn-release.yml`; repo public since 2026-12-10; name check and app ID below; licence decisions in `tarn/license-review.json` (Claude Agent SDK accepted provisionally, see [handoff](../handoff.md)).
   - Rebrand per Decisions; rebrand check in CI passes; README says unofficial fork of Orca.
   - Name check for "Tarn" (npm, GitHub, app stores, trademark search) recorded; final app ID set before `v0.0.1`.
   - Apache 2.0 `LICENSE`; `NOTICE` keeps Orca's MIT notice (© 2026 Lovecast Inc.); license scan in CI passes, including subfolder licenses.
@@ -86,7 +86,7 @@ Done 2026-12-09. "Tarn" is usable but crowded; no blocker was found.
 12. **Propose hook points upstream.** Done: P1–P5 in `tarn/docs/upstream-proposals.md`, filed as [orca#62497](https://github.com/stablyai/orca/issues/62497)–[orca#62501](https://github.com/stablyai/orca/issues/62501) on 2026-12-10.
 13. **Update `CLAUDE.md`.** Done: Tarn commands, layout, DCO.
 14. **Merge drill** (R6) on the next stable release tag.
-15. **Release:** final app ID, tag `v0.0.1`, unsigned builds, repo public.
+15. **Release.** Done 2026-12-10: repo public, [`v0.0.1`](https://github.com/tarn-ai/tarn/releases/tag/v0.0.1) tagged, installers built by `tarn-release.yml` on four native runners. Commit emails were rewritten to the maintainer's GitHub no-reply address before going public (`vendor/orca` is now `c1dfbfa9`).
 
 ## Testing
 
