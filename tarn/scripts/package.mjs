@@ -2,12 +2,18 @@
 // Builds an unsigned Tarn desktop package with Orca's toolchain and Tarn's builder overlay.
 //   node tarn/scripts/package.mjs           # unpacked app for this OS (fastest)
 //   node tarn/scripts/package.mjs --dist    # installers for this OS (dmg/zip, nsis, AppImage/deb/rpm)
+//   --arch x64|arm64                        # one architecture only (default: Orca's config)
 import { execFileSync } from 'node:child_process'
 import { existsSync, renameSync } from 'node:fs'
 
 // On Windows the shell finds pnpm whether it's installed as pnpm.exe or a pnpm.cmd shim.
 const pnpm = 'pnpm'
 const dist = process.argv.includes('--dist')
+const archIndex = process.argv.indexOf('--arch')
+const arch = archIndex === -1 ? null : process.argv[archIndex + 1]
+if (arch !== null && !['x64', 'arm64'].includes(arch)) {
+  throw new Error(`--arch must be x64 or arm64, not ${arch}`)
+}
 const target = { darwin: '--mac', win32: '--win', linux: '--linux' }[process.platform]
 if (!target) {
   throw new Error(`Unsupported platform: ${process.platform}`)
@@ -44,6 +50,7 @@ run(
     '--config',
     'tarn/build/electron-builder.config.cjs',
     target,
+    ...(arch ? [`--${arch}`] : []),
     ...(dist ? [] : ['--dir']),
     '--publish',
     'never'

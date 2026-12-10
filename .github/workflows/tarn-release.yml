@@ -20,16 +20,28 @@ permissions:
 
 jobs:
   build:
-    name: Build (${{ matrix.os }})
+    name: Build (${{ matrix.label }})
     strategy:
       fail-fast: false
       matrix:
         include:
+          # One Mac architecture per runner: Orca's packaging boots the terminal host it built,
+          # and under Rosetta on a small runner that check can outlast its 20 s limit.
           - os: macos-15
+            label: macos-arm64
+            arch: arm64
+            artifacts: dist/*.dmg dist/*.zip
+          - os: macos-15-intel
+            label: macos-x64
+            arch: x64
             artifacts: dist/*.dmg dist/*.zip
           - os: ubuntu-24.04
+            label: linux-x64
+            arch: x64
             artifacts: dist/*.AppImage dist/*.deb dist/*.rpm
           - os: windows-2022
+            label: windows-x64
+            arch: x64
             artifacts: dist/*.exe
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
@@ -48,9 +60,6 @@ jobs:
             pnpm-lock.yaml
             mobile/pnpm-lock.yaml
       - uses: ./.github/actions/install-mobile-dependencies
-      - name: macOS universal build needs both architectures' native modules
-        if: runner.os == 'macOS'
-        run: pnpm run install:release
       - name: Linux packaging tools
         if: runner.os == 'Linux'
         run: |
@@ -64,7 +73,7 @@ jobs:
         uses: ./.github/actions/prepare-windows-package-rust
       - name: Build unsigned installers
         shell: bash
-        run: node tarn/scripts/package.mjs --dist
+        run: node tarn/scripts/package.mjs --dist --arch ${{ matrix.arch }}
       - name: Checksums
         shell: bash
         run: |
@@ -73,11 +82,11 @@ jobs:
           test ${#files[@]} -gt 0
           files=("${files[@]#dist/}")
           cd dist
-          if command -v sha256sum >/dev/null; then sha256sum "${files[@]}"; else shasum -a 256 "${files[@]}"; fi > "SHA256SUMS-${{ runner.os }}.txt"
-          cat "SHA256SUMS-${{ runner.os }}.txt"
+          if command -v sha256sum >/dev/null; then sha256sum "${files[@]}"; else shasum -a 256 "${files[@]}"; fi > "SHA256SUMS-${{ matrix.label }}.txt"
+          cat "SHA256SUMS-${{ matrix.label }}.txt"
       - uses: actions/upload-artifact@v7
         with:
-          name: tarn-${{ runner.os }}
+          name: tarn-${{ matrix.label }}
           path: |
             ${{ matrix.artifacts }}
             dist/SHA256SUMS-*.txt
