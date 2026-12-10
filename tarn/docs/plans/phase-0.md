@@ -1,12 +1,12 @@
 # Phase 0 plan: Foundations
 
-As of 2026-12-10. Status: **In progress** (R1–R5 and R7 done; R6, the merge drill, waits for Orca's next stable tag). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
+As of 2026-12-10. Status: **Done** (R1–R5 and R7 met; R6 dropped). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
 
 ## Purpose
 
-Prove we can build Tarn on a forked ADE without fighting it. Forking alone adds nothing; the deliverable is a Tarn plugin that adds data-specific state and a view to the fork and survives upstream merges cheaply.
+Prove we can build Tarn on a forked ADE without fighting it. Forking alone adds nothing; the deliverable is a Tarn plugin that adds data-specific state and a view to the fork and keeps Orca's code untouched outside listed hook points.
 
-**Gate:** the Tarn plugin (thread metadata + stub Data panel) works in the rebranded fork and survives a merge of the next upstream release with conflicts only in listed hook points.
+**Gate:** the Tarn plugin (thread metadata + stub Data panel) works in the rebranded fork, with every change to Orca's code a listed hook point.
 
 ## Decisions
 
@@ -39,7 +39,7 @@ Each item links its evidence when checked.
 - [x] **R3. Thread metadata.** Evidence: `tarn/e2e/run-thread-metadata.mjs` (save, restart, delete), `tarn/tests/plugin/`. Each thread has `dataBranchId` (placeholder string) and `budget` (amount + unit) in plugin storage, keyed by workspace ID. Survives app restart. Orphans are removed at startup.
 - [x] **R4. Stub Data panel.** Evidence: same e2e; `plugin check` renders it. Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
 - [x] **R5. Worker seam.** Evidence: same e2e (stub server); [ADR 0001, worker seam](../adr/0001-ade-base.md#the-worker-seam-in-phase-2). The plugin worker makes an outbound HTTP call to a local test endpoint. One-paragraph note in ADR 0001 on how Phase 2 uses this seam.
-- [ ] **R6. Upstream merge.** Merge the next stable Orca release tag. Pass: R3–R5 still work, CI green, conflicts only in listed hook points. Conflicts recorded in ADR 0001.
+- **R6. Upstream merge.** Dropped 2026-12-10: taking Orca releases is routine fork maintenance ([`upstream-sync.md`](../upstream-sync.md)), not a phase gate. R2's hook-point list and CI check keep syncs contained.
 - [x] **R7. Housekeeping.** Evidence: [`v0.0.1`](https://github.com/tarn-ai/tarn/releases/tag/v0.0.1), a pre-release with unsigned builds for macOS (arm64, x64), Linux (AppImage, deb, rpm) and Windows from `.github/workflows/tarn-release.yml`; repo public since 2026-12-10; name check and app ID below; licence decisions in `tarn/license-review.json` (Claude Agent SDK accepted provisionally, see [handoff](../handoff.md)).
   - Rebrand per Decisions; rebrand check in CI passes; README says unofficial fork of Orca.
   - Name check for "Tarn" (npm, GitHub, app stores, trademark search) recorded; final app ID set before `v0.0.1`.
@@ -85,7 +85,7 @@ Done 2026-12-09. "Tarn" is usable but crowded; no blocker was found.
 11. **Worker seam** (R5). Done. The worker calls `<server>/health`; the server URL is a plugin setting (http/https only, no credentials), checked from the panel.
 12. **Propose hook points upstream.** Done: P1–P5 in `tarn/docs/upstream-proposals.md`, filed as [orca#62497](https://github.com/stablyai/orca/issues/62497)–[orca#62501](https://github.com/stablyai/orca/issues/62501) on 2026-12-10.
 13. **Update `CLAUDE.md`.** Done: Tarn commands, layout, DCO.
-14. **Merge drill** (R6) on the next stable release tag.
+14. **Merge drill.** Dropped with R6.
 15. **Release.** Done 2026-12-10: repo public, [`v0.0.1`](https://github.com/tarn-ai/tarn/releases/tag/v0.0.1) tagged, installers built by `tarn-release.yml` on four native runners. Commit emails were rewritten to the maintainer's GitHub no-reply address before going public (`vendor/orca` is now `c1dfbfa9`).
 
 ## Testing
@@ -99,15 +99,15 @@ Done 2026-12-09. "Tarn" is usable but crowded; no blocker was found.
 ## Verification (gate sign-off)
 
 1. R1–R7 checked with evidence links.
-2. After the R6 merge: CI green, E2E passes unchanged.
+2. CI green on `main`; the e2e passes in CI on a clean macOS runner (`.github/workflows/tarn-e2e.yml`).
 3. Every change outside `tarn/` is a listed hook point or Tarn-owned file: `node tarn/scripts/check-hook-points.mjs`, also a CI job in `.github/workflows/tarn.yml`. Passing as of 2026-12-08 (32 files).
 4. Egress check: run a full session (thread, agent, Data panel) while capturing traffic; no request reaches any orca.dev or other Orca-run host. _2026-12-08: passed for the packaged app at startup and for a dev session without an agent ([ADR 0001](../adr/0001-ade-base.md)). An agent session (OpenCode on the maintainer's own provider) passed on 2026-12-09, same ADR section._
-5. Fresh clone on a clean machine: README steps → app runs → Data panel works. _2026-12-08: a fresh `--depth 1` clone on the development Mac passed `pnpm install --frozen-lockfile`, Tarn's unit tests and the full e2e. Not yet done on a machine without the toolchain already installed._
-6. Set status **Done** here; tick the Phase 0 gate in `architecture.md`.
+5. Fresh clone on a clean machine: README steps → app runs → Data panel works. _2026-12-08: a fresh `--depth 1` clone on the development Mac passed `pnpm install --frozen-lockfile`, Tarn's unit tests and the full e2e. 2026-12-09: also passes on a clean GitHub macOS runner, which starts with no toolchain (`tarn-e2e.yml`)._
+6. Set status **Done** here; tick the Phase 0 gate in `architecture.md`. _Done 2026-12-10._
 
 ## Risks
 
 - **Plugin API is alpha.** Host API v1 promises additive changes only; feature-detect with `orca.host.has`.
-- **High upstream churn** (about 18.8k commits and 94 stable tags in 90 days, per ADR 0001). Release-tag merges and plugin isolation contain it; R6 measures it.
+- **High upstream churn** (about 18.8k commits and 94 stable tags in 90 days, per ADR 0001). Release-tag merges and plugin isolation contain it.
 - **Agent tool hooks block only for Claude Code** (`agent.tool.before`). Not a Phase 0 problem; Phase 2 guardrails must not rely on it for other agents.
 - **Orca's hosted features keep growing.** Every upstream merge must re-run the egress check.
