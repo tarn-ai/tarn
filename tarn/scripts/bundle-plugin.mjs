@@ -4,7 +4,8 @@
 // plugins from there on every launch, in dev and packaged builds alike.
 //   node tarn/scripts/bundle-plugin.mjs           # update the bundled copy
 //   node tarn/scripts/bundle-plugin.mjs --check   # fail if the copy is stale (CI, tests)
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 
@@ -24,12 +25,28 @@ const manifest = JSON.parse(readFileSync(join(source, 'orca-plugin.json'), 'utf8
 export const pluginKey = `${manifest.publisher}.${manifest.id}`
 const target = join(launchRoot, pluginKey)
 
+// Editor type stubs (`orca plugin types`) are for authoring only; .DS_Store is Finder litter.
+function shipped(path) {
+  return !path.includes('/.orca') && !path.endsWith('/.DS_Store')
+}
+
+/** Hash of what bundle() would copy, so files it skips can't make the check stale. */
+function sourceTreeHash() {
+  const staging = mkdtempSync(join(tmpdir(), 'tarn-plugin-'))
+  try {
+    cpSync(source, join(staging, pluginKey), { recursive: true, filter: shipped })
+    return hashPackagedPluginTree(join(staging, pluginKey))
+  } finally {
+    rmSync(staging, { recursive: true, force: true })
+  }
+}
+
 function readIndex() {
   return JSON.parse(readFileSync(indexPath, 'utf8'))
 }
 
 export function bundleState() {
-  const sourceHash = hashPackagedPluginTree(source)
+  const sourceHash = sourceTreeHash()
   const bundledHash = existsSync(target) ? hashPackagedPluginTree(target) : null
   const entry = readIndex().plugins.find((plugin) => plugin.pluginKey === pluginKey) ?? null
   return {
@@ -43,8 +60,7 @@ export function bundleState() {
 
 function bundle() {
   rmSync(target, { recursive: true, force: true })
-  // Editor type stubs (`orca plugin types`) are for authoring only.
-  cpSync(source, target, { recursive: true, filter: (path) => !path.includes('/.orca') })
+  cpSync(source, target, { recursive: true, filter: shipped })
   const contentHash = hashPackagedPluginTree(target)
   const index = readIndex()
   const plugins = index.plugins.filter((plugin) => plugin.pluginKey !== pluginKey)
