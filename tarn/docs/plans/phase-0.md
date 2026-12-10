@@ -35,7 +35,7 @@ Out of scope (Phase 1+): our agent harness, real notebook/SQL/results views, Jup
 Each item links its evidence when checked.
 
 - [x] **R1. Base confirmed.** Orca `v1.4.299`; evidence: [ADR 0001](../adr/0001-ade-base.md).
-- [ ] **R2. Plugin isolation.** _Partly done: every change is listed and checked in CI (`tarn/scripts/check-hook-points.mjs`); upstream links wait for the [proposals](../upstream-proposals.md) to be filed._ All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link, or a Tarn-owned file under `src/shared/tarn/` that upstream never touches.
+- [x] **R2. Plugin isolation.** Evidence: every change is listed in [`upstream-sync.md`](../upstream-sync.md) and checked in CI (`tarn/scripts/check-hook-points.mjs`); the generic ones link their filed upstream issues ([orca#62497](https://github.com/stablyai/orca/issues/62497)–[orca#62501](https://github.com/stablyai/orca/issues/62501)), the rest are marked Tarn-specific. All Tarn code is under `tarn/`. Every change outside `tarn/` is a hook point listed in `tarn/docs/upstream-sync.md` with its upstream issue/PR link, or a Tarn-owned file under `src/shared/tarn/` that upstream never touches.
 - [x] **R3. Thread metadata.** Evidence: `tarn/e2e/run-thread-metadata.mjs` (save, restart, delete), `tarn/tests/plugin/`. Each thread has `dataBranchId` (placeholder string) and `budget` (amount + unit) in plugin storage, keyed by workspace ID. Survives app restart. Orphans are removed at startup.
 - [x] **R4. Stub Data panel.** Evidence: same e2e; `plugin check` renders it. Bundled plugin adds a right-sidebar "Data" panel showing and editing the focused thread's R3 fields. No data connections.
 - [x] **R5. Worker seam.** Evidence: same e2e (stub server); [ADR 0001, worker seam](../adr/0001-ade-base.md#the-worker-seam-in-phase-2). The plugin worker makes an outbound HTTP call to a local test endpoint. One-paragraph note in ADR 0001 on how Phase 2 uses this seam.
@@ -83,7 +83,7 @@ Done 2026-12-09. "Tarn" is usable but crowded; no blocker was found.
 9. **Thread metadata** (R3). Done. Keyed by the workspace ID that `workspace.list`, `readContext` and `workspace.removed` share (`identity:<key>` for worktrees). Validated on write; deleted on `workspace.removed`; orphans swept on activation.
 10. **Data panel** (R4). Done. Asks the worker for the focused thread (`thread.current`), then reads and writes metadata. Labelled as a Phase 0 preview.
 11. **Worker seam** (R5). Done. The worker calls `<server>/health`; the server URL is a plugin setting (http/https only, no credentials), checked from the panel.
-12. **Propose hook points upstream.** Drafted in `tarn/docs/upstream-proposals.md` (P1–P5, covering every hook point except Tarn-specific ones). Filing waits for the maintainer's OK.
+12. **Propose hook points upstream.** Done: P1–P5 in `tarn/docs/upstream-proposals.md`, filed as [orca#62497](https://github.com/stablyai/orca/issues/62497)–[orca#62501](https://github.com/stablyai/orca/issues/62501) on 2026-12-10.
 13. **Update `CLAUDE.md`.** Done: Tarn commands, layout, DCO.
 14. **Merge drill** (R6) on the next stable release tag.
 15. **Release:** final app ID, tag `v0.0.1`, unsigned builds, repo public.
