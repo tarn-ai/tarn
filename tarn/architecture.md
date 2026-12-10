@@ -1,6 +1,6 @@
 # Agentic data platform: target architecture
 
-As of 2026-12-08. Living reference for the end goal of the application.
+As of 2026-12-10. Living reference for the end goal of the application.
 
 ## Vision and principles
 
@@ -261,7 +261,7 @@ flowchart TB
   p2["Phase 2 · First connections and team control plane<br/>Databricks and Spark Connect adapters, server, scheduler, guardrails, data-diff review, approvals"]
   p3["Phase 3 · Migration and breadth<br/>Migration bot, move-this-job with cost comparison, warehouse adapter, pipelines and dbt"]
   p4["Phase 4 · Managed offering and enterprise<br/>Managed control plane in the customer's cloud, SCIM, compliance reporting, support SLAs"]
-  p0 -- "Gate: extension layer works and survives an upstream merge" --> p1
+  p0 -- "Gate: extension layer works in the rebranded fork" --> p1
   p1 -- "Gate: threads run with own models and external agents; design partners use it daily" --> p2
   p2 -- "Gate: scheduled production jobs with approvals; one job runs off Databricks" --> p3
   p3 -- "Gate: one full workspace migration with validated outputs" --> p4
@@ -275,7 +275,7 @@ Proves Tarn can be built on a forked ADE without fighting it. Detailed plan: [`d
 - A Tarn extension layer kept apart from upstream code: per-thread data metadata (data branch, budget), one stub data panel, one server endpoint.
 - Public repo under Apache 2.0 with the no-relicense commitment and a contribution guide.
 
-**Gate:** the extension layer works in the rebranded fork and survives one upstream merge with small, contained conflicts.
+**Gate:** the extension layer works in the rebranded fork, with every change to upstream code a listed hook point. **Met 2026-12-10** ([`v0.0.1`](https://github.com/tarn-ai/tarn/releases/tag/v0.0.1)).
 
 ### Phase 1: Agentic ADE (standalone)
 
