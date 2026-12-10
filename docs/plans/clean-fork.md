@@ -1,10 +1,10 @@
 # Plan: Re-base Tarn as a clean fork of Orca
 
-As of 2026-12-10. Status: **Draft**, awaiting decisions D1–D5. Reverses the Phase 0 approach in [`phase-0.md`](phase-0.md) and the "plugin layer" answer under Open decisions in [`architecture.md`](../../architecture.md#open-decisions-and-risks).
+As of 2026-12-10. Status: **In progress.** D1–D5 approved 2026-12-10, with one change: no `tarn/` subfolder at all; the whole repository is Tarn (see Code layout). Decision record: [ADR 0002](../adr/0002-hard-fork.md). Reverses the Phase 0 approach in [`phase-0.md`](phase-0.md).
 
 ## Why
 
-Phase 0 shipped Tarn as a bundled Orca plugin (`tarn-ai.tarn`) on top of an otherwise untouched Orca tree, with every other change a listed hook point ([`upstream-sync.md`](../upstream-sync.md)). That kept upstream merges cheap but boxes Tarn in:
+Phase 0 shipped Tarn as a bundled Orca plugin (`tarn-ai.tarn`) on top of an otherwise untouched Orca tree, with every other change a listed hook point ([`upstream-sync.md` at `v0.0.1`](https://github.com/tarn-ai/tarn/blob/v0.0.1/tarn/docs/upstream-sync.md)). That kept upstream merges cheap but boxes Tarn in:
 
 - Tarn's product surface (threads, notebooks, SQL, review, approvals) has to fit an alpha plugin API that we don't control. Gaps become hook points or upstream proposals that may never land.
 - The plugin runs in a separate worker with its own storage and an approval prompt, a second-class citizen next to Orca's own features.
@@ -14,7 +14,7 @@ Phase 0 shipped Tarn as a bundled Orca plugin (`tarn-ai.tarn`) on top of an othe
 
 ## Decisions
 
-Proposed defaults; **D1–D5 need sign-off before step 1.**
+Approved 2026-12-10.
 
 | #   | Topic                   | Proposed                                                                                                                                                                                                                                                                                           | Alternative                                                                                                                       |
 | --- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,16 +26,16 @@ Proposed defaults; **D1–D5 need sign-off before step 1.**
 
 Settled by the stance, no sign-off needed:
 
-| Topic       | Decision                                                                                                                                                                                                                                                                                                                       |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Code layout | Tarn product code lives in the app's source tree (`src/`, `packages/`, etc.), next to the code it changes. `tarn/` keeps only docs, architecture, ADRs, research, plans and repo tooling (licence scan, packaging).                                                                                                            |
-| Phone-home  | Removed in code, not switched off: delete or stub the updater feed, Orca Cloud defaults, catalog/kill-list/install-stats fetches and feedback posting. `src/shared/tarn/tarn-build-switches.ts` goes away. Tarn's own updater feed comes later.                                                                                |
-| Rebrand     | Done in place, completely: `package.json` product fields, electron-builder config (the overlay in `tarn/build/` is folded in), CLI command `tarn`, `tarn://` scheme, executable names, bundle-ID lookups, window title, in-app strings and docs links. Internal package names (`@orca/*`) may stay until a rename is worth it. |
-| Conventions | Orca's `AGENTS.md` coding conventions become Tarn's for the whole tree (edited where they reference Orca's processes). `CLAUDE.md` drops the "don't edit Orca code" rule and the hook-point workflow.                                                                                                                          |
-| CI          | Orca's workflow files are ours: delete the 52 disabled ones instead of leaving them API-disabled; keep the PR gate (`pr.yml` + callees) and Tarn's `tarn.yml`, `tarn-release.yml`. The hook-point check is removed; DCO, licence scan and secrets scan stay.                                                                   |
-| Licensing   | Unchanged: Apache 2.0 `LICENSE`, Orca's MIT notice in `NOTICE` (update it to name the `v1.4.304` fork point). Hard fork doesn't change the MIT obligation: keep the notice in source and builds.                                                                                                                               |
-| Versioning  | Tarn versions are independent of Orca's `1.4.x`. The fork ships as `v0.1.0`.                                                                                                                                                                                                                                                   |
-| Mobile      | Still out. Decide whether to delete `mobile/` now that it no longer costs merge conflicts (default: delete, it's in history).                                                                                                                                                                                                  |
+| Topic       | Decision                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Code layout | No `tarn/` folder: the repository root is Tarn. Product code lives in the app's source tree next to the code it changes. Tarn's docs moved from `tarn/docs/` to `docs/` (architecture, ADRs, plans, reports, research, upstream watch), allow-listed in `.gitignore`, which otherwise ignores `docs/**`. Repo tooling moved to `config/` (`config/scripts/release/`, `config/license-review.json`). The README is the root `README.md`. |
+| Phone-home  | Removed in code, not switched off: delete or stub the updater feed, Orca Cloud defaults, catalog/kill-list/install-stats fetches and feedback posting. `src/shared/tarn/tarn-build-switches.ts` goes away. Tarn's own updater feed comes later.                                                                                                                                                                                         |
+| Rebrand     | Done in place, completely: `package.json` product fields, electron-builder config (the overlay in `tarn/build/` is folded in), CLI command `tarn`, `tarn://` scheme, executable names, bundle-ID lookups, window title, in-app strings and docs links. Internal package names (`@orca/*`) may stay until a rename is worth it.                                                                                                          |
+| Conventions | Orca's `AGENTS.md` coding conventions become Tarn's for the whole tree (edited where they reference Orca's processes). `CLAUDE.md` drops the "don't edit Orca code" rule and the hook-point workflow.                                                                                                                                                                                                                                   |
+| CI          | Orca's workflow files are ours: delete the 52 disabled ones instead of leaving them API-disabled; keep the PR gate (`pr.yml` + callees) and Tarn's `tarn.yml`, `tarn-release.yml`. The hook-point check is removed; DCO, licence scan and secrets scan stay.                                                                                                                                                                            |
+| Licensing   | Unchanged: Apache 2.0 `LICENSE`, Orca's MIT notice in `NOTICE` (update it to name the `v1.4.304` fork point). Hard fork doesn't change the MIT obligation: keep the notice in source and builds.                                                                                                                                                                                                                                        |
+| Versioning  | Tarn versions are independent of Orca's `1.4.x`. The fork ships as `v0.1.0`.                                                                                                                                                                                                                                                                                                                                                            |
+| Mobile      | Still out, but kept for now: the desktop build bundles the mobile web client, so deleting `mobile/` needs that dependency removed first.                                                                                                                                                                                                                                                                                                |
 
 ## Carry-over from Phase 0
 
@@ -56,26 +56,26 @@ Settled by the stance, no sign-off needed:
 
 ## Steps
 
-1. **Import `v1.4.304`.** Fetch the tag, add it as the next squashed commit on `vendor/orca` ([procedure](../upstream-sync.md#taking-a-new-release)), record the upstream commit. Cut `fork/v1.4.304` from it.
-2. **Build and run untouched.** `pnpm install --frozen-lockfile`, `ORCA_BACKGROUND_LAUNCH=1 pnpm dev`, run Orca's unit tests once. Baseline before any change.
-3. **Port the keepers.** Copy `tarn/` (minus dropped items), `CLAUDE.md`, `LICENSE`, `NOTICE`, `.github/{README,CONTRIBUTING,SECURITY}.md`, `tarn*.yml` workflows from `main`. One commit per group so review stays readable.
-4. **Remove phone-home in code.** Updater, Orca Cloud endpoints and everything gated on them (accounts, bots, relay, sharing, push), plugin catalogs, kill list, install stats, feedback. Prefer deleting UI entry points over leaving "not configured" states. Re-check what `v1.4.304` added since `v1.4.299` (grep for `orca.dev`, `stablyai`, `posthog`, `sentry`, new fetch hosts).
-5. **Rebrand in place.** Everything in the Rebrand row, including the items Phase 0 deferred. Extend `rebrand.test.ts` to fail on leftover user-facing "Orca" and `orca.dev` links (with an allow-list for attribution).
-6. **Docs.** `architecture.md`: rewrite the ADE paragraph (line ~64), the stance line (~84), the Phase 0 gate wording and flip the Open-decisions item to "Decided: hard fork". New ADR 0002 "Hard fork instead of plugin layer" with the reasons above. Mark `phase-0.md` as superseded in its approach (outcome stands). Replace `upstream-sync.md` with `upstream-watch.md`. Update `CLAUDE.md`.
-7. **CI cleanup.** Delete disabled Orca workflows; drop the hook-point job from `tarn.yml`; keep the PR gate green on macOS, Linux, Windows.
-8. **(D4 alternative only)** Native thread metadata and Data panel.
-9. **Land on `main`** per D3 via PR, then tag `v0.1.0` with unsigned builds from `tarn-release.yml`.
-10. **Upstream issues** per D5, after asking.
+1. **Import `v1.4.304`.** Done: `vendor/orca` commit `a382a58f` (upstream [`4bc25c26e69`](https://github.com/stablyai/orca/commit/4bc25c26e6925c18d440acee96522eb1917e4468)); branch `fork/v1.4.304` cut from it.
+2. **Build and run untouched.** Partly: `pnpm install --frozen-lockfile` and the unit tests of every changed area pass. A dev launch of the fork is still to do.
+3. **Port the keepers into the flat layout.** Done: docs to `docs/`, README to the root, licence scan and packaging to `config/scripts/release/`, `LICENSE`, `NOTICE`, `CONTRIBUTING.md`, `SECURITY.md`, `CLAUDE.md`, Tarn workflows. Dropped: `tarn/plugin/`, bundling, e2e runner, hook-point check, upstream proposals, build switches.
+4. **Turn off Orca's hosted services in code.** Done for everything Phase 0 covered: no default cloud endpoint (accounts, bots, relay, sharing, push), no update feed (`src/main/updater/update-feed.ts`), no safety list or install counts from orca.dev, Orca's catalogs refused, no feedback to orca.dev. Orca's tests updated to match. **Next:** remove the UI entry points for these features instead of leaving "not configured" states, and drop the remaining fetch of `agent-cli-model-requirements.json` from Orca's GitHub if the egress check flags it.
+5. **Rebrand in place.** Done: app ID, product name, data folder, installer and package names, icons, window title, running app name, LICENSE/NOTICE shipped, publish target, all in `config/electron-builder.config.cjs` and the app code; `config/scripts/release/rebrand.test.ts`. **Next:** CLI command `tarn`, `tarn://` scheme, Windows executable and Linux binary names, AppImage name, `com.stablyai.orca` bundle-ID lookups, in-app strings and orca.dev links.
+6. **Docs.** Done: `architecture.md`, [ADR 0002](../adr/0002-hard-fork.md), [`upstream-watch.md`](../upstream-watch.md) replacing `upstream-sync.md`, banners on `phase-0.md` and ADR 0001, `handoff.md`, `CLAUDE.md`, `README.md`, `CONTRIBUTING.md`.
+7. **CI cleanup.** Done: 52 disabled Orca workflows deleted; `tarn.yml` without the hook-point job, secrets scan skips the vendor import; `tarn-e2e.yml` now a fresh-clone build and rebrand check; `tarn-release.yml` uses the new packaging path.
+8. **Land on `main`** per D3 via PR, then tag `v0.1.0` with unsigned builds from `tarn-release.yml` once the exit requirements below are met.
+9. **Upstream issues** per D5: comment and close [orca#62497](https://github.com/stablyai/orca/issues/62497)–[orca#62501](https://github.com/stablyai/orca/issues/62501).
 
 ## Exit requirements
 
 - [ ] `main`'s tree is Orca `v1.4.304` plus Tarn's changes; `vendor/orca` names the fork commit; `upstream-watch.md` records it.
-- [ ] No `tarn/plugin/`, no hook-point list or check, no `tarn-build-switches.ts`.
+- [x] No `tarn/` folder, plugin, hook-point list or check, or `tarn-build-switches.ts`.
 - [ ] Egress check (as in [ADR 0001](../adr/0001-ade-base.md)): packaged app startup, a dev session, and an agent session reach no Orca-run host.
 - [ ] Rebrand test passes, covering CLI name, URL scheme, executable names, bundle IDs and UI strings; Tarn and Orca install side by side without clobbering each other's CLI or data folder.
 - [ ] Orca's PR gate and `tarn.yml` green on all three OSes; licence scan passes.
 - [ ] Fresh clone on a clean macOS runner: README steps → app runs.
-- [ ] `architecture.md`, ADR 0002, `CLAUDE.md` updated; `v0.1.0` tagged.
+- [x] `architecture.md`, ADR 0002, `CLAUDE.md` updated.
+- [ ] `v0.1.0` tagged.
 
 ## Risks
 

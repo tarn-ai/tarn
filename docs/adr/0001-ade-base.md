@@ -2,6 +2,8 @@
 
 As of 2026-12-08. Status: **Accepted**. Phase 0 requirement: R1 in [`docs/plans/phase-0.md`](../plans/phase-0.md).
 
+> **Upstream stance superseded** by [ADR 0002](0002-hard-fork.md): Tarn is now a hard fork with no plugin layer. The choice of Orca, the spike findings and the egress checks below still stand; paths refer to the repository at [`v0.0.1`](https://github.com/tarn-ai/tarn/tree/v0.0.1).
+
 ## Decision
 
 Fork [Orca](https://github.com/stablyai/orca) (MIT, © 2026 Lovecast Inc.) from stable release `v1.4.299` (`b6a24704a9b`). T3 Code was not spiked: Orca passed every fallback criterion.

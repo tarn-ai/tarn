@@ -1,6 +1,8 @@
 # Phase 0 plan: Foundations
 
-As of 2026-12-10. Status: **Done** (R1–R5 and R7 met; R6 dropped). Parent: [`architecture.md`, Phase 0](../../architecture.md#phase-0-foundations).
+As of 2026-12-10. Status: **Done** (R1–R5 and R7 met; R6 dropped). Parent: [`architecture.md`, Phase 0](../architecture.md#phase-0-foundations).
+
+> **Superseded approach.** After this gate Tarn became a hard fork with no plugin layer and no `tarn/` folder ([ADR 0002](../adr/0002-hard-fork.md), [`clean-fork.md`](clean-fork.md)). This plan is kept as the record of Phase 0; its paths (`tarn/…`, hook points, `upstream-sync.md`) describe the repository at [`v0.0.1`](https://github.com/tarn-ai/tarn/tree/v0.0.1).
 
 ## Purpose
 

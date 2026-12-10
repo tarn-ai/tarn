@@ -61,7 +61,7 @@ We build the ADE, the control plane and the adapters. Models, external agents an
 
 ## ADE (agentic development environment)
 
-The ADE is a fork of [Orca](https://github.com/stablyai/orca) (MIT), rebranded ([ADR 0001](docs/adr/0001-ade-base.md)). Orca already provides agent sessions (terminal, ACP and chat), workspaces with git worktrees or plain folders, diff review, a web build and a versioned plugin API. Tarn's data-specific layer ships as a bundled Orca plugin, so the fork stays close to upstream. A Tarn thread is an Orca workspace underneath.
+The ADE is a fork of [Orca](https://github.com/stablyai/orca) (MIT), rebranded ([ADR 0001](adr/0001-ade-base.md)). Orca already provides agent sessions (terminal, ACP and chat), workspaces with git worktrees or plain folders, diff review, a web build and a versioned plugin API. Tarn is a hard fork from Orca `v1.4.304` ([ADR 0002](adr/0002-hard-fork.md)): Tarn's data-specific features are built into the app's own code, and Orca releases are no longer merged. A Tarn thread is an Orca workspace underneath.
 
 Core concepts:
 
@@ -81,7 +81,7 @@ Views to add: notebook panel, SQL editor, catalog browser, lineage graph, jobs a
 | Charts                      | Vega-Lite                                                                   |
 | Lineage and pipeline graphs | React Flow                                                                  |
 
-Stance: fork for brand and distribution, keep Tarn code in a plugin, and propose plugin API gaps upstream. See [`docs/plans/phase-0.md`](docs/plans/phase-0.md).
+Stance: hard fork. The whole repository is Tarn; Orca is the fork point, and upstream fixes are ported by hand ([`upstream-watch.md`](upstream-watch.md)). See [ADR 0002](adr/0002-hard-fork.md) and [`plans/clean-fork.md`](plans/clean-fork.md).
 
 ## Control plane server
 
@@ -269,19 +269,20 @@ flowchart TB
 
 ### Phase 0: Foundations
 
-Proves Tarn can be built on a forked ADE without fighting it. Detailed plan: [`docs/plans/phase-0.md`](docs/plans/phase-0.md).
+Proves Tarn can be built on a forked ADE without fighting it. Detailed plan: [`plans/phase-0.md`](plans/phase-0.md).
 
 - Spike Orca (T3 Code as fallback); fork it from a stable release tag and rebrand it.
 - A Tarn extension layer kept apart from upstream code: per-thread data metadata (data branch, budget), one stub data panel, one server endpoint.
 - Public repo under Apache 2.0 with the no-relicense commitment and a contribution guide.
 
-**Gate:** the extension layer works in the rebranded fork, with every change to upstream code a listed hook point. **Met 2026-12-10** ([`v0.0.1`](https://github.com/tarn-ai/tarn/releases/tag/v0.0.1)).
+**Gate:** the extension layer works in the rebranded fork, with every change to upstream code a listed hook point. **Met 2026-12-10** ([`v0.0.1`](https://github.com/tarn-ai/tarn/releases/tag/v0.0.1)). The plugin approach was then replaced by a hard fork ([ADR 0002](adr/0002-hard-fork.md)); the Phase 0 thread metadata and Data panel are rebuilt natively in Phase 1.
 
 ### Phase 1: Agentic ADE (standalone)
 
 The ADE works on its own: threads, agents and model choice, with no connection to any data platform yet.
 
 - **ADE shell:** threads, agent sessions, notebook panel, SQL editor, result grid, diff review and approval views.
+- **Thread data state:** per-thread data branch and compute budget, built into the app's workspace model (Phase 0 prototyped them as a plugin).
 - **Agent runtime:** harness on the Vercel AI SDK, any API key, Ollama and vLLM.
 - **External agents:** ACP hosting for Claude Code and Codex.
 - **Execution:** sandboxed local Jupyter kernels.
@@ -328,8 +329,8 @@ Revenue starts, without removing anything from the open-source product.
 
 ## Open decisions and risks
 
-- [x] Confirm Orca as the ADE base (T3 Code fallback) after the Phase 0 spike. Decided: Orca `v1.4.299`, see [ADR 0001](docs/adr/0001-ade-base.md).
-- [x] Diverge from upstream permanently, or contribute a plugin layer and stay compatible? Decided: fork for brand, Tarn code as a bundled plugin, plugin API gaps proposed upstream.
+- [x] Confirm Orca as the ADE base (T3 Code fallback) after the Phase 0 spike. Decided: Orca `v1.4.299`, see [ADR 0001](adr/0001-ade-base.md).
+- [x] Diverge from upstream permanently, or contribute a plugin layer and stay compatible? Decided 2026-12-10: diverge. Hard fork from Orca `v1.4.304`, no upstream merges ([ADR 0002](adr/0002-hard-fork.md)); this replaced the Phase 0 plugin approach.
 - [ ] Temporal or DBOS for durable execution (operational weight vs. Postgres-only)?
 - [ ] Cedar or OPA for policy?
 - [ ] Which warehouse is the third adapter: Snowflake or BigQuery?
@@ -340,4 +341,4 @@ Risks to watch:
 - Databricks opens Genie Code to any model and exposes its full context to external agents, narrowing our gap.
 - Snowflake or Google open-sources a cross-engine agent harness.
 - The adapter long tail outpaces the team; quality across three adapters matters more than breadth.
-- Fast-moving upstream makes the ADE fork expensive to maintain.
+- Without upstream merges, Orca's fixes (security, agent CLI changes) reach Tarn only when ported by hand ([`upstream-watch.md`](upstream-watch.md)).

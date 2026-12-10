@@ -18,10 +18,10 @@ Found a security vulnerability? Don't open a public issue or PR; report it priva
 
 ## Where your change goes
 
-- **Tarn's code** lives in `tarn/` (plus a few Tarn-owned files listed in [`tarn/docs/upstream-sync.md`](../tarn/docs/upstream-sync.md)). Most changes belong here, usually in the bundled plugin.
-- **Orca's code** is everything else. Change it only at a hook point: the smallest edit that lets Tarn's code plug in, listed in `tarn/docs/upstream-sync.md` in the same PR. Bug fixes that aren't Tarn-specific should go to [Orca](https://github.com/stablyai/orca) first; we pick them up on the next sync.
-- Orca's code follows Orca's conventions in [`AGENTS.md`](../AGENTS.md).
-- Product and architecture decisions are in [`tarn/architecture.md`](../tarn/architecture.md) and [`tarn/docs/adr/`](../tarn/docs/adr/). Bigger changes start with an issue or ADR.
+- The whole repository is Tarn, a hard fork of Orca `v1.4.304` ([ADR 0002](../docs/adr/0002-hard-fork.md)). Change the code where the change belongs; there is no plugin layer or hook-point list.
+- Code follows the conventions in [`AGENTS.md`](../AGENTS.md), inherited from Orca.
+- Product and architecture decisions are in [`docs/architecture.md`](../docs/architecture.md) and [`docs/adr/`](../docs/adr/). Bigger changes start with an issue or ADR.
+- Porting a fix from Orca? Follow [`docs/upstream-watch.md`](../docs/upstream-watch.md) and name the upstream commit.
 
 ## Setup and checks
 
@@ -29,14 +29,14 @@ Node 24, the pnpm version in `package.json` (`packageManager`) and Bun from `con
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm -C mobile install --frozen-lockfile   # Orca's build bundles its mobile web client
+pnpm -C mobile install --frozen-lockfile   # the desktop build bundles the mobile web client
 pnpm dev                                   # run the app
 pnpm check:changed                         # format, lint, typecheck, affected tests
-node tarn/scripts/license-scan.mjs         # licence scan
+node config/scripts/release/license-scan.mjs   # licence scan
 ```
 
 ## Pull requests
 
 - Branch from `main`; one change per PR; describe what it does and how you checked it.
-- Add or update tests: Tarn's live in `tarn/tests/` and run with Orca's unit suite.
-- Don't edit `vendor/orca`; it only ever holds Orca releases.
+- Add or update tests next to the code you change; `pnpm check:changed` runs the affected ones.
+- Don't edit `vendor/orca`; it holds the Orca release Tarn forked from.
