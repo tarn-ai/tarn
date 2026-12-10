@@ -131,6 +131,8 @@ Close with the ask (adapt): design partners for Phase 1, headcount, or a go-ahea
 
 ## Anticipated questions
 
+**"What is a Tarn plugin?"** Orca, like VS Code or a browser, lets add-ons extend it without changing its code. The Tarn plugin is that add-on, and it holds everything that makes Tarn Tarn: the Data panel, the per-thread data branch and budget, and the link to the Tarn server. It ships inside the Tarn app, so customers never install it separately. Keeping our product in one plugin is the trick that lets us take Orca's updates cheaply: they own the app shell, we own the plugin, and the two meet at a small, documented interface. It also has a security benefit: the plugin declares what it can access (its own storage and the list of threads, nothing else), and the user approves that once.
+
 **"Why fork instead of building our own?"** Orca gave us agent sessions, worktrees, diff review and a plugin API under MIT. Building that ourselves would have spent Phase 0 and Phase 1 on table stakes. We set fallback criteria up front (switch to T3 Code if a plugin couldn't carry thread data, add a panel or reach a server); Orca passed all three. Details: [ADR 0001](../adr/0001-ade-base.md).
 
 **"What if Orca changes direction or disappears?"** Our code is isolated in one plugin, and every change to theirs is listed. We take their tagged releases, never their in-progress code, and can stop taking them at any time; the MIT licence means the code we have is ours to keep.
