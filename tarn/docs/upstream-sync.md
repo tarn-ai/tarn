@@ -11,7 +11,7 @@ As of 2026-12-08. How Tarn takes Orca releases, and every place Tarn changes Orc
 
 | Vendor commit | Orca tag   | Upstream commit                                                                                   |
 | ------------- | ---------- | ------------------------------------------------------------------------------------------------- |
-| `c3dd96da`    | `v1.4.299` | [`b6a24704a9b`](https://github.com/stablyai/orca/commit/b6a24704a9b6c1449045e8c37a91cd07b0c4f848) |
+| `c1dfbfa9`    | `v1.4.299` | [`b6a24704a9b`](https://github.com/stablyai/orca/commit/b6a24704a9b6c1449045e8c37a91cd07b0c4f848) |
 
 ## Taking a new release
 
