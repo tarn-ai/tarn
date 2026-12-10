@@ -37,7 +37,9 @@ Orca's Claude integration, which Tarn ships as is, was checked against these on 
 - Unit tests in `tarn/tests/` cover the switch (off outside Vitest) and the surface rule; Orca's own tests still pass.
 - The hook-point check passes, and `tarn/e2e/run-thread-metadata.mjs` still passes.
 
-## Open questions
+## Decided
 
-- Is the reset-grant call a paid Claude feature that Anthropic offers to third parties? If it is, decide whether to keep it behind an API-key path.
-- Does Anthropic count an SDK-driven chat UI on top of the unmodified binary as "routing requests through plan credentials"? Ask Anthropic, together with the open SDK redistribution question (`tarn/license-review.json`).
+Tarn goes by Anthropic's published terms; where they are unclear, take the stricter reading.
+
+- The rate-limit reset call uses the same Claude.ai token as the usage meter, so it goes off with it (step 1).
+- Chat mode is for API-key and cloud-provider sign-ins only, as the terms tell Agent SDK apps (step 2). Subscription users get Claude Code in a terminal.

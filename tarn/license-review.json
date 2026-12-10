@@ -39,7 +39,7 @@
     "@anthropic-ai/claude-agent-sdk": {
       "license": "Proprietary (Anthropic legal agreements)",
       "status": "accepted",
-      "note": "Accepted provisionally for v0.0.1 (2026-12-09). Shipped unmodified, as Orca ships it, under Anthropic's terms (https://code.claude.com/docs/en/legal-and-compliance), not Tarn's Apache 2.0 licence; NOTICE says so. Users sign in with their own API key or their own Claude subscription in the unmodified Claude Code binary; Tarn never handles Claude.ai credentials. Anthropic's pages neither permit nor forbid bundling the SDK in a third-party app: confirm with Anthropic before 1.0, or replace with Claude Code over ACP."
+      "note": "Accepted 2026-12-10. Shipped unmodified, as Orca ships it, under Anthropic's published terms (https://code.claude.com/docs/en/legal-and-compliance), not Tarn's Apache 2.0 licence; NOTICE says so. Users sign in with their own API key or their own Claude subscription in the unmodified Claude Code binary; Tarn never handles Claude.ai credentials. If the terms change to forbid bundling, replace it with Claude Code over ACP."
     }
   }
 }
