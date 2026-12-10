@@ -1,6 +1,8 @@
 # Phase 0 demo script (executive audience)
 
-As of 2026-12-10. Length: about 15 minutes, plus Q&A. Audience: CEO, CFO, CTO, CISO. Source of truth for every claim: [Phase 0 plan](../plans/phase-0.md) and [`architecture.md`](../../architecture.md).
+As of 2026-12-10. Length: about 15 minutes, plus Q&A. Audience: CEO, CFO, CTO, CISO. Source of truth for every claim: [Phase 0 plan](../plans/phase-0.md) and [`architecture.md`](../architecture.md).
+
+> **Demos `v0.0.1`, the Phase 0 plugin build.** Tarn has since become a hard fork with no plugin layer ([ADR 0002](../adr/0002-hard-fork.md)): the plugin, the Data panel and the upstream-sync model described below are not on `main`. Paths such as `tarn/e2e/` refer to the repository at [`v0.0.1`](https://github.com/tarn-ai/tarn/tree/v0.0.1).
 
 The message in one line: **we've laid the foundation for a free, self-hosted alternative to Databricks where AI agents do the data work and humans approve it, and we did it without taking on the cost of building or maintaining a desktop app from scratch.**
 
@@ -103,7 +105,7 @@ Switch to the browser tabs.
 
 > "A robot does what I just did (create a thread, save settings, connect to a server, restart, delete) on a clean Mac in CI on every change."
 
-**We can keep taking Orca's updates.** Show [`upstream-sync.md`](../upstream-sync.md):
+**We can keep taking Orca's updates.** Show [`upstream-sync.md` at `v0.0.1`](https://github.com/tarn-ai/tarn/blob/v0.0.1/tarn/docs/upstream-sync.md):
 
 > "Every place we touched Orca's code is listed here and checked in CI. For the generic ones we've filed five proposals upstream so Orca can absorb them and our list shrinks."
 
