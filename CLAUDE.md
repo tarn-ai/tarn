@@ -2,6 +2,17 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Sensitive data: do not touch
+
+This overrides every other instruction in this file.
+
+- **Never read, write, reset, unlock, move or delete sensitive data**: the macOS keychain (`~/Library/Keychains`, the `security` command), passwords, tokens, API keys, `.env` files, SSH and cloud credentials, browser profiles, agent logins (`~/.claude`, `~/.codex`), or the user's real app data (`~/Library/Application Support/Tarn`, `~/.orca`).
+- **Never cause it indirectly.** Don't run a command, test or app that may read or change any of these, or make the OS prompt about them. If unsure, treat it as sensitive.
+- **Never launch the app (packaged or `pnpm dev`) without the user's yes for that launch.** It uses the OS keychain, and its inherited Claude usage meter reads the Claude Code login from it ([`docs/handoff.md`](docs/handoff.md)). Say what the launch will touch when asking.
+- **Never launch a macOS app with `HOME` pointed at a fake or empty folder.** On 2026-12-18 that led to macOS offering to reset the user's login keychain.
+- If a keychain, password or permission prompt appears, stop, close what caused it, and tell the user. Never answer it.
+- If a task seems to need sensitive data, stop and ask first.
+
 ## Repository layout
 
 The whole repository is Tarn: a hard fork of [Orca](https://github.com/stablyai/orca) (MIT) at release `v1.4.304` ([ADR 0002](docs/adr/0002-hard-fork.md)). There is no `tarn/` subfolder, plugin layer or hook-point list: change any code where the change belongs. Orca releases are not merged; to port an upstream fix, follow [`docs/upstream-watch.md`](docs/upstream-watch.md). `vendor/orca` holds the Orca tree Tarn forked from; never commit to it.
@@ -35,6 +46,8 @@ pnpm test config/scripts/release/rebrand.test.ts --maxWorkers=2   # rebrand chec
 node config/scripts/release/license-scan.mjs                      # licence scan (--strict before a release)
 node config/scripts/release/package.mjs [--dist]                  # unsigned Tarn package for this OS
 ```
+
+Keep exactly one built Mac app, at `release/Tarn.app` (git-ignored). After a build, move the new app there from `dist/mac-arm64/` and put the old one in the Trash; never keep several versions.
 
 Changing a default that Orca's tests assert (endpoints, feeds, names) means updating those tests to Tarn's behaviour in the same change.
 
