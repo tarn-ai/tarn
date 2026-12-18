@@ -27,7 +27,7 @@ const PROMPT_KINDS: ReadonlySet<string> = new Set(['site-permission', 'http-auth
 
 /** A host page's link the phone may open; never the app's own `orca:` links. */
 function phoneCanOpen(url: string | undefined): url is string {
-  return url !== undefined && !/^orca:/i.test(url) && canOpenExternalLink(url)
+  return url !== undefined && !/^tarn:/i.test(url) && canOpenExternalLink(url)
 }
 
 function downloadNotice(event: PageEvent): string | null {

@@ -82,7 +82,7 @@ const READ_PROGRAMS: Record<string, (args: readonly string[]) => boolean> = {
   cd: () => true,
   git: (args) => gitReads(args),
   gh: (args) => ghReads(args),
-  orca: (args) => orcaReads(args)
+  tarn: (args) => orcaReads(args)
 }
 
 const GIT_READS = new Set([
@@ -226,7 +226,7 @@ function unwrapShell(command: string): string {
 /** Whether every command in a shell line only reads. Anything this can't read plainly acts. */
 export function shellCommandOnlyReads(command: string): boolean {
   const line = unwrapShell(command)
-    .replaceAll(ORCA_CLI_SHELL_LAUNCHER, 'orca')
+    .replaceAll(ORCA_CLI_SHELL_LAUNCHER, 'tarn')
     .replace(/\s2>&1(?=\s|$)/g, ' ')
     .replace(/\s2?>\s*\/dev\/null(?=\s|$)/g, ' ')
   // Redirection, substitution, background jobs and here-docs can write or run anything.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Packs one target's qualified template slot, its pinned Node and a launcher into the server-only
-// tarball `orca serve` runs from on hosts without the desktop app.
+// tarball `tarn serve` runs from on hosts without the desktop app.
 //   node pack-orcad-server-artifact.mjs --template out/orcad-template --target linux-x64-glibc [--out-dir out/orca-server]
 import { createHash } from 'node:crypto'
 import {
@@ -50,7 +50,7 @@ import { isDirectInvocation } from '../../tool-invocation/script-entry-detection
 
 const root = resolve(import.meta.dirname, '../../../..')
 const SLOT_DIR = 'orcad'
-const LAUNCHER = 'bin/orca-ide'
+const LAUNCHER = 'bin/tarn'
 
 /** Published name without the libc suffix: only glibc slots are published. */
 export function orcaServerArtifactName(target) {
@@ -164,7 +164,7 @@ function stageSlot(templateDir, target, slotDir, expectedRuntime = null) {
 // `serve` at a desktop app this install does not have.
 function launcherScript(nodeRelativePath) {
   return `#!/bin/sh
-# Orca server-only launcher: runs the bundled Orca CLI under the bundled Node.
+# Tarn server-only launcher: runs the bundled Tarn CLI under the bundled Node.
 set -e
 self=$0
 if command -v readlink >/dev/null 2>&1 && resolved=$(readlink -f -- "$self" 2>/dev/null); then
@@ -181,7 +181,7 @@ exec "$node" "$root/${SLOT_DIR}/${ORCAD_CLI_ENTRY_FILENAME}" "$@"
 
 function standaloneLauncherScript() {
   return `#!/bin/sh
-# Orca server-only launcher: runs the bundled Orca CLI under standalone Bun (zero Node.js).
+# Tarn server-only launcher: runs the bundled Tarn CLI under standalone Bun (zero Node.js).
 set -e
 self=$0
 if command -v readlink >/dev/null 2>&1 && resolved=$(readlink -f -- "$self" 2>/dev/null); then
@@ -201,7 +201,7 @@ function selectionEntryScript(standalone = false) {
     ? `{ kind: 'orcad', runtime: join(slot, 'orcad'), entry: '', version }`
     : `{ kind: 'orcad', runtime: process.execPath, entry: join(slot, ${JSON.stringify(ORCAD_SERVER_ENTRY_FILENAME)}), version }`
   return `'use strict'
-// Answers \`orca serve\`'s runtime question for the server-only artifact (src/shared/orcad-local-serve-selection.ts).
+// Answers \`tarn serve\`'s runtime question for the server-only artifact (src/shared/orcad-local-serve-selection.ts).
 const { readFileSync } = require('node:fs')
 const { join } = require('node:path')
 const flag = process.argv.indexOf('--app-root')
@@ -212,7 +212,7 @@ try {
   const version = readFileSync(join(slot, ${JSON.stringify(ORCAD_VERSION_FILENAME)}), 'utf8').trim()
   selection = ${selectionExpr}
 } catch (error) {
-  process.stderr.write('This Orca server install is incomplete; extract the release archive again.\\n')
+  process.stderr.write('This Tarn server install is incomplete; extract the release archive again.\\n')
   process.exit(1)
 }
 process.stdout.write('ORCA_SERVE_RUNTIME ' + JSON.stringify(selection) + '\\n')
@@ -296,7 +296,7 @@ export async function packOrcaServerArtifact({
   const runtimeLine = standalone ? 'runtime standalone-bun' : `node ${NODE_RUNTIME_PIN.version}`
   writeFileSync(
     join(staging, 'VERSION'),
-    `orca ${appVersion}\norcad ${orcadVersion}\n${runtimeLine}\ntarget ${target}\n`
+    `tarn ${appVersion}\norcad ${orcadVersion}\n${runtimeLine}\ntarget ${target}\n`
   )
   copyFileSync(join(root, 'LICENSE'), join(staging, 'LICENSE'))
   if (!standalone) {

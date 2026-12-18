@@ -17,8 +17,8 @@ import {
 
 const HOST = process.env[ORCAD_CONVERT_HOST_ENV]
 const TEMPLATE_SOURCE = process.env.ORCA_E2E_ORCAD_CONVERT_TEMPLATE
-const LOGIN_HOME_SLOTS = '/root/.orca-remote/orcad-*/.orcad-pid'
-const MACHINE_HOME_SLOTS = '/root/.orca-remote/hosts/*/.orca-remote/orcad-*/.orcad-pid'
+const LOGIN_HOME_SLOTS = '/root/.tarn-remote/orcad-*/.orcad-pid'
+const MACHINE_HOME_SLOTS = '/root/.tarn-remote/hosts/*/.tarn-remote/orcad-*/.orcad-pid'
 
 // Require recorded PID command lines to match the slot in this container; another namespace can reuse that PID.
 function runningPids(target: DockerSshHostTarget, pattern: string): string[] {

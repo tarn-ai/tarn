@@ -1,4 +1,4 @@
-// How `orca drive|docs|sheets` print their answers: Orca's own lines plain, every file name and
+// How `tarn drive|docs|sheets` print their answers: Orca's own lines plain, every file name and
 // every text someone else wrote fenced as content, and the whole answer capped.
 import type {
   DocsComment,
@@ -47,7 +47,7 @@ const names = (lines: string[]) => untrustedContent('names as Google has them', 
 
 export function formatDriveList(view: DriveListView, more: string): string {
   const incomplete = view.incompleteSearch
-    ? ['[Orca: Google did not search every drive; some files may be missing.]']
+    ? ['[Tarn: Google did not search every drive; some files may be missing.]']
     : []
   if (view.files.length === 0) {
     return [
@@ -58,7 +58,7 @@ export function formatDriveList(view: DriveListView, more: string): string {
   return [
     capToolOutput(
       [
-        `${view.files.length} file${view.files.length === 1 ? '' : 's'}${view.folder ? ` in folder ${view.folder.id}` : ''} for ${view.account}; \`orca drive read <id>\` opens one.`,
+        `${view.files.length} file${view.files.length === 1 ? '' : 's'}${view.folder ? ` in folder ${view.folder.id}` : ''} for ${view.account}; \`tarn drive read <id>\` opens one.`,
         untrustedContent('files as Drive lists them', view.files.map(fileLine).join('\n'))
       ].join('\n'),
       'Pass --limit for fewer.'
@@ -71,7 +71,7 @@ export function formatDriveList(view: DriveListView, more: string): string {
 }
 
 const partLine = (part: { from: number; to: number; of: number } | undefined) =>
-  part ? [`[Orca: characters ${part.from}–${part.to} of ${part.of}]`] : []
+  part ? [`[Tarn: characters ${part.from}–${part.to} of ${part.of}]`] : []
 
 export function formatDriveRead(view: DriveReadView): string {
   const about = [
@@ -92,7 +92,7 @@ export function formatDriveRead(view: DriveReadView): string {
     ...partLine(view.part),
     ...(view.nextOffset !== undefined
       ? [
-          `More: orca drive read ${view.ref ? `"${view.ref}"` : view.file.id} --offset ${view.nextOffset}${accountFlag(view.account)}`
+          `More: tarn drive read ${view.ref ? `"${view.ref}"` : view.file.id} --offset ${view.nextOffset}${accountFlag(view.account)}`
         ]
       : [])
   ].join('\n')
@@ -125,12 +125,12 @@ export function formatDocsRead(view: DocsReadView): string {
     view.part && view.part.from > 0
       ? []
       : view.openComments === 0 && !view.moreComments
-        ? ['[Orca: no open comments]']
+        ? ['[Tarn: no open comments]']
         : [
-            `[Orca: ${view.openComments}${atLeast} open comment${view.openComments === 1 && !atLeast ? '' : 's'}]`,
+            `[Tarn: ${view.openComments}${atLeast} open comment${view.openComments === 1 && !atLeast ? '' : 's'}]`,
             ...view.comments.map(commentBlock),
             ...(hidden > 0
-              ? [`[Orca: ${hidden}${atLeast} more not shown; they are in the doc]`]
+              ? [`[Tarn: ${hidden}${atLeast} more not shown; they are in the doc]`]
               : [])
           ]
   return [
@@ -142,15 +142,15 @@ export function formatDocsRead(view: DocsReadView): string {
           [`Title: ${view.title}`, '', view.text || '(empty)'].join('\n')
         ),
         view.suggestions
-          ? `[Orca: ${view.suggestions} pending suggestion${view.suggestions === 1 ? '' : 's'}, shown as [+added+] and [-removed-]]`
-          : '[Orca: no pending suggestions]',
+          ? `[Tarn: ${view.suggestions} pending suggestion${view.suggestions === 1 ? '' : 's'}, shown as [+added+] and [-removed-]]`
+          : '[Tarn: no pending suggestions]',
         ...commentLines
       ].join('\n'),
       'Read on with --offset.'
     ),
     ...partLine(view.part),
     ...(view.nextOffset !== undefined
-      ? [`More: orca docs read ${view.id} --offset ${view.nextOffset}${accountFlag(view.account)}`]
+      ? [`More: tarn docs read ${view.id} --offset ${view.nextOffset}${accountFlag(view.account)}`]
       : [])
   ].join('\n')
 }
@@ -186,7 +186,7 @@ export function formatSheetsRead(view: SheetsReadView): string {
     ),
     ...(view.nextRange
       ? [
-          `More rows: orca sheets read ${view.id}${tab ? ` --tab ${JSON.stringify(tab)}` : ''} --range ${view.nextRange}${accountFlag(view.account)}`
+          `More rows: tarn sheets read ${view.id}${tab ? ` --tab ${JSON.stringify(tab)}` : ''} --range ${view.nextRange}${accountFlag(view.account)}`
         ]
       : [])
   ].join('\n')

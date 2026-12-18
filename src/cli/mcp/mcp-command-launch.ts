@@ -1,5 +1,5 @@
-// Prepares a command MCP server's executable path and environment for `orca mcp connect` and
-// `orca mcp exec`: strips Orca/Electron launcher vars, restores moved Node options, overlays
+// Prepares a command MCP server's executable path and environment for `tarn mcp connect` and
+// `tarn mcp exec`: strips Orca/Electron launcher vars, restores moved Node options, overlays
 // server env case-insensitively on Windows, resolves shims, and pairs sibling Node on PATH.
 import { statSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -169,7 +169,7 @@ export async function runMcpCommandBridge(
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    process.stderr.write(`orca mcp connect: couldn't start ${connection.command}: ${message}\n`)
+    process.stderr.write(`tarn mcp connect: couldn't start ${connection.command}: ${message}\n`)
     return 1
   }
   const normalize = options.normalizeArrayItems === true
@@ -219,7 +219,7 @@ export async function runMcpCommandBridge(
       }
       child.once('error', (error) => {
         process.stderr.write(
-          `orca mcp connect: couldn't start ${connection.command}: ${error.message}\n`
+          `tarn mcp connect: couldn't start ${connection.command}: ${error.message}\n`
         )
         settle(1)
       })

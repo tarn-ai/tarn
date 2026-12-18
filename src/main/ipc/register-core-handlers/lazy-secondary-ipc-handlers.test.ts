@@ -17,7 +17,7 @@ vi.mock('electron', () => ({
   }
 }))
 
-// #62078: `orca serve --supervise` can host the desktop window, so window handlers must own these channels in every mode.
+// #62078: `tarn serve --supervise` can host the desktop window, so window handlers must own these channels in every mode.
 it('answers the Google setup file picker from the window handlers alone', async () => {
   registerLazySecondaryIpcHandlers(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: registration and the picker never read these.

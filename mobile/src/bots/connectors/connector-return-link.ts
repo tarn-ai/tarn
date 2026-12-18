@@ -1,4 +1,4 @@
-// "Open Orca"'s orca://<source>/link from a sign-in this phone opened in its own browser: it goes only to
+// "Open Orca"'s tarn://<source>/link from a sign-in this phone opened in its own browser: it goes only to
 // the trip waiting on it here, which hands it to its own host to redeem; with none waiting it is dropped.
 import {
   parseConnectorLinkUrl,

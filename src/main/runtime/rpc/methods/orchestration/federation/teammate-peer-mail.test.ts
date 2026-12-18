@@ -473,7 +473,7 @@ describe("a teammate's bots and the agent shared with them", () => {
   const BLOCKED_HERE =
     "Dana's Mac doesn't let agents on Jinwoo’s computer message its bots. The owner can turn it on in Settings → Bots → Messages from other computers."
 
-  it("lists the shared agent's host under Messages from other computers, named as Dana's Orca names it, off", async () => {
+  it("lists the shared agent's host under Messages from other computers, named as Dana's Tarn names it, off", async () => {
     await vi.waitFor(async () =>
       expect(await serverRows()).toEqual([
         {
@@ -590,7 +590,7 @@ describe("a teammate's bots and the agent shared with them", () => {
 
     await expect(docsAsksRanger()).rejects.toMatchObject({
       code: 'server_mail_unsupported',
-      message: expect.stringContaining('older Orca')
+      message: expect.stringContaining('older Tarn')
     })
     expect(owner.db.getUnreadMessages(DANA_HOME_OF_RANGER)).toEqual([])
     expect(withChat).not.toHaveBeenCalled()
@@ -654,7 +654,7 @@ describe("a teammate's bots and the agent shared with them", () => {
       environmentId: SHARED_ENVIRONMENT,
       state: 'allowed'
     })
-    // The pull loops start before the shared-agents owner registers (and `orca serve` never would).
+    // The pull loops start before the shared-agents owner registers (and `tarn serve` never would).
     setSharedHosts(null)
     const gate = vi.mocked(sharedHostsReady)
     gate.mockClear()

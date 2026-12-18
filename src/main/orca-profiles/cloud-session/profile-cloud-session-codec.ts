@@ -90,8 +90,8 @@ export function decodeStoredOrcaCloudSession(contents: string): OrcaCloudSession
         persistence: 'none',
         error:
           parsed.format === 'orcad-host-key-v1'
-            ? "This Orca account sign-in was saved by Orca's headless server. Sign in again here."
-            : 'This Orca account sign-in was saved by the Orca app. Sign in again on this server.'
+            ? "This Tarn account sign-in was saved by Tarn's headless server. Sign in again here."
+            : 'This Tarn account sign-in was saved by the Tarn app. Sign in again on this server.'
       }
     }
     if (!secrets.isEncryptionAvailable()) {

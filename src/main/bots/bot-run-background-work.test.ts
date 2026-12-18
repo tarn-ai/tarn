@@ -818,7 +818,7 @@ describe('automation runs with late Claude background work', () => {
             id: 'toolu_cw_ps',
             name: 'PowerShell',
             input: {
-              command: 'timeout 60 orca orchestration check --wait',
+              command: 'timeout 60 tarn orchestration check --wait',
               run_in_background: true
             }
           },
@@ -827,7 +827,7 @@ describe('automation runs with late Claude background work', () => {
             id: 'toolu_ws_wrap',
             name: 'Bash',
             input: {
-              command: 'timeout 30 orca orchestration worker-start --spec "a"',
+              command: 'timeout 30 tarn orchestration worker-start --spec "a"',
               run_in_background: true
             }
           }

@@ -228,7 +228,7 @@ async function startWorker(options?: { asleep?: boolean }) {
       getMessageWaiters: () => undefined,
       resolveStructuredTarget: (handle) =>
         handle === mailbox ? { sessionId: SESSION, dispatchId: dispatch.id } : null,
-      getCliCommand: () => 'orca',
+      getCliCommand: () => 'tarn',
       senderSnapshot: () => ({ name: 'Coordinator', agent: null }),
       host: createStructuredMailboxPointerHost()
     })

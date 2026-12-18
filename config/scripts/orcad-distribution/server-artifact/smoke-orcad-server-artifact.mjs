@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Installs a server-only tarball the documented way, starts `orca serve --recipe-json`, then pairs a
+// Installs a server-only tarball the documented way, starts `tarn serve --recipe-json`, then pairs a
 // second CLI profile with the printed code. Uses only node: builtins so the archive's own Node can run it
 // on an image that has nothing else.
 //   node smoke-orcad-server-artifact.mjs --archive out/orca-server/orca-server-linux-x64.tar.gz
@@ -28,8 +28,8 @@ const install = join(work, 'install')
 const projectRoot = join(work, 'project')
 const serverProfile = join(work, 'server-profile')
 const clientProfile = join(work, 'client-profile')
-// Linux names the CLI orca-ide, like the desktop package.
-const orca = join(install, 'bin', 'orca-ide')
+// Linux names the CLI tarn, like the desktop package.
+const orca = join(install, 'bin', 'tarn')
 
 try {
   verifyChecksum()
@@ -40,7 +40,7 @@ try {
     stdio: 'inherit'
   })
   const version = run([orca, '--version'], serverProfile)
-  assert(version.status === 0, `orca --version failed:\n${version.stderr}`)
+  assert(version.status === 0, `tarn --version failed:\n${version.stderr}`)
   console.log(`installed ${version.stdout.trim()}`)
 
   const started = Date.now()

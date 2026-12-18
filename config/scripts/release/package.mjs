@@ -59,15 +59,12 @@ run(
   { CSC_IDENTITY_AUTO_DISCOVERY: 'false', ...(arch ? { TARN_MAC_ARCH: arch } : {}) }
 )
 
-// The AppImage contract (config/scripts/desktop-distribution/appimage) still checks the old name.
+// Release assets name the architecture; the AppImage contract checks electron-builder's name.
 if (dist && process.platform === 'linux') {
-  for (const [from, to] of [
-    ['orca-linux.AppImage', 'tarn-linux-x64.AppImage'],
-    ['orca-linux-arm64.AppImage', 'tarn-linux-arm64.AppImage']
-  ]) {
-    if (existsSync(`dist/${from}`)) {
-      renameSync(`dist/${from}`, `dist/${to}`)
-      console.log(`[package] dist/${from} -> dist/${to}`)
-    }
+  const from = 'dist/tarn-linux.AppImage'
+  const to = 'dist/tarn-linux-x64.AppImage'
+  if (existsSync(from)) {
+    renameSync(from, to)
+    console.log(`[package] ${from} -> ${to}`)
   }
 }

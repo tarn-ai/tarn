@@ -12,7 +12,7 @@ if ((EUID == 0)); then
   mkdir -p "$state_dir/config" "$state_dir/cache"
   chown -R orca:orca "$state_dir"
   # Why: packaged serve should exercise the same unprivileged account required by production systemd guidance.
-  exec runuser --user orca --preserve-environment -- "$0" "$@"
+  exec runuser --user tarn --preserve-environment -- "$0" "$@"
 fi
 
 mkdir -p "$state_dir/config" "$state_dir/cache"

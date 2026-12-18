@@ -84,7 +84,7 @@ test('Update anyway moves a managed host to the new build and keeps its running 
         const actions = row.getByRole('button', { name: /^More actions for / })
         await expect(actions).toBeVisible({ timeout: 60_000 })
         await actions.click()
-        await page.getByRole('menuitem', { name: 'Update Orca on this host' }).click()
+        await page.getByRole('menuitem', { name: 'Update Tarn on this host' }).click()
         await expect(row.getByText(/keeps? running through the update/)).toBeVisible({
           timeout: 4 * 60_000
         })
@@ -127,7 +127,7 @@ test('Update anyway moves a managed host to the new build and keeps its running 
 })
 
 function slotVersions(exec: (command: string) => string): string[] {
-  return exec('cd /root/.orca-remote && ls -d orcad-0* 2>/dev/null || true')
+  return exec('cd /root/.tarn-remote && ls -d orcad-0* 2>/dev/null || true')
     .split('\n')
     .map((line) => line.trim().replace(/^orcad-/, ''))
     .filter(Boolean)
@@ -171,7 +171,7 @@ test('a release deferred over running terminals replaces the build the last one 
         expect(slotVersions(exec)).toEqual([deployed, staged].sort())
 
         // Releases come days apart; a build staged this recently could still be another desktop's.
-        exec(`touch -d '5 days ago' /root/.orca-remote/orcad-${staged}/.install-complete`)
+        exec(`touch -d '5 days ago' /root/.tarn-remote/orcad-${staged}/.install-complete`)
         makeOrcadTemplateVariant(templateDir, 'C')
         page = await relaunchManagedApp(fixture)
         let next: string | null = null

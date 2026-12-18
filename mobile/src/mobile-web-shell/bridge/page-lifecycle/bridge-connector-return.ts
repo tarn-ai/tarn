@@ -4,7 +4,7 @@
  *   of connector sources this document is currently waiting on, so the native app routes an
  *   "Open Orca" deep link strictly to the originating document that started the trip.
  * - Shell -> page (`connectorReturn` frame, gated by `ready.connectorReturnFrames`): one parsed
- *   `orca://<source>/link?t=<token>` forwarded to the claiming document.
+ *   `tarn://<source>/link?t=<token>` forwarded to the claiming document.
  */
 import * as z from 'zod'
 import {

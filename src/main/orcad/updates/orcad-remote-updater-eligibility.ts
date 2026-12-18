@@ -82,7 +82,7 @@ export async function classifyStandaloneOrcadInstall(
       await readFile(join(parentDir, 'VERSION'), 'utf8')
     )
     if (manifest) {
-      await stat(join(parentDir, 'bin', 'orca-ide'))
+      await stat(join(parentDir, 'bin', 'tarn'))
       return manifest.runtime === 'standalone-bun' ? 'standalone-bun' : 'node-tarball'
     }
   } catch {

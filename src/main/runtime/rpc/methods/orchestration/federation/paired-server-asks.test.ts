@@ -506,7 +506,7 @@ describe('agents on a paired server messaging an agent on this computer', () => 
       mailboxHandle: DOCS_HOME,
       dispatchId: null,
       message: request!,
-      cliCommand: 'orca',
+      cliCommand: 'tarn',
       senderSnapshot: () => ({ name: null, agent: null }),
       followUp: undefined
     })

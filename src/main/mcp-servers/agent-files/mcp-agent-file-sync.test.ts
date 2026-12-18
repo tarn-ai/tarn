@@ -65,9 +65,9 @@ function instance(folder: string, homeDir: string, userDataPath: string): McpAge
   return {
     folder,
     userDataPath,
-    launcher: join(userDataPath, 'bin', 'orca'),
+    launcher: join(userDataPath, 'bin', 'tarn'),
     context: { homeDir, env: {}, platform: 'darwin' },
-    ledger: new McpAgentFileLedger(join(folder, '.orca', 'agent-files-ledger.json')),
+    ledger: new McpAgentFileLedger(join(folder, '.tarn', 'agent-files-ledger.json')),
     log: () => {}
   }
 }
@@ -95,7 +95,7 @@ async function setUp() {
   return { homeDir, folder, paths }
 }
 
-describe("Orca's servers in agents' own MCP files", () => {
+describe("Tarn's servers in agents' own MCP files", () => {
   it('withdrawing consent leaves each file as it was plus only the user’s own edits', async () => {
     const { homeDir, folder, paths } = await setUp()
     const app = instance(folder, homeDir, join(homeDir, 'one', 'orca'))
@@ -116,7 +116,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(droid.mcpServers[serverKeys(droid, 'postgres')[0]!].type).toBe('stdio')
     expect(read(paths.grok)).toMatch(/\[mcp_servers\.postgres-orca-[0-9a-f]+\]\r\n/)
 
-    // Another profile, whose folder is also called `orca`, keeps its own same-named server beside.
+    // Another profile, whose folder is also called `tarn`, keeps its own same-named server beside.
     const other = instance(tempDir('mcp-agent-files-other-'), homeDir, join(homeDir, 'two', 'orca'))
     await addMcpServers(
       [{ name: 'postgres', command: 'npx', args: ['-y', 'postgres'] }],
@@ -190,7 +190,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     const agy = JSON.parse(read(path))
     const [name] = serverKeys(agy, 'postgres')
     expect(agy.mcpServers[name!]).toEqual({
-      command: join(homeDir, 'orca', 'bin', 'orca'),
+      command: join(homeDir, 'orca', 'bin', 'tarn'),
       args: ['mcp', 'connect', expect.any(String), '--agent', 'antigravity'],
       env: { ORCA_USER_DATA_PATH: join(homeDir, 'orca') }
     })
@@ -200,14 +200,14 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(existsSync(path)).toBe(false)
   })
 
-  it('renames entries an earlier Orca wrote under the plain server name on the next sync', async () => {
+  it('renames entries an earlier Tarn wrote under the plain server name on the next sync', async () => {
     const { homeDir, folder, paths } = await setUp()
     const app = instance(folder, homeDir, join(homeDir, 'orca'))
     await setMcpAgentFileAllowed('cursor', true, folder)
     await syncMcpAgentFiles(app)
     // What the earlier naming left: the same entry, and the ledger's record of it, as `postgres`.
     const [name] = serverKeys(parse(read(paths.cursor)), 'postgres')
-    const ledgerPath = join(folder, '.orca', 'agent-files-ledger.json')
+    const ledgerPath = join(folder, '.tarn', 'agent-files-ledger.json')
     writeFileSync(paths.cursor, read(paths.cursor).replace(`"${name}"`, '"postgres"'))
     writeFileSync(ledgerPath, read(ledgerPath).replaceAll(`\\"${name}\\"`, '\\"postgres\\"'))
     writeFileSync(ledgerPath, read(ledgerPath).replace(`"${name}"`, '"postgres"'))
@@ -234,7 +234,7 @@ describe("Orca's servers in agents' own MCP files", () => {
       '"mcpServers": {\n    // keep: my token lives in ~/.factory/env',
       '{\n  "mcpServers": {\n    // keep: my token lives in ~/.factory/env\n  }\n}\n'
     ]
-  ])('keeps a file Orca made once the user writes a comment after %s', async (at, noted, left) => {
+  ])('keeps a file Tarn made once the user writes a comment after %s', async (at, noted, left) => {
     const { homeDir, folder, paths } = await setUp()
     const app = instance(folder, homeDir, join(homeDir, 'orca'))
     await setMcpAgentFileAllowed('droid', true, folder)
@@ -290,7 +290,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(read(paths.droid)).toBe(save)
     expect(readdirSync(dirname(paths.droid))).toEqual(['mcp.json'])
   })
-  it('cleans up orphaned JSON entries identifiable as this Orca even without a ledger record', async () => {
+  it('cleans up orphaned JSON entries identifiable as this Tarn even without a ledger record', async () => {
     const { homeDir, folder, paths } = await setUp()
     const app = instance(folder, homeDir, join(homeDir, 'one', 'orca'))
     await setMcpAgentFileAllowed('cursor', true, folder)
@@ -298,7 +298,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(serverKeys(parse(read(paths.cursor)), 'postgres')).toHaveLength(1)
 
     // Simulate a crash between file publish and ledger write, then withdrawing consent.
-    rmSync(join(folder, '.orca', 'agent-files-ledger.json'), { force: true })
+    rmSync(join(folder, '.tarn', 'agent-files-ledger.json'), { force: true })
     await setMcpAgentFileAllowed('cursor', false, folder)
     await syncMcpAgentFiles(app)
 
@@ -334,7 +334,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     await syncMcpAgentFiles(app)
     expect(read(paths.cursor)).toBe(truncated)
   })
-  it('rebuilds a file Orca wrote that a crash left blank from the user’s text, keeping the backup', async () => {
+  it('rebuilds a file Tarn wrote that a crash left blank from the user’s text, keeping the backup', async () => {
     const { homeDir, folder, paths } = await setUp()
     const app = instance(folder, homeDir, join(homeDir, 'orca'))
     for (const agent of ['grok', 'cursor'] as const) {
@@ -370,7 +370,7 @@ describe("Orca's servers in agents' own MCP files", () => {
 
     // A crash NUL-fills the file and takes the ledger with it.
     writeFileSync(paths.cursor, '\0'.repeat(300))
-    rmSync(join(folder, '.orca', 'agent-files-ledger.json'), { force: true })
+    rmSync(join(folder, '.tarn', 'agent-files-ledger.json'), { force: true })
     await syncMcpAgentFiles(app)
     const cursor = parse(read(paths.cursor))
     expect(serverKeys(cursor, 'postgres')).toHaveLength(1)
@@ -389,7 +389,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(next.mcpServers.context7).toBeDefined()
     expect(parse(read(`${paths.cursor}.bak`)).mcpServers.context7).toBeDefined()
   })
-  it('treats an emptied JSON file Orca wrote as none, so servers the user removed stay removed', async () => {
+  it('treats an emptied JSON file Tarn wrote as none, so servers the user removed stay removed', async () => {
     const { homeDir, folder, paths } = await setUp()
     const app = instance(folder, homeDir, join(homeDir, 'orca'))
     await setMcpAgentFileAllowed('cursor', true, folder)

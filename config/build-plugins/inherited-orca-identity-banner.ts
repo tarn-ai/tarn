@@ -43,7 +43,7 @@ export function createInheritedOrcaIdentityFirstGuardPlugin(): Plugin {
       for (const fileName of HOST_ENTRY_FILE_NAMES) {
         const chunk = bundle[fileName]
         if (chunk?.type === 'chunk' && !runsInheritedOrcaIdentityDropFirst(chunk.code)) {
-          throw new Error(`${fileName} must drop inherited Orca identity env before anything else`)
+          throw new Error(`${fileName} must drop inherited Tarn identity env before anything else`)
         }
       }
     }

@@ -175,7 +175,7 @@ async function createFakeCodexCommand(tempDir, args) {
 }
 
 async function parentMain() {
-  const cli = argValue('cli', process.env.ORCA_REPRO_CLI ?? 'orca')
+  const cli = argValue('cli', process.env.ORCA_REPRO_CLI ?? 'tarn')
   const cwd = path.resolve(argValue('worktree', process.cwd()))
   const timeoutMs = parsePositiveInteger('timeout-ms', DEFAULT_TIMEOUT_MS)
   const tempDir = path.join(tmpdir(), `orca-terminal-send-submit-${process.pid}-${Date.now()}`)

@@ -604,7 +604,7 @@ async function startPromptedRig(options: {
 }
 
 describe('Codex kept-relay MCP elicitation identity and legacy healing', () => {
-  it('keeps a single answerable Gmail-style approval card across two Orca restarts', async () => {
+  it('keeps a single answerable Gmail-style approval card across two Tarn restarts', async () => {
     const sessionId = `kept-gmail-${randomUUID()}`
     const { server, rig } = await startPromptedRig({ sessionId, relayId: 'r-codex-gmail-1' })
     const before = await rig.waitForActionable(1)
@@ -634,7 +634,7 @@ describe('Codex kept-relay MCP elicitation identity and legacy healing', () => {
     expect((await rig.host.currentWorkAtRest(sessionId))?.actionablePrompts()).toEqual([])
   })
 
-  it('keeps a single answerable MCP server form question across two Orca restarts', async () => {
+  it('keeps a single answerable MCP server form question across two Tarn restarts', async () => {
     const sessionId = `kept-form-${randomUUID()}`
     const { server, rig } = await startPromptedRig({
       sessionId,

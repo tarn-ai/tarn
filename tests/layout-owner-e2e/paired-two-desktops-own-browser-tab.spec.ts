@@ -1,5 +1,5 @@
 /**
- * Two switch-on desktops, A and B, paired to one switch-on `orca serve` that draws the workspace
+ * Two switch-on desktops, A and B, paired to one switch-on `tarn serve` that draws the workspace
  * from its layout frames. A browser tab whose page runs in A's own webview is recorded by the
  * server as A's (L315): A keeps drawing it through later frames and through a serve restart (A's
  * reconnect), and B never draws it. A page A adds to it is recorded there too, and A closing it

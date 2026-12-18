@@ -14,7 +14,7 @@ const INHERITED_PANE_IDENTITY_KEYS = [
   'ORCA_WORKTREE_ID'
 ] as const
 
-/** Give an in-process hook this app's `orca` CLI, as terminals get it. */
+/** Give an in-process hook this app's `tarn` CLI, as terminals get it. */
 export function applyHostHookOrcaCliEnv(env: Record<string, string | undefined>): void {
   for (const key of INHERITED_PANE_IDENTITY_KEYS) {
     delete env[key]

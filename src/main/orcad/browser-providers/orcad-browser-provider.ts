@@ -83,24 +83,24 @@ export function installedElectronCandidates(
   const joinPath = platform === 'win32' ? win32.join : posix.join
   if (platform === 'darwin') {
     return [
-      '/Applications/Orca.app/Contents/MacOS/Orca',
-      joinPath(homePath, 'Applications', 'Orca.app', 'Contents', 'MacOS', 'Orca')
+      '/Applications/Tarn.app/Contents/MacOS/Tarn',
+      joinPath(homePath, 'Applications', 'Tarn.app', 'Contents', 'MacOS', 'Tarn')
     ]
   }
   if (platform === 'win32') {
     return [
       ...(environment.LOCALAPPDATA
-        ? [joinPath(environment.LOCALAPPDATA, 'Programs', 'Orca', 'Orca.exe')]
+        ? [joinPath(environment.LOCALAPPDATA, 'Programs', 'Tarn', 'Tarn.exe')]
         : []),
-      ...(environment.ProgramFiles ? [joinPath(environment.ProgramFiles, 'Orca', 'Orca.exe')] : [])
+      ...(environment.ProgramFiles ? [joinPath(environment.ProgramFiles, 'Tarn', 'Tarn.exe')] : [])
     ]
   }
   const servedAppImage = environment[ORCA_SERVE_APPIMAGE_ENV]
   return [
-    joinPath(homePath, '.local', 'bin', 'orca-ide'),
-    '/usr/local/bin/orca-ide',
-    '/usr/bin/orca-ide',
-    '/opt/Orca/orca-ide',
+    joinPath(homePath, '.local', 'bin', 'tarn'),
+    '/usr/local/bin/tarn',
+    '/usr/bin/tarn',
+    '/opt/Tarn/tarn',
     // Last: hosts where an installer copy already works keep it.
     ...(servedAppImage && posix.isAbsolute(servedAppImage) ? [servedAppImage] : [])
   ]

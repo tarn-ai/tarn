@@ -50,9 +50,9 @@ export function botTakeOverKickoff(takeOver: BotTakeOver): string {
   const team =
     agents.length === 0
       ? 'It has no agents open.'
-      : `Its agents keep running and now work for you: ${agents.join(', ')}. \`orca worktree ps --json\` gives each one's handle.`
+      : `Its agents keep running and now work for you: ${agents.join(', ')}. \`tarn worktree ps --json\` gives each one's handle.`
   const lines = [
-    `${TOOK_OVER_TURN_PREFIX}${workspace.name} (${where}). Orca already moved it under your home, so don't move it. ${team}]`
+    `${TOOK_OVER_TURN_PREFIX}${workspace.name} (${where}). Tarn already moved it under your home, so don't move it. ${team}]`
   ]
   if (!goal) {
     lines.push(
@@ -63,7 +63,7 @@ export function botTakeOverKickoff(takeOver: BotTakeOver): string {
   lines.push(
     agents.length === 0
       ? 'With no agent to ask, read its pull request and commits to see where things stand.'
-      : 'Ask each of its agents where things stand, as step 2 of "Take over a workspace" in `orca skills get orca-cli --reference bots` says.',
+      : 'Ask each of its agents where things stand, as step 2 of "Take over a workspace" in `tarn skills get tarn-cli --reference bots` says.',
     'Then tell your owner in a few lines where things stand, and start on what they asked.',
     `${TOOK_OVER_GOAL_HEADING}${goal}`
   )

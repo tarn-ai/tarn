@@ -1,5 +1,5 @@
 // Grok's, Cursor's and Droid's terminal CLIs read MCP servers only from their own file, so once the
-// user allows it per agent, Orca keeps one `orca mcp connect` entry per server there (on for that
+// user allows it per agent, Orca keeps one `tarn mcp connect` entry per server there (on for that
 // agent), and takes them back out when the server goes, is turned off for the agent, or the consent
 // is withdrawn. Entries another Orca or the user owns are never touched.
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -64,7 +64,7 @@ export async function syncMcpAgentFiles(deps: McpAgentFileSyncDeps): Promise<voi
   const { servers, agentFiles } = await readMcpHostList(deps.folder)
   for (const agent of MCP_FILE_AGENTS) {
     if (agentFiles[agent] && deps.launcher === null) {
-      deps.log(`[mcp-servers] Orca's CLI wasn't found, so ${agent}'s MCP file is left as it is`)
+      deps.log(`[mcp-servers] Tarn's CLI wasn't found, so ${agent}'s MCP file is left as it is`)
       continue
     }
     const launcher = deps.launcher
@@ -201,7 +201,7 @@ async function syncFileOnce(
     return true
   }
   if (base !== null && mcpAgentFileServerNames(edit, base) === null) {
-    deps.log(`[mcp-servers] ${path} doesn't parse, so Orca leaves it as it is`)
+    deps.log(`[mcp-servers] ${path} doesn't parse, so Tarn leaves it as it is`)
     return true
   }
   const recognized = new Map(
@@ -238,11 +238,11 @@ async function syncFileOnce(
   )
   const added = adding.size > 0 ? withOrcaEntries(edit, before, adding) : before
   if (taken === null || (added !== null && mcpAgentFileServerNames(edit, added) === null)) {
-    deps.log(`[mcp-servers] Orca's entries wouldn't fit ${path}, so it's left as it is`)
+    deps.log(`[mcp-servers] Tarn's entries wouldn't fit ${path}, so it's left as it is`)
     return true
   }
   if (adding.size > 0 && added === null) {
-    deps.log(`[mcp-servers] ${path} has no object to hold Orca's entries, so it's left as it is`)
+    deps.log(`[mcp-servers] ${path} has no object to hold Tarn's entries, so it's left as it is`)
     return true
   }
   // A file Orca made goes once nothing of the user's is in it.
@@ -312,7 +312,7 @@ export function startMcpAgentFileSync(): () => void {
     userDataPath,
     launcher,
     context: { homeDir: homedir(), env: process.env, platform: process.platform },
-    ledger: new McpAgentFileLedger(join(folder, '.orca', 'agent-files-ledger.json')),
+    ledger: new McpAgentFileLedger(join(folder, '.tarn', 'agent-files-ledger.json')),
     log: (message) => console.warn(message)
   })
   let running = false

@@ -106,7 +106,7 @@ export function stubCloud(slack: unknown = { state: 'not_created' }): void {
   })
   Reflect.set(window.api, 'botGitHub', {
     state: cloud({
-      installUrl: 'https://github.com/apps/orca-ide/installations/new',
+      installUrl: 'https://github.com/apps/tarn/installations/new',
       account: { userId: '42', login: 'alice' },
       installations: [],
       defaultBotId: null

@@ -13,8 +13,9 @@ const REPO_ROOT = path.resolve(SCRIPT_DIR, '../../..', '..')
 const SKILLS_ROOT = path.join(REPO_ROOT, 'skills')
 const OUTPUT_ROOT = path.join(REPO_ROOT, 'resources', 'skills')
 const CURRENT_MANIFEST_PATH = path.join(OUTPUT_ROOT, 'current-manifest.json')
-// Digest ledger is add-only or older untouched SKILL.md installs become unrecognizable.
-const RELEASED_DIGESTS_PATH = path.join(OUTPUT_ROOT, 'released-digests.json')
+// Digest ledger is add-only or older untouched SKILL.md installs become unrecognizable. It
+// lists no Orca digests: Tarn must never update the skills Orca installed.
+const RELEASED_DIGESTS_PATH = path.join(OUTPUT_ROOT, 'tarn-released-digests.json')
 const BUNDLED_SOURCES_PATH = path.join(
   REPO_ROOT,
   'src',
@@ -222,7 +223,8 @@ function historicalSkillDigests() {
     const bytes = batch.subarray(headerEnd + 1, headerEnd + 1 + Number(size))
     offset = headerEnd + 1 + Number(size) + 1
     const digest = textDigest(bytes)
-    if (digest !== null) {
+    // History before the rebrand holds Orca's skills, which never name Tarn.
+    if (digest !== null && bytes.includes('Tarn')) {
       digests.push([namesByBlob.get(blob), [digest]])
     }
   }

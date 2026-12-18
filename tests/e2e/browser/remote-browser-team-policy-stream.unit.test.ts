@@ -82,7 +82,7 @@ const AGENT_ON_PAIRING: Transport = {
   ]
 }
 const LOCAL_CLI: Transport = { caller: LOCAL_CLI_RPC_CALLER }
-// No declared client and no device: the runtime socket's default, the local orca CLI.
+// No declared client and no device: the runtime socket's default, the local tarn CLI.
 const UNDECLARED_LOCAL: Transport = {}
 const SAVED_PAGE = 'host-saved-page'
 

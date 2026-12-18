@@ -18,7 +18,7 @@ function status(
 ): React.JSX.Element {
   const result: BundledSkillInstallResult = {
     scope: 'global',
-    skills: [{ name: 'orca-cli', status: 'ran', ops }, ...others]
+    skills: [{ name: 'tarn-cli', status: 'ran', ops }, ...others]
   }
   const state = {
     kind: 'done' as const,
@@ -39,7 +39,7 @@ const refused = (
   path: string,
   fields: Partial<BundledSkillOpOutcome> = {}
 ): BundledSkillOpOutcome => ({
-  path: `${SKILLS}/orca-cli`,
+  path: `${SKILLS}/tarn-cli`,
   kind: 'replace',
   status: 'failed',
   error: 'EXDEV',
@@ -47,7 +47,7 @@ const refused = (
   ...fields
 })
 const linked: BundledSkillOpOutcome = {
-  path: '/Users/sam/.claude/skills/orca-cli',
+  path: '/Users/sam/.claude/skills/tarn-cli',
   kind: 'link',
   status: 'done'
 }
@@ -55,8 +55,8 @@ const linked: BundledSkillOpOutcome = {
 function Lines(): React.JSX.Element {
   return (
     <div className="flex flex-col gap-4 bg-background p-4">
-      {status([refused('in-place', '/Volumes/Work/project/.agents/skills/orca-cli')])}
-      {status([refused('in-place', `${SKILLS}/orca-cli`), linked])}
+      {status([refused('in-place', '/Volumes/Work/project/.agents/skills/tarn-cli')])}
+      {status([refused('in-place', `${SKILLS}/tarn-cli`), linked])}
       {status([
         refused('leftover', `${SKILLS}/.orca-cli.orca-old-3f2a9c1e`, {
           kind: 'keep',
@@ -76,7 +76,7 @@ function Lines(): React.JSX.Element {
         })
       ])}
       {status(
-        [refused('in-place', `${SKILLS}/orca-cli`)],
+        [refused('in-place', `${SKILLS}/tarn-cli`)],
         [
           {
             name: 'orchestration',
@@ -103,7 +103,7 @@ function Batch(): React.JSX.Element {
   return (
     <div className="bg-background p-4">
       {status(
-        [refused('in-place', `${SKILLS}/orca-cli`)],
+        [refused('in-place', `${SKILLS}/tarn-cli`)],
         [
           updated('orchestration'),
           {
@@ -166,7 +166,7 @@ function AfterRefresh(): React.JSX.Element {
           })
         ],
         [],
-        { retry: () => {}, message: "Needs attention · This copy differs from Orca's" }
+        { retry: () => {}, message: "Needs attention · This copy differs from Tarn's" }
       )}
     </div>
   )
@@ -180,8 +180,8 @@ function MixedPaths(): React.JSX.Element {
     <div className="bg-background p-4">
       {status([
         putBack({ kind: 'update', contentApplied: true }),
-        refused('in-place', '/Users/sam/.claude/skills/orca-cli', {
-          path: '/Users/sam/.claude/skills/orca-cli',
+        refused('in-place', '/Users/sam/.claude/skills/tarn-cli', {
+          path: '/Users/sam/.claude/skills/tarn-cli',
           kind: 'replace'
         })
       ])}

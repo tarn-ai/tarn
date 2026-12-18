@@ -46,7 +46,7 @@ const SCRUBBED_ENV_KEYS = new Set([
   'XDG_STATE_HOME'
 ])
 
-// Skip darwin while Electron ships Node 24 without readOnly:true (0o555 dirs inside user-owned Orca.app break updates/uninstall).
+// Skip darwin while Electron ships Node 24 without readOnly:true (0o555 dirs inside user-owned Tarn.app break updates/uninstall).
 function resolveGenerationCommandPrefix(
   platform,
   arch,
@@ -68,7 +68,7 @@ function resolvePackagedExecutablePath({ appOutDir, platform, productFilename, e
   if (platform === 'win32') {
     return join(appOutDir, `${executableName || productFilename}.exe`)
   }
-  return join(appOutDir, executableName || 'orca-ide')
+  return join(appOutDir, executableName || 'tarn')
 }
 
 function createGenerationEnv(scratchDir, parentEnv = process.env) {
@@ -136,7 +136,7 @@ function removeCompileCacheDir(cacheDir) {
   rmSync(cacheDir, { recursive: true, force: true })
 }
 
-// Wait for exiting Chromium child processes to release Orca.exe on Windows before resEdit rewrites PE resources.
+// Wait for exiting Chromium child processes to release Tarn.exe on Windows before resEdit rewrites PE resources.
 async function waitForExecutableWritable(executablePath, timeoutMs = WIN_UNLOCK_TIMEOUT_MS) {
   const deadline = Date.now() + timeoutMs
   while (true) {

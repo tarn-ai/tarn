@@ -40,7 +40,7 @@ export async function postFeedback(
 ): Promise<Response> {
   // Why: the feedback endpoint is Orca's inbox on orca.dev; Tarn has no feedback service yet.
   if (new URL(url).hostname.endsWith('orca.dev')) {
-    throw new Error("Feedback goes to Orca's maintainers, so Tarn doesn't send it.")
+    throw new Error("Feedback goes to Tarn's maintainers, so Tarn doesn't send it.")
   }
   const controller = new AbortController()
   // Bound IPC even when the endpoint stays silent.

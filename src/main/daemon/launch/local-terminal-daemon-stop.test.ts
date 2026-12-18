@@ -63,7 +63,7 @@ describe('local-terminal-daemon-stop', () => {
       return { cleaned: true, killedCount: 0 }
     })
     listMacRelayDaemonJobLabels.mockResolvedValue([
-      `com.stablyai.orca.terminal.0123456789abcdef.v${PROTOCOL_VERSION}.relay`
+      `io.github.tarn-ai.tarn.terminal.0123456789abcdef.v${PROTOCOL_VERSION}.relay`
     ])
 
     const { stopLocalTerminalDaemons } = await import('./local-terminal-daemon-stop')

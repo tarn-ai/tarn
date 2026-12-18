@@ -1,4 +1,4 @@
-// What `orca mcp connect` bridges an agent to, decided on the host for the session that started it.
+// What `tarn mcp connect` bridges an agent to, decided on the host for the session that started it.
 // Only this host's own agents ask (the bridge always runs beside them), and never a Look around or a
 // bot that hasn't opted in to the host list: those sessions get no host servers at launch either.
 import {
@@ -70,7 +70,7 @@ function callerTarget(
   }
   const byToken = botOfToken(runtime, caller.botToken, undefined, relay)
   if (byToken.kind === 'ended') {
-    throw notForCaller('This bot run’s Orca token has ended.')
+    throw notForCaller('This bot run’s Tarn token has ended.')
   }
   // An agent that starts its MCP servers with a bare environment drops the token and session id;
   // its working folder still names the bot's home.

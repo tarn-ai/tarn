@@ -73,7 +73,7 @@ describe('Droid managed hooks', () => {
     'adds %s managed hooks to hooks.json only for events it defines',
     async (target) => {
       const staleOrca = {
-        hooks: [{ type: 'command', command: '/old/.orca/agent-hooks/droid-hook.sh' }]
+        hooks: [{ type: 'command', command: '/old/.tarn/agent-hooks/droid-hook.sh' }]
       }
       const settingsHooks = { Stop: [...USER_STOP, staleOrca], PreToolUse: USER_GUARD }
       writeFileSync(settingsPath, JSON.stringify({ model: 'x', hooks: settingsHooks }))
@@ -136,7 +136,7 @@ describe('Droid managed hooks', () => {
       text: '{ // audit\n "Stop": [] }',
       state: 'partial',
       detail: (path: string): string | null =>
-        `Managed hook missing for events: Stop; ${path} has comments; Orca cannot edit it`
+        `Managed hook missing for events: Stop; ${path} has comments; Tarn cannot edit it`
     },
     { name: 'malformed', text: '{ "Stop": [', state: 'installed', detail: () => null }
   ])('installs settings.json hooks beside a $name hooks.json', async ({ text, state, detail }) => {
@@ -224,11 +224,11 @@ describe('Droid managed hooks', () => {
 
   // STA-17696: installing and removing Orca hooks must preserve unrelated and composite user commands.
   it.each(['hooks.json', 'hooks/hooks.json'] as const)(
-    'preserves composite and user-maintained commands referencing the Orca hook in %s',
+    'preserves composite and user-maintained commands referencing the Tarn hook in %s',
     async (relativeHooksFile) => {
       const targetHooksPath = join(factoryDir, relativeHooksFile)
       mkdirSync(join(factoryDir, 'hooks'), { recursive: true })
-      const scriptPath = join(home, '.orca', 'agent-hooks', 'droid-hook.sh')
+      const scriptPath = join(home, '.tarn', 'agent-hooks', 'droid-hook.sh')
       const wrappedOrca = wrapPosixHookCommand(scriptPath)
       const compositeHooks = [
         {
@@ -255,29 +255,29 @@ describe('Droid managed hooks', () => {
     }
   )
 
-  it('recognizes Orca-owned command forms while rejecting composite user commands', () => {
+  it('recognizes Tarn-owned command forms while rejecting composite user commands', () => {
     const matches = createManagedCommandMatcher('droid-hook.sh')
-    const posix = '/home/u/.orca/agent-hooks/droid-hook.sh'
-    const winCmd = 'C:\\Users\\Zoë & Co\\.orca\\agent-hooks\\droid-hook.cmd'
+    const posix = '/home/u/.tarn/agent-hooks/droid-hook.sh'
+    const winCmd = 'C:\\Users\\Zoë & Co\\.tarn\\agent-hooks\\droid-hook.cmd'
 
     expect(matches(posix)).toBe(true)
     expect(matches(`/bin/sh '${posix}'`)).toBe(true)
     expect(matches(wrapPosixHookCommand(posix))).toBe(true)
     expect(matches(wrapRuntimeHomeHookCommand('droid-hook'))).toBe(true)
     expect(matches(wrapWindowsHookCommand(winCmd))).toBe(true)
-    expect(matches('C:/Users/u/.orca/agent-hooks/orca-agent-hook.exe droid')).toBe(true)
+    expect(matches('C:/Users/u/.tarn/agent-hooks/orca-agent-hook.exe droid')).toBe(true)
 
     expect(matches(`my-hook && ${posix}`)).toBe(false)
     expect(matches(`${wrapPosixHookCommand(posix)}; my-hook`)).toBe(false)
     expect(matches(`tee /tmp/log | /bin/sh '${posix}'`)).toBe(false)
     expect(matches(`${wrapWindowsHookCommand(winCmd)} && my-hook`)).toBe(false)
-    expect(matches('C:/Users/u/.orca/agent-hooks/orca-agent-hook.exe droid && my-hook')).toBe(false)
+    expect(matches('C:/Users/u/.tarn/agent-hooks/orca-agent-hook.exe droid && my-hook')).toBe(false)
     expect(matches(`${posix}.custom`)).toBe(false)
     // A quoted `]` in the profile path must not hide Orca's own wrapper.
-    expect(matches(wrapPosixHookCommand('/home/Dev [QA]/.orca/agent-hooks/droid-hook.sh'))).toBe(
+    expect(matches(wrapPosixHookCommand('/home/Dev [QA]/.tarn/agent-hooks/droid-hook.sh'))).toBe(
       true
     )
-    expect(matches(wrapPosixHookCommand('/home/Dev && QA/.orca/agent-hooks/droid-hook.sh'))).toBe(
+    expect(matches(wrapPosixHookCommand('/home/Dev && QA/.tarn/agent-hooks/droid-hook.sh'))).toBe(
       true
     )
     expect(matches(`TAG='x\\'; my-hook # ' /bin/sh '${posix}'`)).toBe(false)
@@ -346,7 +346,7 @@ describe('Droid managed hooks', () => {
 
     expect(status).toMatchObject({
       state: 'partial',
-      detail: `Managed hook missing for events: Stop; ${hooksPath} has comments; Orca cannot edit it`
+      detail: `Managed hook missing for events: Stop; ${hooksPath} has comments; Tarn cannot edit it`
     })
     expect(readFileSync(hooksPath, 'utf-8')).toBe(userJsonc)
   })
@@ -375,7 +375,7 @@ describe('Droid managed hooks', () => {
     expect(status).toMatchObject({
       state: 'error',
       configPath: hooksPath,
-      detail: `${hooksPath} kept changing while Orca updated it`
+      detail: `${hooksPath} kept changing while Tarn updated it`
     })
     expect(readJson(hooksPath)).toEqual({
       Stop: [{ hooks: [{ type: 'command', command: `user-rev-${revision}` }] }]

@@ -1,4 +1,4 @@
-// `orca bot create --offer`: shows the owner a card proposing a new bot, which creates nothing until
+// `tarn bot create --offer`: shows the owner a card proposing a new bot, which creates nothing until
 // they press Create bot. Creating a bot is the owner's, in Orca.
 import * as z from 'zod'
 import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
@@ -99,7 +99,7 @@ function createOffer(
         if (!status.success) {
           throw new RuntimeClientError(
             'invalid_runtime_response',
-            'The Orca host returned an invalid status response.'
+            'The Tarn host returned an invalid status response.'
           )
         }
         if (
@@ -108,7 +108,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'The Orca running this chat can’t put a server on a bot offer yet. Update Orca there before using --on.'
+            'The Tarn running this chat can’t put a server on a bot offer yet. Update Tarn there before using --on.'
           )
         }
         if (
@@ -117,7 +117,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This Orca can’t put a model or effort on a card yet. Update Orca, or leave out --model and --effort.'
+            'This Tarn can’t put a model or effort on a card yet. Update Tarn, or leave out --model and --effort.'
           )
         }
         if (
@@ -126,7 +126,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This Orca can’t put an agent on a card yet. Update Orca, or leave out --agent.'
+            'This Tarn can’t put an agent on a card yet. Update Tarn, or leave out --agent.'
           )
         }
         return params

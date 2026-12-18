@@ -1,5 +1,5 @@
 /**
- * A switch-on desktop paired to a switch-on `orca serve` draws the server's workspace from the
+ * A switch-on desktop paired to a switch-on `tarn serve` draws the server's workspace from the
  * server's layout stream (H5b), not the session.tabs mirror: its tree equals the server's own by
  * tab and pane ids and order, its terminal panes bind the session.tabs handle, and both hold
  * through a serve restart and a layout change made on the server's side.

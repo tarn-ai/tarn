@@ -199,9 +199,9 @@ describe('AcpTurnStepBoundaries (Antigravity in-turn wakeups)', () => {
         toolCallId: 'bg',
         name: 'run_command',
         kind: 'execute',
-        title: 'orca worktree rm old',
+        title: 'tarn worktree rm old',
         status: 'in_progress',
-        rawInput: { CommandLine: 'orca worktree rm old', WaitMsBeforeAsync: 500 }
+        rawInput: { CommandLine: 'tarn worktree rm old', WaitMsBeforeAsync: 500 }
       }),
       text('Checking now...'),
       usage(900),

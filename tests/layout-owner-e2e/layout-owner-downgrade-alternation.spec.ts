@@ -86,7 +86,7 @@ test('a switch-on profile opens in the last release, and survives alternating bu
   test.skip(!LAYOUT_OWNER_SWITCH_ON, 'Needs the layout-owner path (ORCA_LAYOUT_OWNER=main)')
   test.skip(
     packagedExecutableMissing,
-    'ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released Orca'
+    'ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released Tarn'
   )
   test.setTimeout(600_000)
   const repoPath = readFileSync(TEST_REPO_PATH_FILE, 'utf8').trim()

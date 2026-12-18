@@ -72,8 +72,7 @@ export async function resolveAgentTerminalCreateOptions(
       ? resolveBareAgentLaunchCommand({
           command: opts.command,
           settings: store.getSettings(),
-          platform: agentLaunchPlatformForScope(store, workspace),
-          isRemote: Boolean(workspace.connectionId)
+          platform: agentLaunchPlatformForScope(store, workspace)
         })
       : null)
   const launchAgent = plannedAgent ?? opts.launchAgent

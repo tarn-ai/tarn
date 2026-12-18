@@ -12,14 +12,14 @@ export function appendOrcaRpcOutput(output, chunk, bytes, limit = MAX_ORCA_RPC_O
   }
 }
 
-export function resolveOrcaCliCommand({ env = process.env, platform = process.platform } = {}) {
+export function resolveOrcaCliCommand({ env = process.env } = {}) {
   if (env.ORCA_CLI_COMMAND?.trim()) {
     return env.ORCA_CLI_COMMAND.trim()
   }
   if (env.ORCA_DEV_REPO_ROOT) {
-    return 'orca-dev'
+    return 'tarn-dev'
   }
-  return platform === 'linux' ? 'orca-ide' : 'orca'
+  return 'tarn'
 }
 
 export function resolveOrcaCliInvocation({
@@ -27,16 +27,16 @@ export function resolveOrcaCliInvocation({
   platform = process.platform,
   nodeExecutable = process.execPath
 } = {}) {
-  const command = resolveOrcaCliCommand({ env, platform })
+  const command = resolveOrcaCliCommand({ env })
   const commandName = platform === 'win32' ? path.win32.basename(command).toLowerCase() : command
   if (
     platform === 'win32' &&
     env.ORCA_DEV_REPO_ROOT &&
-    (commandName === 'orca-dev' || commandName === 'orca-dev.cmd')
+    (commandName === 'tarn-dev' || commandName === 'tarn-dev.cmd')
   ) {
     const defaultUserDataPath = path.win32.join(
       env.APPDATA ?? path.win32.join(env.USERPROFILE ?? '', 'AppData', 'Roaming'),
-      'orca-dev'
+      'tarn-dev'
     )
     return {
       command: nodeExecutable,
@@ -71,7 +71,7 @@ export function createOrcaRpc({
   const cliInvocation = cliCommand
     ? { command: cliCommand, prefixArgs: [] }
     : resolveOrcaCliInvocation({ env, platform })
-  const commandLabel = cliCommand ?? resolveOrcaCliCommand({ env, platform })
+  const commandLabel = cliCommand ?? resolveOrcaCliCommand({ env })
   const commandArgs = (args, local) => [
     ...cliInvocation.prefixArgs,
     ...args,
@@ -229,9 +229,9 @@ export function createOrcaRpc({
     const started = performance.now()
     try {
       const opened = await orcaJsonAsync(['open'], { local: true, timeoutMs: 120_000 })
-      notes.push(`orca open ms=${opened.elapsedMs.toFixed(0)}`)
+      notes.push(`tarn open ms=${opened.elapsedMs.toFixed(0)}`)
     } catch (error) {
-      notes.push(`orca open failed: ${String(error).slice(0, 200)}`)
+      notes.push(`tarn open failed: ${String(error).slice(0, 200)}`)
     }
     const storm = await runReconnectRefreshStorm(notes)
     return { wallMs: performance.now() - started, storm }

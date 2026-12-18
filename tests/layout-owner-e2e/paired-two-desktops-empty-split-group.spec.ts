@@ -1,5 +1,5 @@
 /**
- * Two switch-on desktops, A and B, paired to one switch-on `orca serve`. An empty split group A makes
+ * Two switch-on desktops, A and B, paired to one switch-on `tarn serve`. An empty split group A makes
  * (Source Control, a chat split's chooser) is the server's: B draws it too, and B's divider drag, a
  * file B opens into it and a tab B moves into another work on it as on any group.
  *

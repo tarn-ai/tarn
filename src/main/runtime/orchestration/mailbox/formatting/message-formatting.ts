@@ -176,7 +176,7 @@ export function formatMessageBannerWithContent(
   const payload = msg.payload ? appendField(msg.payload, '[Payload: ', ']') : undefined
 
   if (authority === 'current' && options.followUp) {
-    lines.push(`[${formatReportFollowUpLine(options.followUp, options.cliCommand ?? 'orca')}]`)
+    lines.push(`[${formatReportFollowUpLine(options.followUp, options.cliCommand ?? 'tarn')}]`)
   } else if (
     authority === 'current' &&
     msg.from_handle !== BOT_ITEM_MAIL_SENDER &&
@@ -195,11 +195,11 @@ export function formatMessageBannerWithContent(
         ? botRequest.answersRequest
         : msg.id
     lines.push(
-      `[Reply: ${options.cliCommand ?? 'orca'} orchestration reply --id ${replyId}${explicitFrom} --body '...']`
+      `[Reply: ${options.cliCommand ?? 'tarn'} orchestration reply --id ${replyId}${explicitFrom} --body '...']`
     )
   }
   if (authority === 'current' && options.reportItem) {
-    lines.push(`[${formatBotItemReportHint(options.reportItem, options.cliCommand ?? 'orca')}]`)
+    lines.push(`[${formatBotItemReportHint(options.reportItem, options.cliCommand ?? 'tarn')}]`)
   }
   lines.push(SEPARATOR)
 
@@ -227,7 +227,7 @@ export function orchestrationCheckRunFlag(mailboxHandle: string | undefined): st
 export function formatMessagePointer(
   count: number,
   mailboxHandle?: string,
-  cliCommand: OrchestrationCliCommand = 'orca',
+  cliCommand: OrchestrationCliCommand = 'tarn',
   heldDeliveryId?: string,
   terminalHandle?: string,
   /** Named so a check that comes back empty is still traceable to the mail it was woken for. */

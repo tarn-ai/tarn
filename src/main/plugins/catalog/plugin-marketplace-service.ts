@@ -147,7 +147,7 @@ export class PluginMarketplaceService {
     }
     const source = (await this.store.listSources()).find((candidate) => candidate.id === sourceId)
     if (source && isOfficialMarketplaceGitSource(source.source.url)) {
-      throw new Error('the official marketplace is managed by Orca and cannot be removed')
+      throw new Error('the official marketplace is managed by Tarn and cannot be removed')
     }
     const removed = await this.store.removeSource(sourceId)
     if (removed) {
@@ -164,7 +164,7 @@ export class PluginMarketplaceService {
 
   seedOfficialSource(): Promise<PluginMarketplaceSourceState> {
     if (!this.teamPolicy.allows(OFFICIAL_MARKETPLACE_GIT_SOURCE)) {
-      return Promise.reject(new Error('The official plugin catalog is turned off by your team.'))
+      return Promise.reject(new Error("Tarn does not use Orca's official plugin catalog."))
     }
     this.officialSeedRequested = true
     if (!this.officialSeedPromise) {

@@ -100,21 +100,21 @@ function keyed(error: RuntimeClientError, requestId: string, unsent = false): ne
 
 function sentTimeout({ requestId }: SentAttempt): never {
   keyed(
-    new RuntimeClientError('runtime_timeout', 'Timed out waiting for the Orca runtime to respond.'),
+    new RuntimeClientError('runtime_timeout', 'Timed out waiting for the Tarn runtime to respond.'),
     requestId
   )
 }
 
 function sentUnavailable({ requestId }: SentAttempt): never {
   keyed(
-    new RuntimeClientError('runtime_unavailable', 'Orca closed the connection before responding.'),
+    new RuntimeClientError('runtime_unavailable', 'Tarn closed the connection before responding.'),
     requestId
   )
 }
 
 function unsentUnavailable({ requestId }: SentAttempt): never {
   keyed(
-    new RuntimeClientError('runtime_unavailable', 'This terminal could not connect to Orca.'),
+    new RuntimeClientError('runtime_unavailable', 'This terminal could not connect to Tarn.'),
     requestId,
     true
   )
@@ -122,7 +122,7 @@ function unsentUnavailable({ requestId }: SentAttempt): never {
 
 function unsentPreflightTimeout({ requestId }: SentAttempt): never {
   keyed(
-    new RuntimeClientError('runtime_timeout', 'Timed out waiting for the Orca runtime to respond.'),
+    new RuntimeClientError('runtime_timeout', 'Timed out waiting for the Tarn runtime to respond.'),
     requestId,
     true
   )
@@ -156,7 +156,7 @@ function accessDenied({ requestId }: SentAttempt): never {
   keyed(
     new RuntimeClientError(
       'runtime_access_denied',
-      'This command is not allowed to reach the Orca runtime (EACCES).',
+      'This command is not allowed to reach the Tarn runtime (EACCES).',
       { systemCode: 'EACCES' }
     ),
     requestId
@@ -456,7 +456,7 @@ it('keeps a pairing code out of the guidance and withholds the default-target qu
   const runtime = scriptedRuntime([sentTimeout, notReplayable])
 
   const error = await settleAfter(
-    send(runtime.call, 'worker_done', [['pairing-code', 'orca://pair?code=secret']]),
+    send(runtime.call, 'worker_done', [['pairing-code', 'tarn://pair?code=secret']]),
     30_000
   )
 

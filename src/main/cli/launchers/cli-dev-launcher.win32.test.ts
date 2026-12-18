@@ -31,7 +31,7 @@ process.exit(exitCode)
         'utf8'
       )
 
-      const devLauncher = join(targetDir, 'orca-dev.cmd')
+      const devLauncher = join(targetDir, 'tarn-dev.cmd')
       await writeFile(
         devLauncher,
         buildWindowsDevLauncher(process.execPath, entry, targetDir),

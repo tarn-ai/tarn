@@ -75,7 +75,7 @@ let previousUserDataPath: string | undefined
 function buildLargeConfigToml(workspaceCount: number): string {
   const lines = ['model = "gpt-5"', '']
   for (let i = 0; i < workspaceCount; i += 1) {
-    lines.push(`[projects."/Users/dev/orca/workspaces/repo-${i % 20}/workspace-${i}"]`)
+    lines.push(`[projects."/Users/dev/tarn/workspaces/repo-${i % 20}/workspace-${i}"]`)
     lines.push('trust_level = "trusted"')
     lines.push('')
   }

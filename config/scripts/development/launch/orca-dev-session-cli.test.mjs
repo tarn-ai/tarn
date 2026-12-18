@@ -15,12 +15,12 @@ import path from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 
 const projectDir = path.resolve(import.meta.dirname, '../../../..')
-const launcherFile = 'config/scripts/development/launch/orca-dev.mjs'
+const launcherFile = 'config/scripts/development/launch/tarn-dev.mjs'
 const nodeExecutable = process.env.ORCA_TEST_NODE_EXECUTABLE ?? process.execPath
 
-// Inside an Orca session ORCA_CLI_COMMAND names the session's own (possibly real) app; orca-dev must never run it.
+// Inside an Orca session ORCA_CLI_COMMAND names the session's own (possibly real) app; tarn-dev must never run it.
 describe.skipIf(process.platform === 'win32')(
-  'orca-dev inside a session',
+  'tarn-dev inside a session',
   { timeout: 60_000 },
   () => {
     const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'orca-dev-session-cli-')))

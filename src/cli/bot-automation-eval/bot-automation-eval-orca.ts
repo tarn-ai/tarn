@@ -1,4 +1,4 @@
-// The `orca` a benchmarked bot runs: the real CLI (help, parsing, validation, output) against a
+// The `tarn` a benchmarked bot runs: the real CLI (help, parsing, validation, output) against a
 // recorded stand-in host, so nothing reaches a real Orca.
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import type { Automation } from '../../shared/automations/automation-definition'
@@ -271,14 +271,14 @@ const argv = invocation.argv
 record({ kind: 'argv', argv, invocationId: invocation.id })
 if (
   readState().lookAround &&
-  !lookAroundCommandAllowed(['orca', ...argv].map((word) => `'${word}'`).join(' '))
+  !lookAroundCommandAllowed(['tarn', ...argv].map((word) => `'${word}'`).join(' '))
 ) {
   process.stderr.write(`${LOOK_AROUND_REFUSAL}\n`)
   process.exit(1)
 }
 const refused = refusedCommand(argv)
 if (refused) {
-  process.stderr.write(`orca ${refused} is not available on this host.\n`)
+  process.stderr.write(`tarn ${refused} is not available on this host.\n`)
   process.exit(1)
 }
 // Bundled, the CLI entry runs itself: it is the bundle's main module.

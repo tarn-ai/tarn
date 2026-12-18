@@ -1,4 +1,4 @@
-// The connector and what moves with it, on any host: the desktop app, Electron `orca serve` and orcad.
+// The connector and what moves with it, on any host: the desktop app, Electron `tarn serve` and orcad.
 import { BotAvatarSync } from './bot-avatar-sync'
 import { withBotsCloudClient } from './bots-cloud-client'
 import { createConnectorCloud } from './connector-cloud-install'
@@ -73,7 +73,7 @@ export function installConnectorHost({
   const botFolder = (botId: string): string | null => {
     const bot = store.getBots().find((entry) => entry.id === botId)
     const folder = store.getFolderWorkspaces().find((entry) => entry.id === bot?.folderWorkspaceId)
-    // Bot homes live under this host's ~/.orca/bots; a remote path is never written as a local one.
+    // Bot homes live under this host's ~/.tarn/bots; a remote path is never written as a local one.
     return folder && !folder.connectionId ? folder.folderPath : null
   }
   const webhooks = new WebhookHostService({

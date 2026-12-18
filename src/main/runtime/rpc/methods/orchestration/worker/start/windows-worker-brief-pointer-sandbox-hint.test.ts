@@ -70,7 +70,7 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
         return { handle, accepted: true, bytesWritten: prompt.length }
       })
       vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-        cliCommand: 'orca',
+        cliCommand: 'tarn',
         runsOnNativeWindows: true,
         runsInAntigravity: false,
         agent: 'codex'
@@ -91,9 +91,9 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
         requestId: `req_win_codex_${permission}`,
         launchedAgent: 'codex'
       })
-      const pointer = `You are a worker started by Orca, the multi-agent IDE you are running in. Get your task from Orca by running \`orca orchestration brief --dispatch ${dispatch.id}\`, then follow it.`
+      const pointer = `You are a worker started by Tarn, the multi-agent IDE you are running in. Get your task from Tarn by running \`tarn orchestration brief --dispatch ${dispatch.id}\`, then follow it.`
       expect(sent).toEqual([
-        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('orca', 'worker_done')}` : pointer
+        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('tarn', 'worker_done')}` : pointer
       ])
     }
   )

@@ -1,4 +1,4 @@
-// `orca mcp exec <id>`: an agent terminal's command server whose saved environment stays with
+// `tarn mcp exec <id>`: an agent terminal's command server whose saved environment stays with
 // Orca. The running Orca on this computer hands over the command and its environment, and this
 // process becomes the server (execve), or on Windows starts it and stays as its wrapper, so the
 // values never sit in the agent's config, its command line or its own environment.
@@ -70,7 +70,7 @@ async function commandServer({ flags, client, cwd }: HandlerContext): Promise<Co
   if (workspaceId === undefined) {
     throw new RuntimeClientError(
       'mcp_server_off',
-      'This folder is in more than one workspace, so Orca can’t tell whether the server is on here.'
+      'This folder is in more than one workspace, so Tarn can’t tell whether the server is on here.'
     )
   }
   const botToken = readInjectedBotToken()
@@ -111,7 +111,7 @@ export const MCP_EXEC_HANDLERS: Record<string, CommandHandler> = {
     if (process.stdout.isTTY) {
       throw new RuntimeClientError(
         'invalid_argument',
-        'orca mcp env prints saved values; Orca runs it for a WSL terminal’s server, not a person.'
+        'tarn mcp env prints saved values; Tarn runs it for a WSL terminal’s server, not a person.'
       )
     }
     const { env } = await commandServer(ctx)

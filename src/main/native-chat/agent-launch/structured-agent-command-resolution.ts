@@ -154,7 +154,7 @@ function finalizeOverride(
     throw plan
       ? withProviderDiagnostic(
           refusal,
-          providerDiagnostic(`'${plan.program}' isn't a program Orca can find`, 'person')
+          providerDiagnostic(`'${plan.program}' isn't a program Tarn can find`, 'person')
         )
       : refusal
   }

@@ -66,7 +66,7 @@ export function guardPairedSlackSetupDispatch(
     if (!connectorSessionMatches(expectedAccountId, readDesktopConnectorAccount())) {
       throw new RemoteRuntimeClientError(
         CONNECT_ACCOUNT_CHANGED,
-        'The desktop Orca account changed before Slack setup was sent.'
+        'The desktop Tarn account changed before Slack setup was sent.'
       )
     }
   }

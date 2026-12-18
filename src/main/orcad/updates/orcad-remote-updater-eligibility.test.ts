@@ -30,13 +30,13 @@ async function basePackage(versionFile: string): Promise<{ installRoot: string; 
   roots.push(root)
   await mkdir(join(root, 'orca-server', 'bin'), { recursive: true })
   await mkdir(join(root, 'orca-server', 'orcad'))
-  await writeFile(join(root, 'orca-server', 'bin', 'orca-ide'), '#!/bin/sh\n')
+  await writeFile(join(root, 'orca-server', 'bin', 'tarn'), '#!/bin/sh\n')
   await writeFile(join(root, 'orca-server', 'VERSION'), versionFile)
   return { installRoot: join(root, 'orca-server', 'orcad'), data: join(root, 'data') }
 }
 
 describe('classifyStandaloneOrcadInstall', () => {
-  const identity = 'orca 1.4.300\norcad 0.1.0+aaaaaaaaaaaa\ntarget linux-x64-glibc\n'
+  const identity = 'tarn 1.4.300\norcad 0.1.0+aaaaaaaaaaaa\ntarget linux-x64-glibc\n'
 
   it('tells a Node package, a Bun package and an unreadable manifest apart', async () => {
     const node = await basePackage(`${identity}node 24.1.0\n`)
@@ -56,11 +56,11 @@ describe('classifyStandaloneOrcadInstall', () => {
 
   it('recognizes a slot only once this profile has activated or journaled it', async () => {
     const { data } = await basePackage(identity)
-    const slot = join(data, '.orca-remote', 'orcad-0.1.0+bbbbbbbbbbbb')
+    const slot = join(data, '.tarn-remote', 'orcad-0.1.0+bbbbbbbbbbbb')
     await mkdir(slot, { recursive: true })
 
     await expect(classifyStandaloneOrcadInstall(slot, data)).resolves.toBe('none')
-    await writeFile(join(data, '.orca-remote', 'orcad-active.json'), '{}')
+    await writeFile(join(data, '.tarn-remote', 'orcad-active.json'), '{}')
     await expect(classifyStandaloneOrcadInstall(slot, data)).resolves.toBe('activated-slot')
 
     // The server sees its own root with links resolved while the data root keeps its configured spelling.
@@ -84,7 +84,7 @@ describe('writePendingOrcadActivationIntent', () => {
   } as const
 
   it('publishes nothing when the host stops while the request is being written', async () => {
-    const { data } = await basePackage('orca 1.4.300\n')
+    const { data } = await basePackage('tarn 1.4.300\n')
     const stop = new AbortController()
 
     const writing = writePendingOrcadActivationIntent(data, intent, stop.signal)
@@ -92,11 +92,11 @@ describe('writePendingOrcadActivationIntent', () => {
 
     await expect(writing).rejects.toThrow(/stopping/)
     expect(existsSync(orcadPendingActivationPath(data))).toBe(false)
-    await expect(readdir(join(data, '.orca-remote'))).resolves.toEqual([])
+    await expect(readdir(join(data, '.tarn-remote'))).resolves.toEqual([])
   })
 
   it('withdraws the request when the stop lands after the publish check has answered', async () => {
-    const { data } = await basePackage('orca 1.4.300\n')
+    const { data } = await basePackage('tarn 1.4.300\n')
     let reads = 0
     // Running at the publish check, stopped by the time the rename is done.
     const stop = {
@@ -113,11 +113,11 @@ describe('writePendingOrcadActivationIntent', () => {
 
     await expect(writePendingOrcadActivationIntent(data, intent, stop)).rejects.toThrow(/stopping/)
 
-    await expect(readdir(join(data, '.orca-remote'))).resolves.toEqual([])
+    await expect(readdir(join(data, '.tarn-remote'))).resolves.toEqual([])
   })
 
   it('publishes the whole request when nothing stops it', async () => {
-    const { data } = await basePackage('orca 1.4.300\n')
+    const { data } = await basePackage('tarn 1.4.300\n')
 
     await writePendingOrcadActivationIntent(data, intent, new AbortController().signal)
 
