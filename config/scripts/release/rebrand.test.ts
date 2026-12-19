@@ -16,7 +16,12 @@ const { getWindowsInstallerArtifactName } = createRequire(import.meta.url)(
 )
 
 function catalogValues(entry: unknown): string[] {
-  return typeof entry === 'string' ? [entry] : Object.values(entry as object).flatMap(catalogValues)
+  if (typeof entry === 'string') {
+    return [entry]
+  }
+  return typeof entry === 'object' && entry !== null
+    ? Object.values(entry).flatMap(catalogValues)
+    : []
 }
 
 describe('Tarn rebrand', () => {
@@ -86,7 +91,7 @@ describe('Tarn rebrand', () => {
     expect(JSON.stringify(builder)).not.toContain('com.stablyai')
   })
 
-  it.each(['src/renderer/src/i18n/locales', 'mobile/src/i18n/locales'])(
+  it.each(['src/renderer/src/i18n/locales', 'mobile/src/i18n/locales', 'mobile/locales'])(
     'says Tarn in every language in %s',
     (folder) => {
       // Lowercase `orca` stays in file formats, such as orca.yaml.
