@@ -8,7 +8,7 @@ type OpenWindowInBackground = (options: {
   timeoutMs: number
 }) => Promise<RuntimeRpcSuccess<{ requested: boolean }>>
 
-// The runtime only queues a window request; a stuck one must not hold `orca open` for a full RPC timeout.
+// The runtime only queues a window request; a stuck one must not hold `tarn open` for a full RPC timeout.
 const OPEN_WINDOW_RPC_TIMEOUT_MS = 5_000
 
 export async function openLocalOrca(
@@ -45,7 +45,7 @@ export async function openLocalOrca(
 
   throw new RuntimeClientError(
     'runtime_open_timeout',
-    'Timed out waiting for an Orca desktop window. The runtime may still be running headlessly.'
+    'Timed out waiting for a Tarn desktop window. The runtime may still be running headlessly.'
   )
 }
 
@@ -81,7 +81,7 @@ async function askToOpenWindow(openWindowInBackground: OpenWindowInBackground): 
 function throwDesktopActivationBlocked(): never {
   throw new RuntimeClientError(
     'desktop_activation_blocked',
-    'Orca is running headlessly, but it cannot open a desktop window safely because the persistent terminal provider is unavailable. Quit Orca normally and start the app again; do not use open -n.'
+    'Tarn is running headlessly, but it cannot open a desktop window safely because the persistent terminal provider is unavailable. Quit Tarn normally and start the app again; do not use open -n.'
   )
 }
 

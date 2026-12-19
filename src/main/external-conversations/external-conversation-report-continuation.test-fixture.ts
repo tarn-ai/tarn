@@ -253,7 +253,7 @@ export function openReportContinuationStore() {
       mailboxHandle: `run:${run.id}`,
       dispatchId: null,
       message,
-      cliCommand: 'orca',
+      cliCommand: 'tarn',
       senderSnapshot: () => ({ name: 'worker_00000001', agent: 'antigravity' }),
       followUp: undefined,
       sessionId: SESSION_ID,

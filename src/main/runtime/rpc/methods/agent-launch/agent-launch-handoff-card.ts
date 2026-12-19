@@ -26,7 +26,7 @@ function prepareHandoffRecord(
   params: AgentLaunchParams & { operationId: string },
   context: RpcContext
 ): (result: AgentLaunchResult) => void {
-  // Only the orca CLI on this host names a chat here; windows and phones launch for a person, and a remote CLI's chat is on its own host.
+  // Only the tarn CLI on this host names a chat here; windows and phones launch for a person, and a remote CLI's chat is on its own host.
   const callerSessionId = context.orchestrationCompatibilityEvidence?.agentSessionId
   if (
     context.caller?.kind !== 'local-cli' ||

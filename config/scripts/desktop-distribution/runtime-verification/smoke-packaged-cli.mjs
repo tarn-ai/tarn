@@ -13,7 +13,7 @@ function readAppDirArg(argv) {
     return explicit.slice('--app-dir='.length)
   }
   if (process.platform === 'darwin') {
-    return 'dist/mac-arm64/Orca.app'
+    return 'dist/mac-arm64/Tarn.app'
   }
   if (process.platform === 'win32') {
     return 'dist/win-unpacked'
@@ -23,12 +23,12 @@ function readAppDirArg(argv) {
 
 function getPackagedCliPath(appDir) {
   if (process.platform === 'darwin' || appDir.endsWith('.app')) {
-    return join(appDir, 'Contents', 'Resources', 'bin', 'orca')
+    return join(appDir, 'Contents', 'Resources', 'bin', 'tarn')
   }
   if (process.platform === 'win32') {
-    return join(appDir, 'resources', 'bin', 'orca.exe')
+    return join(appDir, 'resources', 'bin', 'tarn.exe')
   }
-  return join(appDir, 'resources', 'bin', 'orca-ide')
+  return join(appDir, 'resources', 'bin', 'tarn')
 }
 
 const appDir = resolve(readAppDirArg(process.argv.slice(2)))
@@ -49,28 +49,19 @@ try {
       timeout: 30_000
     })
 
-  const [
-    ,
-    listResult,
-    orcaCliResult,
-    orcaComputerUseResult,
-    computerUseResult,
-    installResult,
-    updateResult
-  ] = await Promise.all([
-    run(['--help']),
-    run(['skills', 'list', '--json']),
-    run(['skills', 'get', 'orca-cli']),
-    run(['skills', 'get', 'orca-computer-use']),
-    run(['skills', 'get', 'computer-use']),
-    run(['skills', 'install', '--skill', 'orca-cli', '--agent', 'codex', '--dry-run', '--json']),
-    run(['skills', 'update', '--skill', 'orca-cli', '--dry-run', '--json'])
-  ])
+  const [, listResult, orcaCliResult, orcaComputerUseResult, installResult, updateResult] =
+    await Promise.all([
+      run(['--help']),
+      run(['skills', 'list', '--json']),
+      run(['skills', 'get', 'tarn-cli']),
+      run(['skills', 'get', 'tarn-computer-use']),
+      run(['skills', 'install', '--skill', 'tarn-cli', '--agent', 'codex', '--dry-run', '--json']),
+      run(['skills', 'update', '--skill', 'tarn-cli', '--dry-run', '--json'])
+    ])
   const list = JSON.parse(listResult.stdout)
-  assert(list.topics.some((topic) => topic.name === 'orca-cli'))
-  assert.match(orcaCliResult.stdout, /name: orca-cli/)
-  assert.match(orcaComputerUseResult.stdout, /name: orca-computer-use/)
-  assert.match(computerUseResult.stdout, /name: orca-computer-use/)
+  assert(list.topics.some((topic) => topic.name === 'tarn-cli'))
+  assert.match(orcaCliResult.stdout, /name: tarn-cli/)
+  assert.match(orcaComputerUseResult.stdout, /name: tarn-computer-use/)
   const install = JSON.parse(installResult.stdout)
   const update = JSON.parse(updateResult.stdout)
   assert.equal(install.executed, false)
@@ -80,7 +71,7 @@ try {
   smokeFailure = error
 }
 
-// Retry Windows cleanup locks from just-exited Orca.exe/crashpad descendants; persistent lock still throws unless it would mask smoke’s original failure.
+// Retry Windows cleanup locks from just-exited Tarn.exe/crashpad descendants; persistent lock still throws unless it would mask smoke’s original failure.
 const cleanupFailure = await rm(tempRoot, {
   recursive: true,
   force: true,

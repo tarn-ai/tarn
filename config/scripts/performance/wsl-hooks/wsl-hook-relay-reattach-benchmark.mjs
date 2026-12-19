@@ -271,7 +271,7 @@ async function main() {
     { allowFailure: true }
   )
   if (nodeVersion.status !== 0 || Number(nodeVersion.stdout.trim().split('.')[0]) < 18) {
-    throw new Error(`WSL distro '${distro}' needs Node.js 18 or newer to run Orca's relay`)
+    throw new Error(`WSL distro '${distro}' needs Node.js 18 or newer to run Tarn's relay`)
   }
 
   const bundleDir = join(process.cwd(), 'out', 'relay', 'wsl')
@@ -350,7 +350,7 @@ async function main() {
     ).stdout.trim()
     const instanceKey = `bench-${process.pid}-${Date.now().toString(36)}`
     const benchmarkRoot = `${guestHome}/.orca-wsl/benchmarks/${instanceKey}`
-    const scriptPath = `${benchmarkRoot}/.orca/agent-hooks/codex-hook.sh`
+    const scriptPath = `${benchmarkRoot}/.tarn/agent-hooks/codex-hook.sh`
     const endpointPath = `${guestHome}/.orca-wsl/agent-hooks/instance-${instanceKey}/endpoint.env`
     cleanupPaths = [benchmarkRoot, `${guestHome}/.orca-wsl/agent-hooks/instance-${instanceKey}`]
     if (cleanupPaths.some((cleanupPath) => !cleanupPath.startsWith(`${guestHome}/.orca-wsl/`))) {

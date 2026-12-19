@@ -5,7 +5,7 @@ import { isInstalledOpenCodePluginCurrent } from '../../../shared/agent-launch/p
 import { writeCanonicalOpenCodePluginAtomically } from '../../../shared/agent-launch/plugins/opencode/opencode-plugin-atomic-write'
 import { writeOpenCodeTuiPlugin } from '../../../shared/agent-launch/plugins/opencode/opencode-tui-plugin-install'
 
-const RELAY_HOOKS_DIR = '.orca-relay'
+const RELAY_HOOKS_DIR = '.tarn-relay'
 
 export type OpenCodeAgent = 'opencode' | 'opencode2'
 

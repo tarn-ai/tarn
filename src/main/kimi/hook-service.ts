@@ -54,7 +54,7 @@ function getConfigPath(): string {
 }
 
 const UNMERGEABLE_CONFIG_DETAIL =
-  "Could not add Orca's [[hooks]] without making Kimi config.toml invalid. Remove the inline `hooks = [...]` line from config.toml or convert it to [[hooks]] tables, then restart Orca."
+  "Could not add Tarn's [[hooks]] without making Kimi config.toml invalid. Remove the inline `hooks = [...]` line from config.toml or convert it to [[hooks]] tables, then restart Tarn."
 
 // Kimi uses cmd.exe on Windows and sh elsewhere; Git Bash is only for its Shell tool.
 const POSIX_SCRIPT_FILE_NAME = 'kimi-hook.sh'
@@ -249,7 +249,7 @@ export class KimiHookService {
     const remoteConfigPath = pathPosix.join(remoteHome, '.kimi-code', 'config.toml')
     const remoteScriptPath = pathPosix.join(
       remoteHome,
-      '.orca',
+      '.tarn',
       'agent-hooks',
       POSIX_SCRIPT_FILE_NAME
     )

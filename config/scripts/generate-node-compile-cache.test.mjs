@@ -98,7 +98,7 @@ describe('generate-node-compile-cache', () => {
     ).toBeNull()
 
     const root = makeTempDir('orca-cache-darwin-')
-    const resourcesDir = join(root, 'Orca.app', 'Contents', 'Resources')
+    const resourcesDir = join(root, 'Tarn.app', 'Contents', 'Resources')
     const staleTag = join(resourcesDir, 'node-compile-cache', 'v24.23.0-arm64-540de6a9')
     mkdirSync(staleTag, { recursive: true })
     writeFileSync(join(staleTag, 'deadbeef'), 'stale')
@@ -108,7 +108,7 @@ describe('generate-node-compile-cache', () => {
       resourcesDir,
       platform: 'darwin',
       arch: 'arm64',
-      productFilename: 'Orca'
+      productFilename: 'Tarn'
     })
 
     expect(result).toEqual({ skipped: true })
@@ -146,7 +146,7 @@ describe('generate-node-compile-cache', () => {
       const resourcesDir = join(root, 'resources')
       mkdirSync(resourcesDir, { recursive: true })
       const grandchildPidFile = join(root, 'grandchild.pid')
-      const exePath = join(root, 'orca-ide')
+      const exePath = join(root, 'tarn')
       const cacheDir = join(resourcesDir, 'node-compile-cache')
 
       // Leader spawns a grandchild that ignores SIGTERM and inherits stdout, then exits cleanly on SIGTERM.
@@ -177,8 +177,8 @@ setInterval(() => {}, 1000)
           resourcesDir,
           platform: 'linux',
           arch: process.arch,
-          productFilename: 'Orca',
-          executableName: 'orca-ide',
+          productFilename: 'Tarn',
+          executableName: 'tarn',
           timeoutMs: 1_200,
           killEscalationMs: 250
         })
@@ -199,7 +199,7 @@ setInterval(() => {}, 1000)
       const resourcesDir = join(root, 'resources')
       mkdirSync(resourcesDir, { recursive: true })
       const grandchildPidFile = join(root, 'grandchild.pid')
-      const exePath = join(root, 'orca-ide')
+      const exePath = join(root, 'tarn')
 
       writeFileSync(
         exePath,
@@ -223,8 +223,8 @@ setInterval(() => {}, 1000)
           resourcesDir,
           platform: 'linux',
           arch: process.arch,
-          productFilename: 'Orca',
-          executableName: 'orca-ide',
+          productFilename: 'Tarn',
+          executableName: 'tarn',
           timeoutMs: 1_200,
           killEscalationMs: 250
         })
@@ -242,7 +242,7 @@ setInterval(() => {}, 1000)
       const resourcesDir = join(root, 'resources')
       mkdirSync(resourcesDir, { recursive: true })
       const childPidFile = join(root, 'child.pid')
-      const exePath = join(root, 'orca-ide')
+      const exePath = join(root, 'tarn')
       const cacheDir = join(resourcesDir, 'node-compile-cache')
 
       writeFileSync(
@@ -267,8 +267,8 @@ generateNodeCompileCache({
   resourcesDir: ${JSON.stringify(resourcesDir)},
   platform: 'linux',
   arch: process.arch,
-  productFilename: 'Orca',
-  executableName: 'orca-ide',
+  productFilename: 'Tarn',
+  executableName: 'tarn',
   timeoutMs: 30000
 }).catch(() => process.exit(1))`
         ],

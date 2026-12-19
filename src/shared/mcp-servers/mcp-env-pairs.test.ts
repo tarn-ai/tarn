@@ -12,7 +12,7 @@ afterEach(() => {
   }
 })
 
-/** A stand-in for the guest's `orca` that answers `mcp env` with `answer`, as the real one would. */
+/** A stand-in for the guest's `tarn` that answers `mcp env` with `answer`, as the real one would. */
 function fakeOrca(answer: string): string {
   const dir = mkdtempSync(join(tmpdir(), 'mcp-env-'))
   dirs.push(dir)
@@ -46,7 +46,7 @@ async function runWrapped(
 
 // The wrapper runs in a WSL guest; bash is there, and on the macOS and Linux runners.
 describe.skipIf(process.platform === 'win32')(
-  'a WSL server’s saved env through orca mcp env',
+  'a WSL server’s saved env through tarn mcp env',
   () => {
     it('reaches the server intact, whatever the values hold', async () => {
       const env = {

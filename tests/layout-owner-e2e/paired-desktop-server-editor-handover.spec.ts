@@ -1,5 +1,5 @@
 /**
- * A switch-on desktop paired to a switch-on `orca serve` hands an editor tab it opened while it
+ * A switch-on desktop paired to a switch-on `tarn serve` hands an editor tab it opened while it
  * mirrored a server workspace to the server's main before that server's frames draw the
  * workspace (H5d): the tab, its file and its unsaved draft stay, and the server's own layout lists
  * the tab under the desktop's id.

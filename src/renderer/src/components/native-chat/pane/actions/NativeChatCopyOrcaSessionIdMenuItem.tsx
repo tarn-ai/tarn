@@ -68,18 +68,18 @@ export function NativeChatCopyOrcaSessionIdMenuItem({
     <CopyOrcaIdMenuItem
       resolveOrcaSessionId={resolveOrcaSessionId}
       copy={{
-        label: t('components.native-chat.contextMenu.copyOrcaSessionId', 'Copy Orca Session ID'),
+        label: t('components.native-chat.contextMenu.copyOrcaSessionId', 'Copy Tarn Session ID'),
         tooltip: t(
           'components.native-chat.contextMenu.orcaSessionIdTooltip',
-          "Orca's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through Orca."
+          "Tarn's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through Tarn."
         ),
         copied: t(
           'components.native-chat.contextMenu.orcaSessionIdCopied',
-          'Orca session ID copied'
+          'Tarn session ID copied'
         ),
         failed: t(
           'components.native-chat.contextMenu.orcaSessionIdCopyFailed',
-          'Unable to copy Orca session ID'
+          'Unable to copy Tarn session ID'
         )
       }}
     />

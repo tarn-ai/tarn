@@ -1,8 +1,8 @@
-//! Launches the Orca CLI by running the packaged Electron binary as Node.
+//! Launches the Tarn CLI by running the packaged Electron binary as Node.
 //!
 //! Why a native binary rather than the `.cmd` alone: `cmd.exe` reparses `%*` and
 //! executes or truncates embedded newlines, so orchestration message bodies
-//! cannot survive it (#8374). `orca.cmd` refuses those subcommands and defers
+//! cannot survive it (#8374). `tarn.cmd` refuses those subcommands and defers
 //! here.
 //!
 //! Why not a managed assembly: a small freshly-compiled MSIL image in a
@@ -28,7 +28,7 @@ fn main() {
     administrator_status::run_if_requested();
     let launcher = match env::current_exe() {
         Ok(path) => path,
-        Err(error) => fail(&format!("Unable to start the Orca CLI: {error}")),
+        Err(error) => fail(&format!("Unable to start the Tarn CLI: {error}")),
     };
     if let Some(config) = launcher
         .parent()
@@ -40,21 +40,21 @@ fn main() {
 
     let Some(resources_directory) = launcher.parent().and_then(Path::parent) else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate Tarn.exe next to \"{}\"",
             launcher.display()
         ))
     };
     let Some(app_directory) = resources_directory.parent() else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate Tarn.exe next to \"{}\"",
             resources_directory.display()
         ))
     };
 
-    let electron_path = app_directory.join("Orca.exe");
+    let electron_path = app_directory.join("Tarn.exe");
     if !electron_path.is_file() {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate Tarn.exe next to \"{}\"",
             resources_directory.display()
         ));
     }
@@ -66,7 +66,7 @@ fn main() {
         .join("index.js");
     if !cli_path.is_file() {
         fail(&format!(
-            "Unable to locate the Orca CLI entrypoint at \"{}\"",
+            "Unable to locate the Tarn CLI entrypoint at \"{}\"",
             cli_path.display()
         ));
     }
@@ -79,15 +79,7 @@ fn main() {
     );
     env::set_var("ELECTRON_RUN_AS_NODE", "1");
     env::set_var("ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER", "1");
-    let requested_command = env::var("ORCA_CLI_COMMAND").unwrap_or_default();
-    env::set_var(
-        "ORCA_CLI_COMMAND",
-        if requested_command == "orca-ide" {
-            "orca-ide"
-        } else {
-            "orca"
-        },
-    );
+    env::set_var("ORCA_CLI_COMMAND", "tarn");
 
     run_cli(&electron_path, &cli_path)
 }
@@ -97,7 +89,7 @@ fn main() {
 fn run_server_cli(config_path: &Path) -> ! {
     let config = fs::read_to_string(config_path).unwrap_or_else(|error| {
         fail(&format!(
-            "Unable to read the Orca CLI configuration at \"{}\": {error}",
+            "Unable to read the Tarn CLI configuration at \"{}\": {error}",
             config_path.display()
         ))
     });
@@ -108,7 +100,7 @@ fn run_server_cli(config_path: &Path) -> ! {
     for path in [&node_path, &cli_path] {
         if !path.is_file() {
             fail(&format!(
-                "Unable to locate \"{}\"; reconnect to the Orca server to refresh the CLI",
+                "Unable to locate \"{}\"; reconnect to the Tarn server to refresh the CLI",
                 path.display()
             ));
         }
@@ -119,8 +111,8 @@ fn run_server_cli(config_path: &Path) -> ! {
         "NODE_OPTIONS",
         "NODE_REPL_EXTERNAL_MODULE",
         "ELECTRON_RUN_AS_NODE",
-        // A server started by the desktop's `orca serve` inherits this marker, which would make
-        // orchestration demand a bare `orca` resume command.
+        // A server started by the desktop's `tarn serve` inherits this marker, which would make
+        // orchestration demand a bare `tarn` resume command.
         "ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER",
     ] {
         env::remove_var(name);
@@ -166,7 +158,7 @@ fn optional_config_value<'a>(config: &'a str, key: &str) -> Option<&'a str> {
 fn config_value<'a>(config: &'a str, key: &str, config_path: &Path) -> &'a str {
     optional_config_value(config, key).unwrap_or_else(|| {
         fail(&format!(
-            "The Orca CLI configuration at \"{}\" has no {key}",
+            "The Tarn CLI configuration at \"{}\" has no {key}",
             config_path.display()
         ))
     })
@@ -187,7 +179,7 @@ fn run_cli_with_prefix(program: &Path, prefix_args: &[std::ffi::OsString], cli_p
 
     match command.status() {
         Ok(status) => exit(status.code().unwrap_or(1)),
-        Err(error) => fail(&format!("Unable to start the Orca CLI: {error}")),
+        Err(error) => fail(&format!("Unable to start the Tarn CLI: {error}")),
     }
 }
 

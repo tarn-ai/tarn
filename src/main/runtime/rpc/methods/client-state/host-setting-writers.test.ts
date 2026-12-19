@@ -56,13 +56,13 @@ const paired = { kind: 'runtime-paired', grants: [] } as const
 const person = [ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY]
 // What each transport stamps; none of it comes from request params.
 const refused: Record<string, RpcDispatchStreamingOptions> = {
-  "this host's own orca CLI": {},
-  'the orca CLI over a desktop pairing': {
+  "this host's own tarn CLI": {},
+  'the tarn CLI over a desktop pairing': {
     callerScope: paired,
     pairedDeviceId: 'desktop-1',
     clientCapabilities: [CLI_AGENT_CALLER_CLIENT_CAPABILITY]
   },
-  'the orca CLI over a desktop pairing, also claiming a person': {
+  'the tarn CLI over a desktop pairing, also claiming a person': {
     callerScope: paired,
     pairedDeviceId: 'desktop-1',
     clientCapabilities: [...person, CLI_AGENT_CALLER_CLIENT_CAPABILITY]
@@ -239,8 +239,8 @@ it('lets a person, but no agent or plugin, change which server receives the Gite
   })
 
   const blocked: Record<string, RpcDispatchStreamingOptions> = {
-    "this host's own orca CLI": {},
-    'the orca CLI over a desktop pairing': {
+    "this host's own tarn CLI": {},
+    'the tarn CLI over a desktop pairing': {
       callerScope: paired,
       pairedDeviceId: 'desktop-1',
       clientCapabilities: [CLI_AGENT_CALLER_CLIENT_CAPABILITY]

@@ -37,7 +37,7 @@ export async function dispatchDesktopBrowserBridgeRpc(
   await dispatcher.ensureMethodLoaded(method)
   // The bridge can be revoked while the lazy group loads; nothing may reach the renderer after that.
   assertNotRevoked()
-  // Why: the SSH host's orca CLI is an agent caller; the cursor and tab badge key off it.
+  // Why: the SSH host's tarn CLI is an agent caller; the cursor and tab badge key off it.
   return dispatcher.dispatch(
     { id: randomUUID(), authToken: '', method, params },
     { caller: { kind: 'local-cli' } }

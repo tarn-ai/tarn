@@ -98,7 +98,7 @@ function stubConnectors(
     state: async () => ({
       ok: true,
       value: {
-        installUrl: 'https://github.com/apps/orca-ide/installations/new',
+        installUrl: 'https://github.com/apps/tarn/installations/new',
         account: { userId: '42', login },
         installations,
         defaultBotId: null

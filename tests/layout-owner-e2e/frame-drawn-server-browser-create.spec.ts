@@ -1,5 +1,5 @@
 /**
- * A switch-on desktop paired to a switch-on `orca serve` draws the server's workspace from its
+ * A switch-on desktop paired to a switch-on `tarn serve` draws the server's workspace from its
  * layout frames. A browser tab the desktop creates there is written by the server's main before
  * its page starts, under this desktop's page id, so:
  * - the placeholder stays the same tab (same ids, same place) through later frames;

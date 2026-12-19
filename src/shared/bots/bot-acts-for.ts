@@ -6,7 +6,7 @@ import type { ConnectorAskerPlaceKind } from '../connectors/connector-cloud-cont
 /** A person a request is for; `workspaceId` is null when Orca doesn't know which workspace they asked in. */
 export type BotRequestPerson = {
   kind: 'person'
-  /** `orca`: a teammate the owner shared the bot with, by their Orca account id. */
+  /** `tarn`: a teammate the owner shared the bot with, by their Orca account id. */
   source: ConnectorSource | 'orca'
   userId: string
   name?: string

@@ -26,12 +26,12 @@ const report: WorkspaceCleanupReport = {
       chatHistory: { deleted: 38, failed: 0, freedBytes: 214_000_000 },
       rows: [
         {
-          worktreeId: 'app::/Users/test/orca/workspaces/app/login-form',
+          worktreeId: 'app::/Users/test/tarn/workspaces/app/login-form',
           repoId: 'app',
           repoName: 'app',
           displayName: 'login-form',
           branch: 'login-form',
-          path: '/Users/test/orca/workspaces/app/login-form',
+          path: '/Users/test/tarn/workspaces/app/login-form',
           outcome: 'removed',
           reason: 'merged',
           prNumber: 412,

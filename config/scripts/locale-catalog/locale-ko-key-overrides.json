@@ -2610,7 +2610,7 @@
     "ko": "런타임"
   },
   "auto.components.settings.mobile.emulator.search.d4b7833894": {
-    "ko": "orca cli"
+    "ko": "tarn cli"
   },
   "auto.components.settings.mobile.emulator.search.ea1f51b980": {
     "ko": "Xcode, simctl, serve-sim 및 에뮬레이터 기기가 준비되었는지 확인하세요."
@@ -3627,7 +3627,7 @@
     "ko": "사용량 개요 새로고침"
   },
   "auto.components.stats.share.card.utils.19f4b4dc75": {
-    "ko": "github.com/stablyai/orca"
+    "ko": "github.com/tarn-ai/tarn"
   },
   "auto.components.stats.share.card.utils.7080aeaebb": {
     "ko": "추론"

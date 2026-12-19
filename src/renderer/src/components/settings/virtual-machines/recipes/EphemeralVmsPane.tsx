@@ -27,7 +27,7 @@ type RecipeCatalogEntry = Awaited<
 
 // Keep the nudge short; the skill owns provider choice, setup, authentication and validation.
 const AGENT_PROMPT =
-  'Use the orca-per-workspace-env skill to set up a per-workspace environment for this repo.'
+  'Use the tarn-per-workspace-env skill to set up a per-workspace environment for this repo.'
 
 export function EphemeralVmsPane(): React.JSX.Element {
   const t = useTranslate()
@@ -203,7 +203,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
           <WhatItem
             text={t(
               'auto.components.settings.EphemeralVmsPane.whatScaffold',
-              'Writes the recipe & scripts for your provider — connected over an Orca server or SSH.'
+              'Writes the recipe & scripts for your provider — connected over a Tarn server or SSH.'
             )}
           />
           <WhatItem

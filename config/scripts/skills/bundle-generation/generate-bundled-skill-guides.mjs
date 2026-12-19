@@ -3,7 +3,6 @@ import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
 import { parse } from 'yaml'
-import skillRenames from '../../../../src/shared/skills/bundled/bundled-skill-renames.json' with { type: 'json' }
 import {
   SHARED_STUB_SOURCE,
   parseSharedStubBlocks,
@@ -14,47 +13,47 @@ const SCRIPT_DIR = import.meta.dirname
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '../../..', '..')
 
 const CANONICAL_GUIDE_NAMES = [
-  'orca-computer-use',
+  'tarn-computer-use',
   'jira-tickets',
   'linear-tickets',
-  'orca-cli',
-  'orca-emulator',
-  'orca-emulator-android',
-  'orca-jira',
-  'orca-linear',
-  'orca-per-workspace-env',
-  'orca-plugin-authoring',
+  'tarn-cli',
+  'tarn-emulator',
+  'tarn-emulator-android',
+  'tarn-jira',
+  'tarn-linear',
+  'tarn-per-workspace-env',
+  'tarn-plugin-authoring',
   'orchestration'
 ]
 
 // Aliases preserve renamed discovery stubs; append ledger entries, never remove them.
 const GUIDE_ALIASES = {
-  'orca-computer-use': skillRenames['orca-computer-use'],
+  'tarn-computer-use': [],
   'jira-tickets': [],
   'linear-tickets': [],
-  'orca-cli': [],
-  'orca-emulator': [],
-  'orca-emulator-android': [],
-  'orca-jira': [],
-  'orca-linear': [],
-  'orca-per-workspace-env': [],
-  'orca-plugin-authoring': [],
+  'tarn-cli': [],
+  'tarn-emulator': [],
+  'tarn-emulator-android': [],
+  'tarn-jira': [],
+  'tarn-linear': [],
+  'tarn-per-workspace-env': [],
+  'tarn-plugin-authoring': [],
   orchestration: []
 }
 
 // Stubbed topics install thin projections but skills get serves full version-matched guides.
 // Migration is one-way: old fat installs need new stubs to converge, so only add STUB_TOPICS; bodies live in skill-stubs/<topic>.md.
 const STUB_TOPICS = [
-  'orca-computer-use',
+  'tarn-computer-use',
   'jira-tickets',
   'linear-tickets',
-  'orca-cli',
-  'orca-emulator',
-  'orca-emulator-android',
-  'orca-jira',
-  'orca-linear',
-  'orca-per-workspace-env',
-  'orca-plugin-authoring',
+  'tarn-cli',
+  'tarn-emulator',
+  'tarn-emulator-android',
+  'tarn-jira',
+  'tarn-linear',
+  'tarn-per-workspace-env',
+  'tarn-plugin-authoring',
   'orchestration'
 ]
 

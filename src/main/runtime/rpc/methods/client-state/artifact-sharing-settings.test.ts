@@ -132,7 +132,7 @@ it('refuses publishing changes from a browser and persists paired desktop consen
       connection,
       ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES
     )
-    // The orca CLI reaches a host with the desktop's own pairing.
+    // The tarn CLI reaches a host with the desktop's own pairing.
     const cli = new RemoteRuntimeRequestConnection(connection, [CLI_AGENT_CALLER_CLIENT_CAPABILITY])
     try {
       await once(browser, 'open', { signal: AbortSignal.timeout(5_000) })
@@ -159,7 +159,7 @@ it('refuses publishing changes from a browser and persists paired desktop consen
         ok: false,
         error: {
           code: 'invalid_argument',
-          message: 'Change this setting from the Orca desktop app.'
+          message: 'Change this setting from the Tarn desktop app.'
         }
       })
       await expect(cli.request('settings.update', patch, 5_000)).resolves.toMatchObject({

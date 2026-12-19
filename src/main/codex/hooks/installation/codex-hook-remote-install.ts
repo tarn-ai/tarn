@@ -40,8 +40,8 @@ export async function installCodexHooksRemote(
   // WSL must match runtime script paths/commands to avoid trust-key races; SSH uses guest-home scripts.
   const redirectedCodexHome = options?.codexHomeDir?.replace(/\/$/, '')
   const remoteScriptPath = redirectedCodexHome
-    ? `${redirectedCodexHome}/.orca/agent-hooks/codex-hook.sh`
-    : `${remoteHome.replace(/\/$/, '')}/.orca/agent-hooks/codex-hook.sh`
+    ? `${redirectedCodexHome}/.tarn/agent-hooks/codex-hook.sh`
+    : `${remoteHome.replace(/\/$/, '')}/.tarn/agent-hooks/codex-hook.sh`
   try {
     const config = await readHooksJsonRemote(sftp, remoteConfigPath)
     if (!config) {
@@ -128,7 +128,7 @@ export async function installCodexHooksRemote(
           break
         }
         if (attempt === 2) {
-          throw new Error(`${remoteTomlPath} kept changing while Orca updated it`)
+          throw new Error(`${remoteTomlPath} kept changing while Tarn updated it`)
         }
       }
     } catch (error) {

@@ -25,7 +25,7 @@ export function readHostOrcadActivation(exec: (command: string) => string): {
   previous?: string
   activeAppVersion?: string
 } {
-  return JSON.parse(exec('cat "$HOME/.orca-remote/orcad-active.json"'))
+  return JSON.parse(exec('cat "$HOME/.tarn-remote/orcad-active.json"'))
 }
 
 export function isOrcadFullVersion(value: unknown): boolean {

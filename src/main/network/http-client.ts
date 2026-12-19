@@ -43,7 +43,7 @@ export function requirePartitionSession(partition: string, providerLabel: string
   const client = getMainHttpClient()
   if (!client.partitionSession) {
     throw new Error(
-      `${providerLabel} usage from a session cookie needs the Orca desktop app and is not available on this server`
+      `${providerLabel} usage from a session cookie needs the Tarn desktop app and is not available on this server`
     )
   }
   return client.partitionSession(partition)

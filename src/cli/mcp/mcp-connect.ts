@@ -1,4 +1,4 @@
-// `orca mcp connect <id> --agent <agent>`: the entry Orca keeps in Grok's, Cursor's and Droid's own
+// `tarn mcp connect <id> --agent <agent>`: the entry Orca keeps in Grok's, Cursor's and Droid's own
 // MCP file. It asks the Orca its entry pins (ORCA_USER_DATA_PATH) which server that is for this
 // session and bridges the agent's stdio to it. It never opens Orca, and never writes to stdout
 // anything but the protocol: a failure is one line on stderr.
@@ -21,9 +21,9 @@ function normalizeConnectError(error: unknown): unknown {
   if (
     error instanceof RuntimeClientError &&
     error.code === 'runtime_unavailable' &&
-    error.message.startsWith('Could not read Orca runtime metadata')
+    error.message.startsWith('Could not read Tarn runtime metadata')
   ) {
-    return new RuntimeClientError('runtime_unavailable', "Orca isn't running.")
+    return new RuntimeClientError('runtime_unavailable', "Tarn isn't running.")
   }
   return error
 }
@@ -95,7 +95,7 @@ const connect: CommandHandler = async ({ flags, client, cwd }) => {
   } catch (error) {
     // Orca isn't running (or can't be reached): the agent shows this server as failed to start.
     const reason = error instanceof Error ? error.message : String(error)
-    process.stderr.write(`orca mcp connect: ${reason}\n`)
+    process.stderr.write(`tarn mcp connect: ${reason}\n`)
     process.exitCode = 1
   }
 }

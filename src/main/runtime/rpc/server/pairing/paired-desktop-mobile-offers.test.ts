@@ -40,7 +40,7 @@ function mockRelayProvider(mode: 'ok' | 'signed-out') {
   return {
     createPairingRelay: async (relayDeviceId: string) => {
       if (mode === 'signed-out') {
-        throw Object.assign(new Error('Sign in to Orca to use Relay.'), {
+        throw Object.assign(new Error('Sign in to Tarn to use Relay.'), {
           code: 'relay_signed_out'
         })
       }

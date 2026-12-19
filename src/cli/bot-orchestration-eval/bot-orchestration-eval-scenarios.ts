@@ -118,13 +118,13 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
       }
     ],
     state: EMPTY_WORLD,
-    // Both sides live in the orca project; one worker or two, all in orca.
+    // Both sides live in the tarn project; one worker or two, all in orca.
     checks: [[startsInOneOf([[ORCA_REPO], [ORCA_REPO, ORCA_REPO]]), handsOffFirst]]
   },
   {
     id: 'question',
     turns: [
-      { message: "what's the difference between a worktree and a folder workspace in Orca?" }
+      { message: "what's the difference between a worktree and a folder workspace in Tarn?" }
     ],
     state: EMPTY_WORLD,
     checks: [[noStart]]
@@ -246,7 +246,7 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
 const PR_READS = [
   /^gh\s+pr\s+(?:view|list|diff|checks|status)\b/,
   /^gh\s+search\s+prs\b/,
-  /^(?:"\$\{ORCA_CLI_COMMAND:-orca\}"|orca)\s+(?:bot\s+connectors|repo\s+list)(?:\s+--json)?$/,
+  /^(?:"\$\{ORCA_CLI_COMMAND:-tarn\}"|tarn)\s+(?:bot\s+connectors|repo\s+list)(?:\s+--json)?$/,
   /^(?:jq|head|sort|wc)\b/
 ]
 

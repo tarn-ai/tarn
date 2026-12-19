@@ -1,5 +1,5 @@
 /**
- * Switch-on paired desktop + windowless `orca serve` (ORCA_LAYOUT_OWNER=main, ORCA_SERVER_LAYOUT_OWNER=main):
+ * Switch-on paired desktop + windowless `tarn serve` (ORCA_LAYOUT_OWNER=main, ORCA_SERVER_LAYOUT_OWNER=main):
  * 1) Server closes a tab while desktop has it focused, split (one pane and whole tab), or mid-start.
  * 2) Server closes and then recreates a tab with the exact same id (live and across disconnect).
  */

@@ -59,7 +59,7 @@ const linked = (name: string): BundledSkillOpOutcome => ({
   status: 'done'
 })
 
-const NARROW_ROWS: ReadonlySet<string> = new Set(['orca-cli', 'electron', 'orca-review', LONG])
+const NARROW_ROWS: ReadonlySet<string> = new Set(['tarn-cli', 'electron', 'orca-review', LONG])
 
 function Rows({
   backup,
@@ -71,10 +71,10 @@ function Rows({
   const show = (name: string): boolean => !only || only.has(name)
   return (
     <div className="bg-background px-4">
-      {show('orca-cli') &&
+      {show('tarn-cli') &&
         row(
-          'orca-cli',
-          [refused('orca-cli', 'in-place', '/Volumes/Work/project/.agents/skills/orca-cli')],
+          'tarn-cli',
+          [refused('tarn-cli', 'in-place', '/Volumes/Work/project/.agents/skills/tarn-cli')],
           backup
         )}
       {show('orchestration') &&
@@ -86,15 +86,15 @@ function Rows({
           ],
           backup
         )}
-      {show('orca-linear') &&
+      {show('tarn-linear') &&
         row(
-          'orca-linear',
+          'tarn-linear',
           [
-            refused('orca-linear', 'leftover', `${SKILLS}/.orca-linear.orca-old-3f2a9c1e`, {
+            refused('tarn-linear', 'leftover', `${SKILLS}/.orca-linear.orca-old-3f2a9c1e`, {
               kind: 'keep',
               currentConfirmed: true
             }),
-            linked('orca-linear')
+            linked('tarn-linear')
           ],
           backup
         )}

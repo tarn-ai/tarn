@@ -30,7 +30,7 @@ async function runCliSplit(
     await execFileAsync(
       process.execPath,
       [
-        path.join(repoRoot, 'config', 'scripts', 'development', 'launch', 'orca-dev.mjs'),
+        path.join(repoRoot, 'config', 'scripts', 'development', 'launch', 'tarn-dev.mjs'),
         'terminal',
         'split',
         '--terminal',

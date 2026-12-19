@@ -334,7 +334,7 @@ it('adds zero host-status listeners while closed and updates all three unavailab
 
   await waitFor(() => {
     expect(
-      screen.getByRole('tab', { name: 'Update Orca on Build Box to switch to Codex' })
+      screen.getByRole('tab', { name: 'Update Tarn on Build Box to switch to Codex' })
     ).toBeTruthy()
   })
   expect(subscribeSpy).toHaveBeenCalledTimes(1)
@@ -428,7 +428,7 @@ it('keeps ready disabled stubs in the rail on an older remote host without surfa
   expect(claudeTab.getAttribute('aria-disabled')).toBeNull()
 
   const codexTab = await waitFor(() =>
-    screen.getByRole('tab', { name: 'Update Orca on Build Box to switch to Codex' })
+    screen.getByRole('tab', { name: 'Update Tarn on Build Box to switch to Codex' })
   )
   expect(codexTab.getAttribute('aria-disabled')).toBe('true')
   expect(screen.queryByRole('tab', { name: /Grok/ })).toBeNull()

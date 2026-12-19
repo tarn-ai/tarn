@@ -46,7 +46,7 @@ const copilot: TerminalMcpAdapter = {
       launch,
       executable,
       { help: '--additional-mcp-config' },
-      'Update GitHub Copilot to use Orca’s servers in its terminal'
+      'Update GitHub Copilot to use Tarn’s servers in its terminal'
     )
     if (refused) {
       return refused
@@ -88,7 +88,7 @@ const amp: TerminalMcpAdapter = {
       launch,
       executable,
       { help: '--mcp-config' },
-      'Update Amp to use Orca’s servers in its terminal'
+      'Update Amp to use Tarn’s servers in its terminal'
     )
     if (refused) {
       return refused
@@ -121,10 +121,10 @@ const amp: TerminalMcpAdapter = {
 // `bearer_token_env_var` on a server, first in Codex's MCP client.
 const CODEX_BEARER_ENV_VERSION = '0.60.0'
 // `env_vars` on a stdio server (openai/codex#5246): Codex starts one with only a fixed list of its
-// own variables plus these, so without it a WSL guest's `orca` never gets the interop socket.
+// own variables plus these, so without it a WSL guest's `tarn` never gets the interop socket.
 const CODEX_ENV_VARS_VERSION = '0.47.0'
 
-/** The WSL servers Codex can start through the guest's `orca`, and the note for an older Codex. */
+/** The WSL servers Codex can start through the guest's `tarn`, and the note for an older Codex. */
 async function codexWslInterop(
   launch: TerminalMcpLaunch,
   executable: string
@@ -137,7 +137,7 @@ async function codexWslInterop(
     launch,
     executable,
     { version: CODEX_ENV_VARS_VERSION },
-    `Update Codex in WSL to ${CODEX_ENV_VARS_VERSION} or later to use Orca’s signed-in and saved-value servers there`
+    `Update Codex in WSL to ${CODEX_ENV_VARS_VERSION} or later to use Tarn’s signed-in and saved-value servers there`
   )
   if (!tooOld) {
     return { forward: interop, dropped: [] }
@@ -161,7 +161,7 @@ const codex: TerminalMcpAdapter = {
         launch,
         executable,
         { version: CODEX_BEARER_ENV_VERSION },
-        'Update Codex to use Orca’s signed-in servers in its terminal'
+        'Update Codex to use Tarn’s signed-in servers in its terminal'
       ))
     if (refused) {
       return refused

@@ -205,7 +205,7 @@ export async function connectConnector(
           ? { kind: 'accept', value: code }
           : {
               kind: 'stray',
-              message: 'This sign-in is not for this Orca. Return to Orca and try again.'
+              message: 'This sign-in is not for this Tarn. Return to Tarn and try again.'
             }
       },
       onListening: (port) => {

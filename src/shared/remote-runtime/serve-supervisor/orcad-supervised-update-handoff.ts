@@ -1,8 +1,8 @@
-/** Files the standalone server and its `orca serve --supervise` parent exchange across a cutover. */
+/** Files the standalone server and its `tarn serve --supervise` parent exchange across a cutover. */
 import { join } from 'node:path'
 import type { OrcadHealth } from '../orcad-distribution/orcad-health-types'
 
-export const ORCAD_REMOTE_DIRNAME = '.orca-remote'
+export const ORCAD_REMOTE_DIRNAME = '.tarn-remote'
 export const ORCAD_PENDING_ACTIVATION_FILENAME = 'orcad-pending-activation.json'
 export const ORCAD_UPDATE_NOTICE_FILENAME = 'orcad-update-notice.json'
 
@@ -76,7 +76,7 @@ export function parseOrcadServerTarballManifest(raw: string): OrcadServerTarball
       fields.set(match[1], match[2].trim())
     }
   }
-  const appVersion = fields.get('orca')
+  const appVersion = fields.get('tarn')
   const orcadVersion = fields.get('orcad')
   const target = fields.get('target')
   const nodeVersion = fields.get('node')

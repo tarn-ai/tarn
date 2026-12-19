@@ -1,4 +1,4 @@
-// The Connect card a bot asks for with `orca bot connectors --offer`: connects in one click, and reads
+// The Connect card a bot asks for with `tarn bot connectors --offer`: connects in one click, and reads
 // Connected however the connector got added, with the action that adds access to it.
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
@@ -80,7 +80,7 @@ function offerFootnote(source: ConnectorOfferSource): string | null {
     case 'linear':
       return translate(
         'components.native-chat.connectorOffer.linearAsYou',
-        'It can also work in Linear as you, through your own Linear sign-in in Orca.'
+        'It can also work in Linear as you, through your own Linear sign-in in Tarn.'
       )
     case 'slack':
     case 'google':

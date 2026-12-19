@@ -88,7 +88,7 @@ export function botRequestAskerLabel(asker: BotRequestAsker): string {
   }
   return asker.kind === 'person'
     ? `${asker.name ?? 'someone'} on ${SOURCE_NAMES[asker.source] ?? asker.source}`
-    : 'someone Orca cannot name'
+    : 'someone Tarn cannot name'
 }
 
 const askersOf = (record: BotRequestRecord): string =>
@@ -128,7 +128,7 @@ export function botRequestOriginLabel(origin: AutomationTriggeredBy): string {
 }
 
 function postCommandOf(link: string): string {
-  const command = slackThreadPostCommand(link, 'orca')
+  const command = slackThreadPostCommand(link, 'tarn')
   return command ? ` (${command})` : ''
 }
 
@@ -217,7 +217,7 @@ export function botRequestView(
     }
   }
   const reply = (body: string) =>
-    `orca orchestration reply --id ${passedId ?? messageId} --body '${body}'`
+    `tarn orchestration reply --id ${passedId ?? messageId} --body '${body}'`
   const kind =
     record.purpose === 'handoff'
       ? 'handoff: the job is yours now'
@@ -227,7 +227,7 @@ export function botRequestView(
   if (ref) {
     return {
       ...base,
-      answer: `orca slack post ${ref} '<your answer>', then ${reply('Posted in the thread.')}`,
+      answer: `tarn slack post ${ref} '<your answer>', then ${reply('Posted in the thread.')}`,
       answerAppears: `the Slack thread where ${askers} asked, as you`,
       ifThePostIsRefused: `${reply('<your answer>')}; ${sender} passes it on`
     }

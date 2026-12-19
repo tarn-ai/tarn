@@ -180,7 +180,7 @@ describe('orchestration mutation recovery', () => {
   it('keeps plain Windows cmd tokens unquoted while still quoting spaces, =, and percent signs', () => {
     const rendered = renderCommand(
       [
-        'orca-dev',
+        'tarn-dev',
         'orchestration',
         'send',
         '--on',
@@ -196,7 +196,7 @@ describe('orchestration mutation recovery', () => {
     )
 
     expect(rendered).toBe(
-      'orca-dev orchestration send --on devB --subject "two words" "--note=100"^%" safe" --retry-request request_slow'
+      'tarn-dev orchestration send --on devB --subject "two words" "--note=100"^%" safe" --retry-request request_slow'
     )
   })
 
@@ -225,11 +225,11 @@ describe('orchestration mutation recovery', () => {
   it('leaves PowerShell barewords unquoted unless PowerShell would reparse them', () => {
     expect(
       renderCommand(
-        ['orca', 'orchestration', 'worker-show', '--dispatch', 'd1', '--json'],
+        ['tarn', 'orchestration', 'worker-show', '--dispatch', 'd1', '--json'],
         'win32',
         {}
       )
-    ).toBe('orca orchestration worker-show --dispatch d1 --json')
+    ).toBe('tarn orchestration worker-show --dispatch d1 --json')
     expect(
       renderCommand(['C:\\Orca\\orca.cmd', '1e5', '-Dmaven.test=1', 'two words'], 'win32', {})
     ).toBe("& 'C:\\Orca\\orca.cmd' '1e5' '-Dmaven.test=1' 'two words'")

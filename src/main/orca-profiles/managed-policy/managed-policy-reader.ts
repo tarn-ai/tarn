@@ -172,7 +172,7 @@ function readWindowsManagedPolicyFromNativeRegistry(
   const parsed = windowsNativeRegistryValuesToPolicyRecord(values)
   if (Object.keys(parsed).length === 0) {
     return invalidWindowsPolicy(
-      'Windows Orca managed policy key is present but contains no policy values.'
+      'Windows Tarn managed policy key is present but contains no policy values.'
     )
   }
   return parseRawManagedPolicy(parsed, 'windows-registry')
@@ -204,31 +204,31 @@ export async function readWindowsManagedPolicy(
       const parsed = parseWindowsRegQueryOutput(result.stdout)
       if (Object.keys(parsed).length === 0) {
         return invalidWindowsPolicy(
-          'Windows Orca managed policy key is present but contains no policy values.'
+          'Windows Tarn managed policy key is present but contains no policy values.'
         )
       }
       return parseRawManagedPolicy(parsed, 'windows-registry')
     }
     if (!result.timedOut && !result.outputTruncated) {
       // Locale-independent absence check: verify HKLM\SOFTWARE\Policies is readable and neither
-      // StablyAI nor StablyAI\Orca exists as a subkey (restricted ACL on an existing key fails closed).
+      // tarn-ai nor tarn-ai\Tarn exists as a subkey (restricted ACL on an existing key fails closed).
       const policiesRoot = await queryKey('HKLM\\SOFTWARE\\Policies')
       if (policiesRoot.code === 0 && !policiesRoot.timedOut && !policiesRoot.outputTruncated) {
-        if (!hasWindowsSubkey(policiesRoot.stdout, 'StablyAI', 'HKLM\\SOFTWARE\\Policies')) {
+        if (!hasWindowsSubkey(policiesRoot.stdout, 'tarn-ai', 'HKLM\\SOFTWARE\\Policies')) {
           return { status: 'none' }
         }
-        const vendorKey = await queryKey('HKLM\\SOFTWARE\\Policies\\StablyAI')
+        const vendorKey = await queryKey('HKLM\\SOFTWARE\\Policies\\tarn-ai')
         if (!vendorKey.outputTruncated) {
           if (vendorKey.code !== 0 || vendorKey.timedOut) {
             return invalidWindowsPolicy(
-              'Windows StablyAI managed policy key exists but could not be read.'
+              'Windows tarn-ai managed policy key exists but could not be read.'
             )
           }
-          if (!hasWindowsSubkey(vendorKey.stdout, 'Orca', 'HKLM\\SOFTWARE\\Policies\\StablyAI')) {
+          if (!hasWindowsSubkey(vendorKey.stdout, 'Tarn', 'HKLM\\SOFTWARE\\Policies\\tarn-ai')) {
             return { status: 'none' }
           }
           return invalidWindowsPolicy(
-            'Windows Orca managed policy key exists but could not be read.'
+            'Windows Tarn managed policy key exists but could not be read.'
           )
         }
       }

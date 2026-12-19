@@ -62,7 +62,7 @@ async function projectWorktrees(call: PluginRuntimeRpc, project: PluginProjectTa
 const setupDecisionRequired = (): PluginHostCallError =>
   new PluginHostCallError(
     'action_failed',
-    "this project's setup script needs a decision; pass setup: 'skip' or create it in Orca"
+    "this project's setup script needs a decision; pass setup: 'skip' or create it in Tarn"
   )
 
 export const PLUGIN_WORKSPACE_CREATE_HANDLERS = {
@@ -113,7 +113,7 @@ export const PLUGIN_WORKSPACE_CREATE_HANDLERS = {
       )
       return { workspaceId: listedId(worktree) }
     }
-    // The agent starts after setup, in the terminal setup ran in, as `orca worktree create
+    // The agent starts after setup, in the terminal setup ran in, as `tarn worktree create
     // --agent` does; the prompt rides its launch.
     const launched = agentLaunchAnswer.parse(
       await effect(ctx, 'agent.launch', {

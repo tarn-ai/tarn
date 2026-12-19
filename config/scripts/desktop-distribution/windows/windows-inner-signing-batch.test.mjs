@@ -97,22 +97,22 @@ describe('windows-inner-signing-batch', () => {
     writeFileSync(join(cacheDir, elevateCacheFile), badElevate)
     writeFileSync(join(cacheDir, 'deadbeef.dll'), 'stale')
 
-    writeStageFile('x64', 'Orca.exe', x64Orca)
+    writeStageFile('x64', 'Tarn.exe', x64Orca)
     writeStageFile('x64', 'resources/elevate.exe', elevate)
     writeStageFile('x64', 'resources/ripgrep/win32-x64/rg.exe', rgX64)
     writeStageFile('x64', 'uninstaller/orca-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'x64', 'inner-signing-list.txt'),
-      'Orca.exe\r\nresources\\elevate.exe\r\nresources\\ripgrep\\win32-x64\\rg.exe\r\n'
+      'Tarn.exe\r\nresources\\elevate.exe\r\nresources\\ripgrep\\win32-x64\\rg.exe\r\n'
     )
 
-    writeStageFile('arm64', 'Orca.exe', arm64Orca)
+    writeStageFile('arm64', 'Tarn.exe', arm64Orca)
     writeStageFile('arm64', 'resources/elevate.exe', elevate)
     writeStageFile('arm64', 'resources/ripgrep/win32-x64/rg.exe', rgX64)
     writeStageFile('arm64', 'uninstaller/orca-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'arm64', 'inner-signing-list.txt'),
-      'Orca.exe\r\nresources\\elevate.exe\r\nresources\\ripgrep\\win32-x64\\rg.exe\r\n'
+      'Tarn.exe\r\nresources\\elevate.exe\r\nresources\\ripgrep\\win32-x64\\rg.exe\r\n'
     )
 
     const result = combineInnerSigningBatch({
@@ -179,13 +179,13 @@ describe('windows-inner-signing-batch', () => {
     writeFileSync(join(cacheDir, `${sha256(smallAddon)}.node`), makeSyntheticSignedPe(smallAddon))
     writeFileSync(join(cacheDir, `${sha256(bigAddon)}.node`), makeSyntheticSignedPe(bigAddon))
 
-    writeStageFile('x64', 'Orca.exe', orca)
+    writeStageFile('x64', 'Tarn.exe', orca)
     writeStageFile('x64', 'resources/small.node', smallAddon)
     writeStageFile('x64', 'resources/big.node', bigAddon)
     writeStageFile('x64', 'uninstaller/orca-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'x64', 'inner-signing-list.txt'),
-      'Orca.exe\nresources\\small.node\nresources\\big.node\n'
+      'Tarn.exe\nresources\\small.node\nresources\\big.node\n'
     )
 
     const result = combineInnerSigningBatch({
@@ -218,12 +218,12 @@ describe('windows-inner-signing-batch', () => {
     rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-batch-'))
     const inputDir = join(rootDir, 'inner-in')
     mkdirSync(join(inputDir, 'x64', 'signing-stage', 'uninstaller'), { recursive: true })
-    writeFileSync(join(inputDir, 'x64', 'signing-stage', 'Orca.exe'), 'x64-orca')
+    writeFileSync(join(inputDir, 'x64', 'signing-stage', 'Tarn.exe'), 'x64-orca')
     writeFileSync(
       join(inputDir, 'x64', 'signing-stage', 'uninstaller', 'orca-uninstaller.exe'),
       'x64-uninstaller'
     )
-    writeFileSync(join(inputDir, 'x64', 'inner-signing-list.txt'), 'Orca.exe\n..\\escape.exe\n')
+    writeFileSync(join(inputDir, 'x64', 'inner-signing-list.txt'), 'Tarn.exe\n..\\escape.exe\n')
 
     expect(() =>
       combineInnerSigningBatch({
@@ -251,12 +251,12 @@ describe('windows-inner-signing-batch', () => {
 
     for (const arch of ['x64', 'arm64']) {
       mkdirSync(join(inputDir, arch, 'signing-stage', 'uninstaller'), { recursive: true })
-      writeFileSync(join(inputDir, arch, 'signing-stage', 'Orca.exe'), identicalOrca)
+      writeFileSync(join(inputDir, arch, 'signing-stage', 'Tarn.exe'), identicalOrca)
       writeFileSync(
         join(inputDir, arch, 'signing-stage', 'uninstaller', 'orca-uninstaller.exe'),
         identicalUninstaller
       )
-      writeFileSync(join(inputDir, arch, 'inner-signing-list.txt'), 'Orca.exe\n')
+      writeFileSync(join(inputDir, arch, 'inner-signing-list.txt'), 'Tarn.exe\n')
     }
 
     const result = combineInnerSigningBatch({
@@ -273,8 +273,8 @@ describe('windows-inner-signing-batch', () => {
       cachedBytes: 0
     })
     expect(existsSync(orcaCachePath)).toBe(true)
-    expect(existsSync(join(outputDir, 'x64', 'Orca.exe'))).toBe(true)
-    expect(existsSync(join(outputDir, 'arm64', 'Orca.exe'))).toBe(true)
+    expect(existsSync(join(outputDir, 'x64', 'Tarn.exe'))).toBe(true)
+    expect(existsSync(join(outputDir, 'arm64', 'Tarn.exe'))).toBe(true)
     expect(existsSync(join(outputDir, 'x64', 'uninstaller', 'orca-uninstaller.exe'))).toBe(true)
     expect(existsSync(join(outputDir, 'arm64', 'uninstaller', 'orca-uninstaller.exe'))).toBe(true)
   })

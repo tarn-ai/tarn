@@ -190,7 +190,7 @@ export async function acquireAcpStructuredSession(input: {
       onFailed: (reason) =>
         input.forceClose(
           sessionId,
-          `Orca stopped ${agentName} after its chat journal refused a write (${reason})`
+          `Tarn stopped ${agentName} after its chat journal refused a write (${reason})`
         )
     })
     slot.open({

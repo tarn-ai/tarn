@@ -116,7 +116,7 @@ export type PluginHostServices = {
   panels?: PluginPanelBridgeServices | null
   /** Absent where no Orca window draws a status bar. */
   statusBar?: PluginStatusBarServices | null
-  /** The runtime methods the `orca` CLI calls, for workspace actions; absent without a runtime. */
+  /** The runtime methods the `tarn` CLI calls, for workspace actions; absent without a runtime. */
   runtimeRpc?: PluginRuntimeRpc | null
   /** Orca's window, for actions only it can take; absent in headless serve. */
   renderer?: PluginHostRendererActions | null
@@ -283,7 +283,7 @@ const HANDLERS: Record<PluginHostMethodName, BoundPluginHostMethod> = {
 
 function requireDesktop(services: PluginHostServices): PluginDesktopFrameServices {
   if (!services.desktop) {
-    throw new Error('this method is only available in the Orca desktop app')
+    throw new Error('this method is only available in the Tarn desktop app')
   }
   return services.desktop
 }

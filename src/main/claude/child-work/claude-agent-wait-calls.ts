@@ -11,7 +11,7 @@ import {
   readClaudeMessageEnvelope
 } from '../structured/journal/claude-structured-item-translation'
 
-/** Bash calls for `orca orchestration check --wait` or `worker-start`, by tool_use_id, until their task starts. */
+/** Bash calls for `tarn orchestration check --wait` or `worker-start`, by tool_use_id, until their task starts. */
 export class ClaudeAgentWaitCalls {
   // A foreground call never starts a task (or is moved to the background later), so bound what waits for one.
   private readonly pending = new BoundedMap<string, string>({ maxEntries: 256 })

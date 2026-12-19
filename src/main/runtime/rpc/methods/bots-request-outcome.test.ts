@@ -10,8 +10,8 @@ const dbFor = (fromBotId: string | null) => ({
   getMessageById: () => ({
     id: 'msg_1',
     thread_id: null,
-    from_handle: 'orca://session/sender',
-    to_handle: 'orca://session/receiver'
+    from_handle: 'tarn://session/sender',
+    to_handle: 'tarn://session/receiver'
   }),
   getThreadMessagesFor: () => [
     { id: 'msg_2', body: 'Done.', payload: JSON.stringify({ botAnswer: true, requestId: 'msg_1' }) }
@@ -35,7 +35,7 @@ function readAs(
 }
 
 describe('bots.request.outcome', () => {
-  it("reads the answered request in a person's Orca, a paired desktop's or phone's, and the host CLI", () => {
+  it("reads the answered request in a person's Tarn, a paired desktop's or phone's, and the host CLI", () => {
     const desktop = readAs(
       { kind: 'paired-device', deviceId: 'desktop_b' },
       {

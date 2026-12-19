@@ -55,7 +55,7 @@ export async function orcaCliResult<T>(
   const run = await runCompiledOrcaCli(userDataDir, [...args, '--json'], timeoutMs)
   if (run.code !== 0 || !run.json?.ok) {
     throw new Error(
-      `orca ${args.join(' ')} exited ${run.code}: ${run.stdout.slice(0, 2_000)} ${run.stderr.slice(0, 2_000)}`
+      `tarn ${args.join(' ')} exited ${run.code}: ${run.stdout.slice(0, 2_000)} ${run.stderr.slice(0, 2_000)}`
     )
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: callers name the shape the CLI's --json envelope documents for that command; tests assert on it.

@@ -117,7 +117,7 @@ export type WorktreeMeta = {
   mobileDiffReview?: MobileDiffReviewState
   /** System-owned provenance for workspaces created by automation new-per-run dispatches. */
   automationProvenance?: AutomationWorkspaceProvenance
-  /** System-owned provenance for workspaces created via `orca worktree create`. */
+  /** System-owned provenance for workspaces created via `tarn worktree create`. */
   cliProvenance?: CliWorkspaceProvenance
   /** System-owned bot ownership stamped at create or Hand to bot. */
   botOwner?: WorkspaceBotOwner

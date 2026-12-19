@@ -26,7 +26,7 @@ function seededPlan(folder: string, replaceable: boolean): BundledSkillPlan {
     planDigest: 'b'.repeat(64),
     skills: [
       {
-        name: 'orca-cli',
+        name: 'tarn-cli',
         digest: 'a'.repeat(64),
         ops: [
           {
@@ -79,7 +79,7 @@ function replaceButtonFixture(host: SkillBackupHost) {
         >
           <Button type="button" variant="outline" size="sm">
             <Download className="size-3.5" />
-            Replace with Orca’s
+            Replace with Tarn’s
           </Button>
         </BundledSkillReplaceHint>
       </div>
@@ -99,11 +99,11 @@ function replacedStatus(host: SkillBackupHost) {
     scope: 'global',
     skills: [
       {
-        name: 'orca-cli',
+        name: 'tarn-cli',
         status: 'ran',
         ops: [
           {
-            path: `${HOME}/.agents/skills/orca-cli`,
+            path: `${HOME}/.agents/skills/tarn-cli`,
             kind: 'replace',
             status: 'done',
             backupPath: BACKUP
@@ -145,7 +145,7 @@ export const featureWallReplace = defineFixture({
     const { bundledPlan } = window.api.skills
     window.api.skills.bundledPlan = async () => {
       window.api.skills.bundledPlan = bundledPlan
-      return seededPlan('orca-cli', true)
+      return seededPlan('tarn-cli', true)
     }
   },
   render: () => (

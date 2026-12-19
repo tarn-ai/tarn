@@ -20,7 +20,7 @@ export function MobileMediaPlayback({ uri, mimeType, title }: MobileMediaPlaybac
         setFailure(
           translate(
             'files.fileMediaPreview.updateRequired',
-            'Update Orca Mobile to play media in this workspace'
+            'Update Tarn Mobile to play media in this workspace'
           )
         )
       }

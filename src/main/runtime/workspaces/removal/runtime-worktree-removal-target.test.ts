@@ -35,7 +35,7 @@ async function initReplacementFixture() {
   await git(['init', '-q', '-b', 'main'])
   await git([
     '-c',
-    'user.name=Orca',
+    'user.name=Tarn',
     '-c',
     'user.email=test@example.invalid',
     'commit',
@@ -304,7 +304,7 @@ it('reports branchDeleted and branchDeleteOutcome through worktree.rm RPC', asyn
     await gitInUnmerged(['add', 'work.txt'])
     await gitInUnmerged([
       '-c',
-      'user.name=Orca',
+      'user.name=Tarn',
       '-c',
       'user.email=test@example.invalid',
       'commit',

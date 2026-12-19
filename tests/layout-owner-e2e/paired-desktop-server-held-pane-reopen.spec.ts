@@ -1,5 +1,5 @@
 /**
- * A switch-on desktop paired to a switch-on `orca serve` shows the server's held pane (a newer
+ * A switch-on desktop paired to a switch-on `tarn serve` shows the server's held pane (a newer
  * build's terminal service may still run it) on the desktop's existing newer-build banner, and its
  * Reopen goes to the server's main: the server stops that service and starts the pane, which binds.
  *
@@ -42,7 +42,7 @@ import {
 import { LAYOUT_OWNER_SWITCH_ON } from './helpers/layout-owner-build'
 
 const NEWER_PROTOCOL = PROTOCOL_VERSION + 1
-const BANNER_TITLE = 'This terminal was opened in a newer version of Orca'
+const BANNER_TITLE = 'This terminal was opened in a newer version of Tarn'
 
 const scratch = createRetentionFixtureDirectory()
 const fixturePath = writeRetentionFixture(scratch)

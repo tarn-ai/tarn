@@ -78,7 +78,7 @@ export const failureOf = (error: unknown): BotToolSignInFailure => {
 
 const FAILED_LINES: Partial<Record<BotToolSignInFailure, string>> = {
   denied: 'Access wasn’t allowed. You can close this tab.',
-  expired: 'This sign-in expired. Start again in Orca.'
+  expired: 'This sign-in expired. Start again in Tarn.'
 }
 
 /**
@@ -111,12 +111,12 @@ function outcomePage(failure: BotToolSignInFailure | null): string {
     ? orcaCallbackOutcome({
         ok: false,
         heading: 'Couldn’t sign in',
-        line: FAILED_LINES[failure] ?? 'Return to Orca and try again.'
+        line: FAILED_LINES[failure] ?? 'Return to Tarn and try again.'
       })
     : orcaCallbackOutcome({
         ok: true,
         heading: 'Signed in',
-        line: 'You can close this tab and return to Orca.'
+        line: 'You can close this tab and return to Tarn.'
       })
 }
 
@@ -223,7 +223,7 @@ export async function serveFlowSignIn(
     read: (url) =>
       attempt?.owns(url.searchParams)
         ? { kind: 'accept', value: url.searchParams }
-        : { kind: 'stray', message: 'Nothing to finish here. Return to Orca.' },
+        : { kind: 'stray', message: 'Nothing to finish here. Return to Tarn.' },
     successPage: {
       received: orcaCallbackReceivedPage(),
       finish: async (query) => outcomePage(await finish(attempt!, query))

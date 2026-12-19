@@ -24,10 +24,10 @@ export type PluginDevRequestService = PluginDevFolderLookup & {
 export type PluginDevRequestResult = { pluginKey: string; name: string; result: PluginJsonValue }
 
 /** Panel id the handler sees when `--panel` is not passed. */
-export const PLUGIN_DEV_REQUEST_PANEL_ID = 'orca-cli'
+export const PLUGIN_DEV_REQUEST_PANEL_ID = 'tarn-cli'
 
 const LOGS_HINT =
-  'Worker errors appear in `orca plugin logs <plugin-key>` and `orca plugin dev watch`.'
+  'Worker errors appear in `tarn plugin logs <plugin-key>` and `tarn plugin dev watch`.'
 
 function requestNextStep(code: PluginErrorCode, name: string): string {
   if (code === 'unknown_method') {
@@ -42,7 +42,7 @@ function requestNextStep(code: PluginErrorCode, name: string): string {
   return code === 'too_large' ? 'Answer with less than 1 MiB of JSON.' : LOGS_HINT
 }
 
-/** `orca plugin dev request`: one `plugin.request` through the real panel → worker bridge. */
+/** `tarn plugin dev request`: one `plugin.request` through the real panel → worker bridge. */
 export async function requestPluginDevPanelHandler(input: {
   service: PluginDevRequestService
   target: PluginDevFolderTarget
@@ -64,7 +64,7 @@ export async function requestPluginDevPanelHandler(input: {
       PLUGIN_INVALID_CODE,
       'That plugin is invalid, so its worker cannot run.',
       {
-        nextSteps: ['Run `orca plugin validate <dir>` and fix the manifest.']
+        nextSteps: ['Run `tarn plugin validate <dir>` and fix the manifest.']
       }
     )
   }
@@ -74,13 +74,13 @@ export async function requestPluginDevPanelHandler(input: {
     throw new PluginCliError(
       'invalid_argument',
       `${key} is not approved and enabled, so its worker cannot run.`,
-      { nextSteps: ['Run `orca plugin dev load <dir>` and approve it with `--approve`.'] }
+      { nextSteps: ['Run `tarn plugin dev load <dir>` and approve it with `--approve`.'] }
     )
   }
   if (!plugin.manifest.main) {
     throw new PluginCliError('invalid_argument', `${key} has no worker to answer ${name}.`, {
       nextSteps: [
-        'Add "main" (a trusted-worker plugin) whose activate(orca) calls orca.panels.handle; `orca plugin create --template worker-panel` scaffolds one.'
+        'Add "main" (a trusted-worker plugin) whose activate(orca) calls orca.panels.handle; `tarn plugin create --template worker-panel` scaffolds one.'
       ]
     })
   }

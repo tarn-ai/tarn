@@ -21,7 +21,7 @@ const ORCAD_ENTRY = join(ORCAD_DIR, ORCAD_SERVER_ENTRY_FILENAME)
 const READY_TIMEOUT_MS = 120_000
 const OUTPUT_TIMEOUT_MS = 30_000
 const SHUTDOWN_TIMEOUT_MS = 15_000
-// Offset the port when a developer's own `orca serve` is already using it.
+// Offset the port when a developer's own `tarn serve` is already using it.
 const PORT = 6800 + Math.floor(Number(process.env.ORCA_SMOKE_PORT_OFFSET ?? '0'))
 
 function log(message) {
@@ -49,7 +49,7 @@ export function resolveCli(target, root = projectDir) {
   const built = join(root, 'out', 'cli', 'index.js')
   return existsSync(built)
     ? { command: process.execPath, prefix: [built] }
-    : { command: 'orca', prefix: [] }
+    : { command: 'tarn', prefix: [] }
 }
 
 function orca(pairingCode, args) {
@@ -64,21 +64,21 @@ function orca(pairingCode, args) {
     }
   )
   if (result.error) {
-    throw new Error(`orca ${args[0]} failed to spawn: ${result.error.message}`)
+    throw new Error(`tarn ${args[0]} failed to spawn: ${result.error.message}`)
   }
   if (result.status !== 0) {
     throw new Error(
-      `orca ${args.join(' ')} exited ${result.signal ?? result.status}:\n${result.stderr || result.stdout}`
+      `tarn ${args.join(' ')} exited ${result.signal ?? result.status}:\n${result.stderr || result.stdout}`
     )
   }
   const line = (result.stdout ?? '').trim()
   if (!line.startsWith('{')) {
-    throw new Error(`orca ${args.join(' ')} produced no JSON:\n${result.stdout}\n${result.stderr}`)
+    throw new Error(`tarn ${args.join(' ')} produced no JSON:\n${result.stdout}\n${result.stderr}`)
   }
   const parsed = JSON.parse(line)
   if (parsed.ok === false) {
     throw new Error(
-      `orca ${args.join(' ')} returned ${parsed.error?.code}: ${parsed.error?.message}`
+      `tarn ${args.join(' ')} returned ${parsed.error?.code}: ${parsed.error?.message}`
     )
   }
   return parsed.result
@@ -206,7 +206,7 @@ function seedGitRepo() {
   }
   git('init', '-b', 'main')
   git('config', 'user.email', 'smoke@orca.test')
-  git('config', 'user.name', 'Orca Smoke')
+  git('config', 'user.name', 'Tarn Smoke')
   git('add', '-A')
   git('commit', '-m', 'seed')
   return dir
@@ -342,7 +342,7 @@ async function main() {
         '--terminal',
         terminal.handle,
         '--text',
-        `orca status && orca worktree ps --json && printf 'ORCA_CLI_%s\\n' '${cliNonce}'`,
+        `tarn status && tarn worktree ps --json && printf 'ORCA_CLI_%s\\n' '${cliNonce}'`,
         '--enter'
       ])
       if (!(await waitForNonce(pairingCode, terminal.handle, `ORCA_CLI_${cliNonce}`))) {

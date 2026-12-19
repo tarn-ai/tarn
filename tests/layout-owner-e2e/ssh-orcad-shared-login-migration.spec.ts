@@ -44,12 +44,12 @@ function otherVersionTemplate(source: string, destination: string): string {
 }
 
 function hostRecord(host: OrcadConvertHost): { active: string | null } {
-  return JSON.parse(host.exec!('cat /root/.orca-remote/orcad-active.json'))
+  return JSON.parse(host.exec!('cat /root/.tarn-remote/orcad-active.json'))
 }
 
 function orcadPids(host: OrcadConvertHost): string {
   return host.exec!(
-    'for f in /root/.orca-remote/orcad-*/.orcad-pid; do pid=$(cat "$f" 2>/dev/null) && ' +
+    'for f in /root/.tarn-remote/orcad-*/.orcad-pid; do pid=$(cat "$f" 2>/dev/null) && ' +
       'kill -0 "$pid" 2>/dev/null && echo "$pid"; done; true'
   ).trim()
 }

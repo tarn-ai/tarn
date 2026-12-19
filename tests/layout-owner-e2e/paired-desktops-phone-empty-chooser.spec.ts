@@ -1,5 +1,5 @@
 /**
- * Two switch-on desktops paired to a switch-on `orca serve`, plus a paired phone:
+ * Two switch-on desktops paired to a switch-on `tarn serve`, plus a paired phone:
  * - Both desktops draw the empty chooser one of them made; phones list it once its first tab lands.
  * - The other desktop splitting a tab off the chooser's anchor group keeps the chooser on both.
  */

@@ -36,7 +36,7 @@ async function freeLoopbackPort(): Promise<number> {
 
 type ServeHost = { pairingUrl: string; stop: () => Promise<void> }
 
-/** A headless `orca serve` host on a fixed port, launched like the CLI's Electron serve. */
+/** A headless `tarn serve` host on a fixed port, launched like the CLI's Electron serve. */
 async function startServe(env: NodeJS.ProcessEnv, port: number): Promise<ServeHost> {
   const mainPath = path.join(process.cwd(), 'out', 'main', 'index.js')
   const app = await electron.launch({
@@ -56,14 +56,14 @@ async function startServe(env: NodeJS.ProcessEnv, port: number): Promise<ServeHo
   try {
     const stdout = app.process().stdout
     if (!stdout) {
-      throw new Error('orca serve has no stdout')
+      throw new Error('tarn serve has no stdout')
     }
     let text = ''
     const pairingUrl = await new Promise<string>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`orca serve not ready: ${text}`)), 120_000)
+      const timer = setTimeout(() => reject(new Error(`tarn serve not ready: ${text}`)), 120_000)
       stdout.on('data', (chunk: Buffer) => {
         text += chunk.toString('utf8')
-        const match = /"url"\s*:\s*"(orca:\/\/[^"]+)"/.exec(text)
+        const match = /"url"\s*:\s*"(tarn:\/\/[^"]+)"/.exec(text)
         if (match) {
           clearTimeout(timer)
           resolve(match[1])

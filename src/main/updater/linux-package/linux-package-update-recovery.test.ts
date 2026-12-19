@@ -81,7 +81,7 @@ beforeEach(async () => {
   buildCommandMock.mockReset().mockReturnValue({ ok: true, command: 'installed command' })
   tempRoot = await fsp.mkdtemp(path.join(os.tmpdir(), 'orca-recovery-'))
   cacheRoot = path.join(tempRoot, 'cache')
-  updaterDir = path.join(cacheRoot, 'orca-updater')
+  updaterDir = path.join(cacheRoot, 'tarn-updater')
   downloadDir = path.join(updaterDir, 'pending')
   outsideDir = path.join(tempRoot, 'outside')
   await fsp.mkdir(downloadDir, { recursive: true })
@@ -98,8 +98,8 @@ afterEach(async () => {
 
 describe('captureLinuxPackageArtifact', () => {
   it('matches a percent-encoded relative URL against the decoded basename', () => {
-    const downloadedFile = path.join(downloadDir, 'Orca Setup 1.2.3.deb')
-    capture({ downloadedFile, files: [{ url: 'Orca%20Setup%201.2.3.deb', sha512: SHA512 }] })
+    const downloadedFile = path.join(downloadDir, 'Tarn Setup 1.2.3.deb')
+    capture({ downloadedFile, files: [{ url: 'Tarn%20Setup%201.2.3.deb', sha512: SHA512 }] })
     expect(recovery.getTrackedLinuxPackageArtifact()?.path).toBe(downloadedFile)
   })
 

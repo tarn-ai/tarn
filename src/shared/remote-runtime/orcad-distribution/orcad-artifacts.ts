@@ -10,7 +10,7 @@ export const ORCAD_WINDOWS_SECURITY_FILENAME = 'windows-security.node'
 /** native/windows-registry: the raw binding, since a slot ships no node_modules/@orca package. */
 export const ORCAD_WINDOWS_REGISTRY_FILENAME = 'windows-registry.node'
 /** native/windows-cli-launcher: cmd.exe and .ps1 shims cannot carry every argv intact. */
-export const ORCAD_WINDOWS_CLI_LAUNCHER_FILENAME = 'bin/orca.exe'
+export const ORCAD_WINDOWS_CLI_LAUNCHER_FILENAME = 'bin/tarn.exe'
 /** native/provider-exec: POSIX provider CLIs launch through it; there is no fallback launcher. */
 export const ORCAD_PROVIDER_EXEC_FILENAME = 'bin/orca-provider-exec'
 /** Its path in a POSIX prebuild slot, compiled by the slot's own toolchain at its libc floor. */
@@ -290,9 +290,9 @@ export const ORCAD_ARTIFACTS: readonly OrcadArtifact[] = [
   // Stats & Usage scans this host's agent transcripts in a worker thread, off the event loop.
   { filename: 'usage-scan-worker-entry.js' },
   { filename: 'workspace-space-scan-worker-entry.js' },
-  // Dictation loads the recognizer named by orca serve (#31174).
+  // Dictation loads the recognizer named by tarn serve (#31174).
   { filename: 'stt-worker.js' },
-  // Reads a Drive PDF's text off the event loop for `orca drive read`.
+  // Reads a Drive PDF's text off the event loop for `tarn drive read`.
   { filename: 'google-pdf-text-worker-entry.js' },
   // The forked computer sidecar finds platform runtimes beside itself (#31777).
   { filename: ORCAD_COMPUTER_SIDECAR_ENTRY },

@@ -1,5 +1,5 @@
 /**
- * A switch-on desktop paired to a switch-on `orca serve` (no window) closes, renames, splits and
+ * A switch-on desktop paired to a switch-on `tarn serve` (no window) closes, renames, splits and
  * creates terminals in a server workspace its frames draw (H5c-2). Each lands in the server main's
  * own layout: a close also stops the closed terminal, session.tabs on the server agrees, and the
  * desktop draws every result from the server's frames.

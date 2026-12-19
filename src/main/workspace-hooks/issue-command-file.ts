@@ -1,4 +1,4 @@
-// .orca/issue-command is local; orca.yaml supplies the tracked project default.
+// .tarn/issue-command is local; orca.yaml supplies the tracked project default.
 import { readFileSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { lstat, realpath } from 'node:fs/promises'
 import { isAbsolute, join, relative, sep } from 'node:path'
@@ -17,7 +17,7 @@ import {
 
 type IssueCommandGitOptions = GitRuntimeOptions | (() => GitRuntimeOptions)
 
-const ORCA_DIR = '.orca'
+const ORCA_DIR = '.tarn'
 const ISSUE_COMMAND_FILENAME = 'issue-command'
 
 export function getIssueCommandFilePath(repoPath: string): string {
@@ -63,7 +63,7 @@ async function hasIssueCommandSymlink(repoPath: string): Promise<boolean> {
   }
 }
 
-/** A submodule or nested repo at .orca commits the file in an index the outer ls-files never lists. */
+/** A submodule or nested repo at .tarn commits the file in an index the outer ls-files never lists. */
 async function isOrcaDirNestedRepo(repoPath: string): Promise<boolean> {
   try {
     await lstat(join(repoPath, ORCA_DIR, '.git'))
@@ -201,7 +201,7 @@ async function isIssueCommandUntracked(
   repoPath: string,
   options: IssueCommandGitOptions = {}
 ): Promise<boolean> {
-  // Never auto-trust a symlinked .orca dir or issue-command file: a tracked symlink fools git ls-files.
+  // Never auto-trust a symlinked .tarn dir or issue-command file: a tracked symlink fools git ls-files.
   if (
     (await hasIssueCommandSymlink(repoPath)) ||
     (await isOrcaDirNestedRepo(repoPath)) ||
@@ -247,15 +247,15 @@ function ensureOrcaDirIgnored(repoPath: string): void {
   try {
     if (existsSync(gitignorePath)) {
       const content = readFileSync(gitignorePath, 'utf-8')
-      if (/^\.orca\/?$/m.test(content)) {
+      if (/^\.tarn\/?$/m.test(content)) {
         return
       }
       const separator = content.endsWith('\n') ? '' : '\n'
-      writeFileSync(gitignorePath, `${content}${separator}.orca\n`, 'utf-8')
+      writeFileSync(gitignorePath, `${content}${separator}.tarn\n`, 'utf-8')
     } else {
-      writeFileSync(gitignorePath, '.orca\n', 'utf-8')
+      writeFileSync(gitignorePath, '.tarn\n', 'utf-8')
     }
   } catch {
-    console.warn('[hooks] Could not update .gitignore to exclude .orca')
+    console.warn('[hooks] Could not update .gitignore to exclude .tarn')
   }
 }

@@ -70,7 +70,7 @@ export async function expectServerTookLayoutOwner(
   }
 }
 
-/** For a server with no Electron handle (orcad, `orca serve`): its advertised capability shows the path it took. */
+/** For a server with no Electron handle (orcad, `tarn serve`): its advertised capability shows the path it took. */
 export async function expectRuntimeTookLayoutOwner(
   client: { call<T>(method: string): Promise<{ result: T }> },
   launchEnv: LaunchEnv,

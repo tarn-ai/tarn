@@ -182,7 +182,7 @@ export class BotToolRelay {
         return
       }
       if (!grant) {
-        throw new RelayRefusal(401, 'This tool needs the bot’s Orca token.')
+        throw new RelayRefusal(401, 'This tool needs the bot’s Tarn token.')
       }
       const folder =
         match.scope === 'host' && this.kept.isHostRevoked(grant.owner)
@@ -253,7 +253,7 @@ export class BotToolRelay {
         ? new RelayRefusal(404, SESSION_ENDED)
         : error instanceof RelayRefusal
           ? error
-          : new RelayRefusal(502, 'Orca couldn’t reach this tool’s server.')
+          : new RelayRefusal(502, 'Tarn couldn’t reach this tool’s server.')
     if (refusal.status >= 500 && label) {
       console.warn(`[bot-tool-relay] ${label} failed: ${refusal.message}`)
     }
@@ -314,7 +314,7 @@ export class BotToolRelay {
       await upstream.body?.cancel()
       throw new RelayRefusal(
         502,
-        'The tool’s server redirected; Orca won’t send its saved values elsewhere.'
+        'The tool’s server redirected; Tarn won’t send its saved values elsewhere.'
       )
     }
     if (upstream.status === 401 || upstream.status === 403) {

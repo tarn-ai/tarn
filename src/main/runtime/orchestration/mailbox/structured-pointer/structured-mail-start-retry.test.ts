@@ -68,7 +68,7 @@ function createHarness(db: OrchestrationDb, startRetryDelaysMs: readonly number[
       const owner = run ? currentRunCoordinatorOrcaSessionId(run) : null
       return owner ? { sessionId: owner, dispatchId: null } : null
     },
-    getCliCommand: () => 'orca',
+    getCliCommand: () => 'tarn',
     senderSnapshot: () => ({ name: 'Worker', agent: null }),
     startRetryDelaysMs,
     host: {

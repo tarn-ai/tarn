@@ -1,7 +1,7 @@
 # OMP owned-PTY close probe (#9530)
 
 This opt-in probe launches an actual installed OMP binary in disposable local PTYs
-and calls Orca's production `shutdownLocalPty` and `killAllLocalPtys` functions,
+and calls Tarn's production `shutdownLocalPty` and `killAllLocalPtys` functions,
 or daemon `Session`, native subprocess handle, and `TerminalSessionTeardown`.
 It sets the same agent-session ownership flag that `activateLocalPtySession` sets
 for `launchAgent` / recognized startup commands, then repeats without that flag
@@ -29,7 +29,7 @@ time and group, then removes the temporary home.
 
 ## Observed on 2026-09-14
 
-At Orca base `93c370246388`, macOS arm64, installed `omp/18.1.18`:
+At Tarn base `93c370246388`, macOS arm64, installed `omp/18.1.18`:
 
 - Explicit local close with the agent flag: shell and foreground OMP exited.
 - Explicit local close without the flag: shell and foreground OMP exited.
@@ -50,7 +50,7 @@ backend. Each mode tests both recognized and typed launches; these modes do not
 run the local-quit cases. The probe makes no model requests. Both OMP/PI profiles
 are cleared, and XDG data/cache/state roots are isolated alongside configuration.
 
-On macOS, installed Orca `1.4.202-hourly.202609132311` and OMP `18.1.18`, an actual
+On macOS, installed Tarn `1.4.202-hourly.202609132311` and OMP `18.1.18`, an actual
 non-focus CLI-created terminal reproduced the detached-child leak: shell PID
 71632 and OMP PID 71667 exited after CLI close, but sleep PID 72125 (PGID 72125)
 remained after the grace window, reparented to PID 1. The owned survivor was
