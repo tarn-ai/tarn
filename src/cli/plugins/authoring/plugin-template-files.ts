@@ -64,5 +64,5 @@ https://github.com/tarn-ai/tarn/blob/main/docs/reference/plugin-authoring.md.
 // `.tarn/` holds the typings `tarn plugin types` writes; they are regenerated, never committed.
 export const COMMON_FILES = {
   '.gitattributes': '* -text\n',
-  '.gitignore': 'node_modules/\n.orca/\n'
+  '.gitignore': 'node_modules/\n.tarn/\n'
 }
