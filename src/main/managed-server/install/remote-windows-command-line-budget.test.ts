@@ -25,7 +25,7 @@ describe('Windows install commands sent inline', () => {
   // A command over the limit fails only on a real Windows host: cmd.exe refuses it.
   it('fit the line sshd hands cmd.exe under a long home folder', () => {
     const host = getRemoteHostPlatform('win32-x64')
-    const base = `C:/Users/${'u'.repeat(64)}/.orca-remote`
+    const base = `C:/Users/${'u'.repeat(64)}/.tarn-remote`
     const lock = `${base}/relay-9.9.999+0123456789ab.lock`
     const owner = { fileName: '.owner-token', token: 'f'.repeat(32) }
     const exitedOwner = { ...owner, quietSeconds: 30, mutationLock: `${base}/state/.mutation` }

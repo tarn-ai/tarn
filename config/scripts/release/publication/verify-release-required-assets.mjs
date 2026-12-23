@@ -12,24 +12,24 @@ export function getRequiredReleaseAssetNames(tag) {
     'latest-mac.yml',
     'latest.yml',
     'latest-arm64.yml',
-    'orca-linux.AppImage',
-    'orca-linux-arm64.AppImage',
-    `orca-ide_${version}_amd64.deb`,
-    `orca-ide_${version}_arm64.deb`,
-    `orca-ide-${version}.x86_64.rpm`,
-    `orca-ide-${version}.aarch64.rpm`,
-    'orca-windows-setup.exe',
-    'orca-windows-setup.exe.blockmap',
-    'orca-windows-setup-arm64.exe',
-    'orca-windows-setup-arm64.exe.blockmap',
-    `Orca-${version}-mac.zip`,
-    `Orca-${version}-mac.zip.blockmap`,
-    `Orca-${version}-arm64-mac.zip`,
-    `Orca-${version}-arm64-mac.zip.blockmap`,
-    'orca-macos-x64.dmg',
-    'orca-macos-x64.dmg.blockmap',
-    'orca-macos-arm64.dmg',
-    'orca-macos-arm64.dmg.blockmap'
+    'tarn-linux.AppImage',
+    'tarn-linux-arm64.AppImage',
+    `tarn_${version}_amd64.deb`,
+    `tarn_${version}_arm64.deb`,
+    `tarn-${version}.x86_64.rpm`,
+    `tarn-${version}.aarch64.rpm`,
+    'tarn-windows-setup.exe',
+    'tarn-windows-setup.exe.blockmap',
+    'tarn-windows-setup-arm64.exe',
+    'tarn-windows-setup-arm64.exe.blockmap',
+    'tarn-macos-x64.zip',
+    'tarn-macos-x64.zip.blockmap',
+    'tarn-macos-arm64.zip',
+    'tarn-macos-arm64.zip.blockmap',
+    'tarn-macos-x64.dmg',
+    'tarn-macos-x64.dmg.blockmap',
+    'tarn-macos-arm64.dmg',
+    'tarn-macos-arm64.dmg.blockmap'
   ]
 }
 
@@ -160,7 +160,7 @@ async function main() {
   if (!token) {
     throw new Error('GH_TOKEN or GITHUB_TOKEN must be set')
   }
-  const repo = process.env.GITHUB_REPOSITORY || 'stablyai/orca'
+  const repo = process.env.GITHUB_REPOSITORY || 'tarn-ai/tarn'
   const result = await verifyRequiredReleaseAssets({ repo, tag, token })
   console.log(`Verified ${result.checked.length} required release assets for ${repo}@${tag}`)
 }

@@ -112,7 +112,7 @@ export function stubGitHub(
         : {
             ok: true,
             value: {
-              installUrl: 'https://github.com/apps/orca-ide/installations/new',
+              installUrl: 'https://github.com/apps/tarn/installations/new',
               account,
               ...(accounts ? { accounts } : {}),
               installations,

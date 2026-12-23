@@ -65,7 +65,7 @@ export function botChatMailReachNow(
   return { kind: 'reachable', title: live.conversationName ?? null, sessionId: live.sessionId }
 }
 
-/** One of a bot's chats that takes mail, by the id `orca bot chats` prints, with the session running
+/** One of a bot's chats that takes mail, by the id `tarn bot chats` prints, with the session running
  *  it now (a /clear moves it on); null when the bot has no such chat or it was closed. */
 export async function botChatTakingMail(
   runtime: Pick<

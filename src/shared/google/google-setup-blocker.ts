@@ -1,5 +1,5 @@
 // Where a bot's Google setup is stuck, and the one thing the owner can press to move it on. The setup
-// cards draw it and `orca bot google-setup show` prints it, so the bot names only buttons that exist.
+// cards draw it and `tarn bot google-setup show` prints it, so the bot names only buttons that exist.
 import type { GoogleAccountView, GoogleStatusView } from './google-connect-types'
 import { GOOGLE_CHOICE_SERVICES, type GoogleServiceChoice } from './google-scopes'
 import {
@@ -319,7 +319,7 @@ export function googleSetupBlockerLine(blocker: GoogleSetupBlocker): string {
     case 'needs-user':
       return blocker.note ?? `Your owner's turn: ${blocker.step}.`
     case 'no-key':
-      return "Orca needs the app's key first."
+      return "Tarn needs the app's key first."
     case 'key-gone':
       return "This app's key no longer works: it was removed in Google Cloud."
     case 'key-other-project':
@@ -335,6 +335,6 @@ export function googleSetupBlockerLine(blocker: GoogleSetupBlocker): string {
     case 'admin-blocked':
       return `The company's Google admin blocked ${googleSetupChoicesWords(blocker.services)}.`
     case 'check-failed':
-      return `Orca couldn't check ${googleSetupChoicesWords(blocker.services)}.`
+      return `Tarn couldn't check ${googleSetupChoicesWords(blocker.services)}.`
   }
 }

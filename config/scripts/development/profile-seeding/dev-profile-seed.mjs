@@ -43,7 +43,7 @@ const PROFILE_INDEX_FILE = 'orca-profile-index.json'
 const LEGACY_DATA_FILE = 'orca-data.json'
 const PROFILE_STATE_DATABASE_FILE = 'profile-state.db'
 const PROFILE_ID_PATTERN = /^[A-Za-z0-9._-]+$/
-export const SEED_RECEIPT_FILE = 'orca-dev-seed.json'
+export const SEED_RECEIPT_FILE = 'tarn-dev-seed.json'
 
 export function profileHasState(userDataPath) {
   return (
@@ -53,13 +53,13 @@ export function profileHasState(userDataPath) {
   )
 }
 
-/** Prefer orca-dev: dev builds share its safeStorage key, so its account session stays decryptable. */
+/** Prefer tarn-dev: dev builds share its safeStorage key, so its account session stays decryptable. */
 export function getDefaultSeedSource(env = process.env, platform = process.platform) {
   const devProfile = getSharedDevUserDataPath(env, platform)
   if (profileHasState(devProfile)) {
     return devProfile
   }
-  return path.join(getAppDataDir(env, platform), 'orca')
+  return path.join(getAppDataDir(env, platform), 'Tarn')
 }
 
 async function readProfileStateDatabaseDomains(databasePath) {
@@ -122,7 +122,7 @@ function isInside(parent, child) {
 // Seed legacy JSON for first-launch SQLite migration; never copy live databases or write to sourceDir.
 export async function seedDevProfile({ sourceDir, targetDir, report = console.error }) {
   if (!profileHasState(sourceDir)) {
-    throw new Error(`Seed source has no Orca profile state: ${sourceDir}`)
+    throw new Error(`Seed source has no Tarn profile state: ${sourceDir}`)
   }
   if (isInside(sourceDir, targetDir) || isInside(targetDir, sourceDir)) {
     throw new Error('Seed source and target must be separate directories')
@@ -167,7 +167,7 @@ export async function seedDevProfile({ sourceDir, targetDir, report = console.er
     profiles: seededProfiles
   })
   report(
-    `[orca-dev] Seeded ${targetDir} from ${sourceDir} (${seededProfiles.length || 'legacy'} profile(s))`
+    `[tarn-dev] Seeded ${targetDir} from ${sourceDir} (${seededProfiles.length || 'legacy'} profile(s))`
   )
 }
 
@@ -212,8 +212,8 @@ async function main() {
       [
         'Usage: pnpm dev:seed-profile [--from=<profile dir>] [--to=<profile dir>] [--reset]',
         '',
-        'Copies projects, workspaces, settings, SSH targets, and the Orca account session into an empty',
-        "dev profile. Default --from: orca-dev, else the installed app's profile. Default --to: this",
+        'Copies projects, workspaces, settings, SSH targets, and the Tarn account session into an empty',
+        "dev profile. Default --from: tarn-dev, else the installed app's profile. Default --to: this",
         "worktree's `pnpm dev` profile. --reset first deletes an existing per-worktree profile."
       ].join('\n')
     )
@@ -234,7 +234,7 @@ async function main() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   main().catch((error) => {
-    console.error(`[orca-dev] ${error.message}`)
+    console.error(`[tarn-dev] ${error.message}`)
     process.exitCode = 1
   })
 }

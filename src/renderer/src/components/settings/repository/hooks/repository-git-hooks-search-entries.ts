@@ -249,7 +249,7 @@ export function getRepositoryGitHooksSearchEntries(
               ),
               ...translateSearchKeyword(
                 'auto.components.settings.repository.search.bc7e504b8e',
-                '.orca/issue-command'
+                '.tarn/issue-command'
               )
             ]
           }

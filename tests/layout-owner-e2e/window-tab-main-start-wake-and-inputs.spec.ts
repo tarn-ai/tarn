@@ -335,7 +335,7 @@ test('a phone opening slept window agent and draft tabs wakes each once, through
 })
 
 const NEWER_PROTOCOL = PROTOCOL_VERSION + 1
-const BANNER_TITLE = 'This terminal was opened in a newer version of Orca'
+const BANNER_TITLE = 'This terminal was opened in a newer version of Tarn'
 
 function readDaemonPid(userDataDir: string): number | null {
   const pidPath = getDaemonPidPath(path.join(userDataDir, 'daemon'))

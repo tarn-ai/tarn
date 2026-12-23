@@ -15,7 +15,7 @@ const { validatePluginFile, pluginManifestWarnings, parsePluginFileText } = load
   'installation/plugin-file-validation.ts'
 )
 const { parsePluginManifest } = loadPluginSchemaModule('manifest/plugin-manifest.ts')
-// Why the CLI's main entry: `orca plugin validate` and `release-entry` run these same checks, and
+// Why the CLI's main entry: `tarn plugin validate` and `release-entry` run these same checks, and
 // the printed contentHash must be what Orca computes at install.
 const { pluginCatalogReleaseForHead } = loadPluginSchemaModule(
   '../../main/plugins/catalog/plugin-catalog-release-entry.ts'
@@ -23,11 +23,11 @@ const { pluginCatalogReleaseForHead } = loadPluginSchemaModule(
 const { validateDeclaredPluginArtifacts, validatePluginInstallContent } = loadPluginSchemaModule(
   '../../main/plugins/artifacts/plugin-artifact-validation.ts'
 )
-// Why shared: `orca plugin validate` runs these same host-call checks.
+// Why shared: `tarn plugin validate` runs these same host-call checks.
 const { validatePluginHostCalls } = loadPluginSchemaModule(
   '../../main/plugins/artifacts/plugin-host-call-validation.ts'
 )
-// Why shared: `orca plugin validate` runs these same strict artifact checks.
+// Why shared: `tarn plugin validate` runs these same strict artifact checks.
 const { strictPluginArtifactErrors, strictPluginArtifactWarnings } = loadPluginSchemaModule(
   'authoring/plugin-strict-artifact-checks.ts'
 )

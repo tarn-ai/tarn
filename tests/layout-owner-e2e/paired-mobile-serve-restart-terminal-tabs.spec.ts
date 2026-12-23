@@ -20,7 +20,7 @@ async function listedPtyIds(phone: PairedMobileClient, worktreeId: string): Prom
   return listed.ok ? terminalPtyIds(listed.result) : [`refused:${listed.error.code}`]
 }
 
-test('phone paired with orca serve keeps a terminal.create terminal across a serve restart', async ({
+test('phone paired with tarn serve keeps a terminal.create terminal across a serve restart', async ({
   testRepoPath
 }, testInfo) => {
   test.setTimeout(120_000)

@@ -44,7 +44,7 @@ export type BotAutomationSessions = {
       actsFor: BotConversationActsFor
     }
   ): Promise<BotRunSend>
-  /** One of the agent's chats by its id from `orca bot chats`; when it is gone, the `homeIfGone` Home
+  /** One of the agent's chats by its id from `tarn bot chats`; when it is gone, the `homeIfGone` Home
    *  Chat, else refused. */
   sendToBotChat(
     bot: Bot,

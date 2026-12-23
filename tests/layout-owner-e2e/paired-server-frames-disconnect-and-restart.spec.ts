@@ -1,5 +1,5 @@
 /**
- * Switch-on paired desktop + windowless `orca serve` (ORCA_LAYOUT_OWNER=main, ORCA_SERVER_LAYOUT_OWNER=main):
+ * Switch-on paired desktop + windowless `tarn serve` (ORCA_LAYOUT_OWNER=main, ORCA_SERVER_LAYOUT_OWNER=main):
  * 1) A CLI terminal created on an unopened workspace while the desktop is disconnected shows on
  *    reconnect with its output.
  * 2) A server restart while a tab is open on the desktop rebinds cleanly with no ghost or lost terminal.

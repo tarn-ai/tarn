@@ -45,7 +45,7 @@ export function requireSeam(
 }
 
 export const CONNECTOR_METHODS = [
-  // `orca bot reply`: the calling pane names its cloud conversation and turn; Orca Cloud posts it.
+  // `tarn bot reply`: the calling pane names its cloud conversation and turn; Orca Cloud posts it.
   defineMethod({
     name: 'connector.reply',
     permission: 'workspace',
@@ -146,7 +146,7 @@ export const CONNECTOR_METHODS = [
       return { ...sent.value, place: target.place }
     }
   }),
-  // `orca orchestration worker-start`: the thread a later turn of its own may tell, if it wants to.
+  // `tarn orchestration worker-start`: the thread a later turn of its own may tell, if it wants to.
   defineMethod({
     name: 'connector.wakeReplyPlace',
     permission: 'workspace',

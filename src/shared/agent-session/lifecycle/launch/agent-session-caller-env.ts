@@ -57,7 +57,7 @@ export const BOT_TOOLS_TOKEN_ENV = 'ORCA_BOT_TOOLS_TOKEN'
 /** A non-bot session's key to the relay for its host's MCP servers; it names no bot. */
 export const MCP_TOKEN_ENV = 'ORCA_MCP_TOKEN'
 
-/** Which runtime the `orca` CLI targets; an inherited one points a child's CLI at another Orca. */
+/** Which runtime the `tarn` CLI targets; an inherited one points a child's CLI at another Orca. */
 export const REMOTE_RUNTIME_SELECTOR_ENV_KEYS = [
   'ORCA_ENVIRONMENT',
   'ORCA_PAIRING_CODE',

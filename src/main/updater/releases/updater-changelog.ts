@@ -10,7 +10,7 @@ type ChangelogEntry = {
   releaseNotesUrl: string
 }
 
-const CHANGELOG_URL = 'https://orca.dev/changelog'
+const CHANGELOG_URL = 'https://github.com/tarn-ai/tarn/releases'
 
 function isValidEntry(entry: ChangelogEntry): boolean {
   return (

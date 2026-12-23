@@ -73,7 +73,7 @@ type Deps = {
 
 type OfferedTools = { tools: SessionMcpTools; bridged: readonly BotToolServer[] }
 
-/** Of what the pane runs: its servers as delivered, and the definitions behind its `orca mcp exec`
+/** Of what the pane runs: its servers as delivered, and the definitions behind its `tarn mcp exec`
  *  bridges, whose command or saved env can change while the bridge entry stays the same. */
 function fingerprintOf({ tools, bridged }: OfferedTools): string {
   return createHash('sha256')
@@ -232,7 +232,7 @@ export async function withTerminalMcpServers(
   ])
   if (skipped.length > 0) {
     console.warn(
-      `[mcp-servers] ${adapter.agent}'s own settings already have ${skipped.join(', ')}; this terminal uses those instead of Orca's`
+      `[mcp-servers] ${adapter.agent}'s own settings already have ${skipped.join(', ')}; this terminal uses those instead of Tarn's`
     )
   }
   if (tools.servers.length === 0) {
@@ -275,7 +275,7 @@ export async function withTerminalMcpServers(
   )
   if (!delivery.delivered) {
     console.warn(
-      `[mcp-servers] ${adapter.agent}'s terminal starts without Orca's servers: ${delivery.reason}`
+      `[mcp-servers] ${adapter.agent}'s terminal starts without Tarn's servers: ${delivery.reason}`
     )
     return { command: input.command, pane: pane(null) }
   }

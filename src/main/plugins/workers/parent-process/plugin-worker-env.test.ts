@@ -88,7 +88,7 @@ describe('buildPluginWorkerEnv', () => {
     })
   })
 
-  it('passes Windows profile folders so a worker can run the orca CLI', () => {
+  it('passes Windows profile folders so a worker can run the tarn CLI', () => {
     const env = buildPluginWorkerEnv(
       {
         AppData: 'C:\\Users\\ada\\AppData\\Roaming',
@@ -100,9 +100,9 @@ describe('buildPluginWorkerEnv', () => {
     expect(env.LOCALAPPDATA).toBe('C:\\Users\\ada\\AppData\\Local')
   })
 
-  it("points a worker's orca CLI at the profile Orca runs from", () => {
-    expect(buildPluginWorkerEnv(sessionEnv, 'linux', '/home/ada/.config/orca-dev')).toMatchObject({
-      ORCA_USER_DATA_PATH: '/home/ada/.config/orca-dev'
+  it("points a worker's tarn CLI at the profile Tarn runs from", () => {
+    expect(buildPluginWorkerEnv(sessionEnv, 'linux', '/home/ada/.config/tarn-dev')).toMatchObject({
+      ORCA_USER_DATA_PATH: '/home/ada/.config/tarn-dev'
     })
     expect(
       buildPluginWorkerEnv({ ...sessionEnv, ORCA_USER_DATA_PATH: '/tmp/profile' }, 'linux')

@@ -118,7 +118,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     if (screen && result.result.terminal.source === undefined) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Orca on the host, or drop --screen to read accumulated output deliberately.'
+        'This Tarn host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Tarn on the host, or drop --screen to read accumulated output deliberately.'
       )
     }
     printResult(result, json, formatTerminalRead)
@@ -195,7 +195,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       if (!status.result.runtime.reachable) {
         throw new RuntimeClientError(
           'runtime_unavailable',
-          'Orca could not verify --shell support on the execution host, so no terminal was created. Wait for the execution host to become reachable and retry.'
+          'Tarn could not verify --shell support on the execution host, so no terminal was created. Wait for the execution host to become reachable and retry.'
         )
       }
       if (
@@ -205,7 +205,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Orca host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Orca on the execution host.'
+          'This Tarn host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Tarn on the execution host.'
         )
       }
     }
@@ -250,7 +250,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       if (!status.result.runtime.reachable) {
         throw new RuntimeClientError(
           'runtime_unavailable',
-          'Orca could not verify --retry-split support on the execution host, so nothing was split. Wait for the execution host to become reachable and retry.'
+          'Tarn could not verify --retry-split support on the execution host, so nothing was split. Wait for the execution host to become reachable and retry.'
         )
       }
       if (
@@ -259,7 +259,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Orca host does not support --retry-split and would split again. Nothing was split; check `orca terminal list --json` for the pane instead.'
+          'This Tarn host does not support --retry-split and would split again. Nothing was split; check `tarn terminal list --json` for the pane instead.'
         )
       }
     }

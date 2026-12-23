@@ -3,7 +3,7 @@
 
 const JA_SENTENCE_CHAR = '[぀-ヿ一-龯、。・「」（）]'
 
-// Two-word commands (`git commit`, `orca terminal`) must keep their second word in Latin.
+// Two-word commands (`git commit`, `tarn terminal`) must keep their second word in Latin.
 const COMMAND_HEAD = '(?<!\\b(?:git|gh|glab|orca|npm|pnpm|npx|yarn|docker|kubectl) )'
 
 // #12113 stopped new damage; ~700 values still read "terminal を閉じる" and are healed here.
@@ -52,7 +52,7 @@ export const JA_PHRASE_FIXES = [
   { pattern: /会議/g, replacement: 'セッション', whenEnIncludes: 'session' },
   { pattern: /広報/g, replacement: 'PR', whenEnIncludes: 'PR' },
   { pattern: /端末/g, replacement: 'ターミナル', whenEnIncludes: 'erminal' },
-  { pattern: /シャチ:\/\//g, replacement: 'orca://', whenEnIncludes: 'orca://' },
+  { pattern: /シャチ:\/\//g, replacement: 'tarn://', whenEnIncludes: 'tarn://' },
   { pattern: /線形/g, replacement: 'Linear', whenEnIncludes: 'Linear' },
   { pattern: /グラフQL/g, replacement: 'GraphQL', whenEnIncludes: 'GraphQL' },
   { pattern: /不和/g, replacement: 'Discord', whenEnIncludes: 'Discord' },
@@ -60,7 +60,7 @@ export const JA_PHRASE_FIXES = [
   { pattern: /殺害/g, replacement: '終了中', whenEnIncludes: 'Killing' },
   { pattern: /殺す/g, replacement: '強制終了', whenEnIncludes: 'Kill' },
   { pattern: /皆殺し/g, replacement: 'すべて終了', whenEnIncludes: 'kill all' },
-  { pattern: /崩壊させる/g, replacement: '折りたたむ', whenEnIncludes: 'Collapse Orca' },
+  { pattern: /崩壊させる/g, replacement: '折りたたむ', whenEnIncludes: 'Collapse Tarn' },
   { pattern: /崩壊/g, replacement: '折りたたむ', whenEnIncludes: 'Collapse' },
   { pattern: /一般的な/g, replacement: '一般', whenEnIncludes: 'General' },
   { pattern: /高度な/g, replacement: '詳細設定', whenEnIncludes: 'Advanced' },
@@ -98,7 +98,7 @@ export const JA_PHRASE_FIXES = [
     replacement: 'マージされています',
     whenEnIncludes: 'already merged'
   },
-  { pattern: /再起動します/g, replacement: '再起動', whenEnIncludes: 'Restart Orca' },
+  { pattern: /再起動します/g, replacement: '再起動', whenEnIncludes: 'Restart Tarn' },
   { pattern: /オウムガイ/g, replacement: 'Nautilus', whenEnIncludes: 'Nautilus' },
   {
     pattern: /Kim サブスクリプション/g,

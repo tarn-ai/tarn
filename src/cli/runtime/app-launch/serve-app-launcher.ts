@@ -12,21 +12,15 @@ export function canStartOrcaServer(env: NodeJS.ProcessEnv): boolean {
   )
 }
 
-/** Linux installs the app's CLI as `orca-ide`: a bare `orca` there is often the screen reader. */
-export function appCliName(platform: NodeJS.Platform): string {
-  return platform === 'linux' ? 'orca-ide' : 'orca'
-}
-
 const NOT_AN_APP_CLI =
-  "This `orca` command isn't running from an installed Orca app. On a host Orca reaches over SSH, it belongs to that connection's server and can't start one of its own."
+  "This `tarn` command isn't running from an installed Tarn app. On a host Tarn reaches over SSH, it belongs to that connection's server and can't start one of its own."
 
-export function serverOnlyServeMessage(platform: NodeJS.Platform): string {
-  return `${NOT_AN_APP_CLI} Install the Orca app on this machine and run \`${appCliName(platform)} serve\` from a plain login shell, or set ORCA_APP_EXECUTABLE to the Orca app executable.`
+export function serverOnlyServeMessage(): string {
+  return `${NOT_AN_APP_CLI} Install the Tarn app on this machine and run \`tarn serve\` from a plain login shell, or set ORCA_APP_EXECUTABLE to the Tarn app executable.`
 }
 
-function serverOnlyServiceInstallMessage(platform: NodeJS.Platform): string {
-  const name = appCliName(platform)
-  return `Could not find the installed Orca app's \`${name}\` command on PATH. ${NOT_AN_APP_CLI} Install the Orca app on this machine, then run \`${name} serve service install\` from a plain login shell so the service uses the app's own profile, or pass --command <absolute path to the app's ${name}>.`
+function serverOnlyServiceInstallMessage(): string {
+  return `Could not find the installed Tarn app's \`tarn\` command on PATH. ${NOT_AN_APP_CLI} Install the Tarn app on this machine, then run \`tarn serve service install\` from a plain login shell so the service uses the app's own profile, or pass --command <absolute path to the app's tarn>.`
 }
 
 function isVersionScopedDir(dir: string, userData: string): boolean {
@@ -72,22 +66,21 @@ export function resolveServiceCommand(
     if (isVersionScopedDir(dirname(explicit), userData)) {
       throw new RuntimeClientError(
         'invalid_argument',
-        `--command points at a launcher tied to one Orca version, which the next update replaces: ${explicit}. Pass the installed Orca app's \`${appCliName(deps.platform)}\` instead.`
+        `--command points at a launcher tied to one Tarn version, which the next update replaces: ${explicit}. Pass the installed Tarn app's \`tarn\` instead.`
       )
     }
     return explicit
   }
-  const name = appCliName(deps.platform)
   for (const dir of (deps.env.PATH ?? '').split(delimiter).filter(isAbsolute)) {
     // Profile and AppImage launchers point at files that disappear with an update.
-    if (!isVersionScopedDir(dir, userData) && isExecutable(join(dir, name))) {
-      return join(dir, name)
+    if (!isVersionScopedDir(dir, userData) && isExecutable(join(dir, 'tarn'))) {
+      return join(dir, 'tarn')
     }
   }
   throw new RuntimeClientError(
     'cli_not_found',
     canStartOrcaServer(deps.env)
-      ? `Could not find the \`${name}\` command on PATH. Install it from Orca Settings, or pass --command <absolute path>.`
-      : serverOnlyServiceInstallMessage(deps.platform)
+      ? `Could not find the \`tarn\` command on PATH. Install it from Tarn Settings, or pass --command <absolute path>.`
+      : serverOnlyServiceInstallMessage()
   )
 }

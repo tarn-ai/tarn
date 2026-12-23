@@ -134,7 +134,7 @@ export async function launchPackagedPairedClient(args: {
     ])
     // A capability check against a missing list would pass vacuously.
     if (!status.capabilities) {
-      throw new Error(`packaged Orca ${version} reported no runtime capabilities`)
+      throw new Error(`packaged Tarn ${version} reported no runtime capabilities`)
     }
     const launched = app
     return {
@@ -236,7 +236,7 @@ export async function launchPackagedServeHost(executablePath: string): Promise<P
   const port = await reserveLoopbackPort()
   const launch = <T>(parseLine: (line: string) => T | null): Promise<ReadyProcess<T>> =>
     spawnUntilReady({
-      label: 'packaged orca serve',
+      label: 'packaged tarn serve',
       program: executablePath,
       args: [
         // Raw spawn needs --no-sandbox because extracted Linux chrome-sandbox lacks root ownership.

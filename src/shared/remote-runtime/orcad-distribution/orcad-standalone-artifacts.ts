@@ -3,7 +3,7 @@
 
 /** Native executable binaries across POSIX and Windows (`.exe`) for format/arch verification. */
 export function isOrcadNativeBinaryArtifact(filename: string): boolean {
-  return /(?:^|\/)(?:(?:orcad|rg|spawn-helper|orca-provider-exec|journal-file-lock|orca-terminal-host|orca-sidecar)|(?:orcad|rg|orca|orca-terminal-host|orca-sidecar|journal-file-lock)\.exe)$/.test(
+  return /(?:^|\/)(?:(?:orcad|rg|spawn-helper|orca-provider-exec|journal-file-lock|orca-terminal-host|orca-sidecar)|(?:orcad|rg|tarn|orca-terminal-host|orca-sidecar|journal-file-lock)\.exe)$/.test(
     filename
   )
 }
@@ -81,7 +81,7 @@ export function orcadStandaloneTargetNativeArtifacts(target: string): string[] {
       'windows-process-tree.node',
       'windows-security.node',
       'windows-registry.node',
-      'bin/orca.exe',
+      'bin/tarn.exe',
       'bin/conpty/conpty.dll',
       'bin/conpty/OpenConsole.exe'
     )

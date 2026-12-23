@@ -100,8 +100,8 @@ export async function dispatchTaskToWorker(params: {
     maxDepth: params.nestedWorkerMaxDepth
   })
 
-  // Dev workers need orca-dev to reach the dev socket.
-  const devMode = process.env.ORCA_USER_DATA_PATH?.includes('orca-dev')
+  // Dev workers need tarn-dev to reach the dev socket.
+  const devMode = process.env.ORCA_USER_DATA_PATH?.includes('tarn-dev')
   const cliTarget = runtime.getTerminalOrchestrationCliTarget?.(targetHandle)
   const preamble = buildDispatchPreamble({
     taskId: task.id,

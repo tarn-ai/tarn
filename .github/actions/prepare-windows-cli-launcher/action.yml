@@ -1,5 +1,5 @@
 name: Prepare the orcad Windows CLI launcher
-description: Compiles native/windows-cli-launcher for each requested arch into .build/windows-cli-launcher/<arch>/orca.exe.
+description: Compiles native/windows-cli-launcher for each requested arch into .build/windows-cli-launcher/<arch>/tarn.exe.
 
 inputs:
   arches:
@@ -39,6 +39,6 @@ runs:
         foreach ($arch in ($env:ARCHES -split ' ' | Where-Object { $_ })) {
           rustup target add $triples[$arch]
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node config/scripts/native-build/windows/build-windows-cli-launcher.mjs --arch $arch --output ".build/windows-cli-launcher/$arch/orca.exe"
+          node config/scripts/native-build/windows/build-windows-cli-launcher.mjs --arch $arch --output ".build/windows-cli-launcher/$arch/tarn.exe"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         }

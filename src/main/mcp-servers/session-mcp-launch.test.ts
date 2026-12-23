@@ -262,7 +262,7 @@ describe('the MCP servers a chat launches with', () => {
       listRepos: () => [
         {
           id: 'repo-1',
-          displayName: 'Orca',
+          displayName: 'Tarn',
           path: '/work/orca',
           badgeColor: '#000000',
           addedAt: 0
@@ -279,7 +279,7 @@ describe('the MCP servers a chat launches with', () => {
       listProjects: () => [
         {
           id: 'proj-1',
-          displayName: 'Orca Project',
+          displayName: 'Tarn Project',
           badgeColor: '#000000',
           sourceRepoIds: ['repo-1'],
           createdAt: 0,
@@ -495,7 +495,7 @@ describe('the MCP servers a chat launches with', () => {
 
     const bridge = (id: string) =>
       mcpAgentFileEntry(
-        { userDataPath, launcher: '/usr/local/bin/orca' },
+        { userDataPath, launcher: '/usr/local/bin/tarn' },
         id,
         'antigravity',
         'linux'
@@ -589,7 +589,7 @@ describe('the MCP servers a chat launches with', () => {
     )
   })
 
-  it('marks hostMcpConfigAbsent only when the non-bot host config file and .orca folder are absent', async () => {
+  it('marks hostMcpConfigAbsent only when the non-bot host config file and .tarn folder are absent', async () => {
     const neverConfigured = tempDir('mcp-host-absent-')
     const workspace = tempDir('mcp-workspace-')
     const absent = await sessionMcpLaunchTools(
@@ -622,9 +622,9 @@ describe('the MCP servers a chat launches with', () => {
     )
     expect(afterClear.tools.hostMcpConfigAbsent).toBe(false)
 
-    // Even if bot-tools.json was manually deleted, the .orca folder remains -> fail closed.
+    // Even if bot-tools.json was manually deleted, the .tarn folder remains -> fail closed.
     const deletedFile = tempDir('mcp-host-deleted-file-')
-    mkdirSync(join(deletedFile, '.orca'), { recursive: true })
+    mkdirSync(join(deletedFile, '.tarn'), { recursive: true })
     const afterDelete = await sessionMcpLaunchTools(
       null,
       session('antigravity', `repo-1::${workspace}`),
@@ -660,11 +660,11 @@ describe('the MCP servers a chat launches with', () => {
     )
     expect(orphanedBot.tools.hostMcpConfigAbsent).toBe(false)
 
-    // A symlinked (including dangling) workspace `.orca` component fails closed.
+    // A symlinked (including dangling) workspace `.tarn` component fails closed.
     const symlinkedWorkspace = tempDir('mcp-symlinked-orca-')
     symlinkSync(
       join(symlinkedWorkspace, 'missing-target'),
-      join(symlinkedWorkspace, '.orca'),
+      join(symlinkedWorkspace, '.tarn'),
       'junction'
     )
     const symlinked = await sessionMcpLaunchTools(
@@ -677,8 +677,8 @@ describe('the MCP servers a chat launches with', () => {
 
     // An unreadable or corrupt host list also fails closed.
     const corrupt = tempDir('mcp-host-corrupt-')
-    mkdirSync(join(corrupt, '.orca'), { recursive: true })
-    writeFileSync(join(corrupt, '.orca', 'bot-tools.json'), '{not-json')
+    mkdirSync(join(corrupt, '.tarn'), { recursive: true })
+    writeFileSync(join(corrupt, '.tarn', 'bot-tools.json'), '{not-json')
     const failed = await sessionMcpLaunchTools(
       null,
       session('antigravity', `repo-1::${workspace}`),

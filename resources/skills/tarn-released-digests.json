@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "jira-tickets": [
+      "77b8b88311ea6da73e297dfe13e1076b8be09d3c6b52a38d01f98a5e16befeed"
+    ],
+    "linear-tickets": [
+      "642c3520f9ff9e63c590dfa1f849755766e67d88a3c64b6d0e25edd477d59ddb"
+    ],
+    "orchestration": [
+      "e88f04fbaee4c58edb6b1c1cb5e2bfab63b027d483b36a8698a8a351797b1b64"
+    ],
+    "tarn-cli": [
+      "fbbcb33370b97f42684f2aecc54102ca4503ecd252ef3f7d4fd966ff37207588"
+    ],
+    "tarn-computer-use": [
+      "a05374f902fe59fb5e3efc5cf992002827a672428cc4766dee4acad1cbd4d5e0"
+    ],
+    "tarn-emulator": [
+      "d03e74ae799ff164b686e7ee41d97f441c0ea0587ab6df0e338a21068f861152"
+    ],
+    "tarn-emulator-android": [
+      "c1918a17a819f48549672220d7aabc83c98cdf6eede07d30428fbd86f247d273"
+    ],
+    "tarn-jira": [
+      "3a579500338da2cff36e024ada2a772d78233725187e7d0b553defeeae70b0aa"
+    ],
+    "tarn-linear": [
+      "944dd7dd4b3bb8777e715165175c889845ff5889fb9d4f91269d3cbd7904e373"
+    ],
+    "tarn-per-workspace-env": [
+      "5437bb9efcc1f785fb5304b7976d816d8882263c401d59f03a42ed4f62537646"
+    ],
+    "tarn-plugin-authoring": [
+      "ffcac0ce257c6973335b47ec474e11ebb6391cd76bcf02b31103f04fbfb9fe5b"
+    ]
+  }
+}

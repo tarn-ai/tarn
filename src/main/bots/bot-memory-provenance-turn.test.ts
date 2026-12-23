@@ -14,7 +14,7 @@ import { localBotHomeFilesystem } from './bot-home'
 import { createBotMemoryRecord } from './bot-memory-record'
 import { createBotTurnContext } from './bot-turn-context'
 
-const FOLDER = '/home/me/.orca/bots/scout'
+const FOLDER = '/home/me/.tarn/bots/scout'
 const MEMORY = join(FOLDER, 'MEMORY.md')
 
 const said = (
@@ -151,7 +151,7 @@ function bot(memory: string) {
     read: () => files.get(MEMORY) ?? '',
     write: (text: string) => files.set(MEMORY, text),
     remove: () => files.delete(MEMORY),
-    /** Forget, as Settings runs it, or as a chat's own `orca bot memory forget` does. */
+    /** Forget, as Settings runs it, or as a chat's own `tarn bot memory forget` does. */
     forget: (fact: string, sessionId?: string) =>
       record.forget(
         'bot-1',
@@ -174,7 +174,7 @@ describe('where memories came from', () => {
     const chat = conversation('s1')
     await chat.started()
     write('- 2026-10-31 deploys at noon\n- 2026-10-01 owner fact\n')
-    await chat.ended(said('[Orca event]', { memorySource: 'Webhook deploys' }), edits('x'))
+    await chat.ended(said('[Tarn event]', { memorySource: 'Webhook deploys' }), edits('x'))
 
     expect(read()).toBe(
       '- 2026-10-31 deploys at noon · from: Webhook deploys\n- 2026-10-01 owner fact\n'
@@ -509,7 +509,7 @@ describe('a chat hears of MEMORY.md edited outside it', () => {
     const forgetCommand: AgentJournalItemBody = {
       kind: 'tool-call',
       name: 'Bash',
-      input: { command: 'orca bot memory forget --fact "owner fact"' },
+      input: { command: 'tarn bot memory forget --fact "owner fact"' },
       state: 'completed'
     }
     expect(await forget('owner fact', 's1')).toBe(true)

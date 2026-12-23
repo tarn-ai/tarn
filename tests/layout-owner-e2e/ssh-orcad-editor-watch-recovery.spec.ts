@@ -63,11 +63,11 @@ for (const recovery of ['conversion', 'server restart'] as const) {
         await ready
         const serverPids = (): string =>
           execute(
-            'for f in /root/.orca-remote/orcad-*/.orcad-pid; do pid=$(cat "$f" 2>/dev/null) && kill -0 "$pid" 2>/dev/null && echo "$pid"; done; true'
+            'for f in /root/.tarn-remote/orcad-*/.orcad-pid; do pid=$(cat "$f" 2>/dev/null) && kill -0 "$pid" 2>/dev/null && echo "$pid"; done; true'
           ).trim()
         const before = serverPids()
         expect(before).toMatch(/^\d+$/)
-        execute('kill -TERM $(cat /root/.orca-remote/orcad-*/.orcad-pid)')
+        execute('kill -TERM $(cat /root/.tarn-remote/orcad-*/.orcad-pid)')
         await expect.poll(serverPids, { timeout: 30_000 }).toBe('')
         console.log('[managed-server-terminated]', before)
       }
@@ -95,7 +95,7 @@ for (const recovery of ['conversion', 'server restart'] as const) {
           .toContain(updatedMarker)
         console.log(
           '[managed-server-restarted]',
-          execute('cat /root/.orca-remote/orcad-*/.orcad-pid').trim()
+          execute('cat /root/.tarn-remote/orcad-*/.orcad-pid').trim()
         )
       }
       const content = await serverCall(page, environmentId, 'files.read', {

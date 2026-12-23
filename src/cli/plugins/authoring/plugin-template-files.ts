@@ -1,4 +1,4 @@
-/** File helpers shared by the `orca plugin create` templates. */
+/** File helpers shared by the `tarn plugin create` templates. */
 
 import { localPluginPublisher } from '../../../shared/plugins/installation/plugin-publisher-derivation'
 import { PLUGIN_DERIVED_PUBLISHER_SINCE } from '../../../shared/plugins/manifest/plugin-schema-field-docs'
@@ -50,19 +50,19 @@ ${body}
 ## Develop
 
 \`\`\`sh
-orca plugin validate .
-orca plugin dev watch .    # loads this folder into Orca and prints its logs and reloads; Ctrl-C unloads it
+tarn plugin validate .
+tarn plugin dev watch .    # loads this folder into Tarn and prints its logs and reloads; Ctrl-C unloads it
 \`\`\`
 
-Orca names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
+Tarn names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
 its repository, or \`local\` for a folder. See
-https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md.
+https://github.com/tarn-ai/tarn/blob/main/docs/reference/plugin-authoring.md.
 `
 }
 
 // Why -text: Git must not rewrite line endings, or the content hash differs per checkout.
-// `.orca/` holds the typings `orca plugin types` writes; they are regenerated, never committed.
+// `.tarn/` holds the typings `tarn plugin types` writes; they are regenerated, never committed.
 export const COMMON_FILES = {
   '.gitattributes': '* -text\n',
-  '.gitignore': 'node_modules/\n.orca/\n'
+  '.gitignore': 'node_modules/\n.tarn/\n'
 }

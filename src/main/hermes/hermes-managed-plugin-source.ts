@@ -10,7 +10,7 @@ import {
 } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 
 export const HERMES_PLUGIN_NAME = 'orca-status'
-export const HERMES_PLUGIN_MARKER = 'Managed by Orca. Do not edit; changes may be overwritten.'
+export const HERMES_PLUGIN_MARKER = 'Managed by Tarn. Do not edit; changes may be overwritten.'
 
 export const HERMES_EVENTS = [
   'on_session_start',
@@ -38,7 +38,7 @@ export const HERMES_CLIENT_ENV_PASSTHROUGH: readonly string[] = [
 
 // Hermes emits ~500 bytes of bash save/restore per registered session env name, which overflows
 // Windows Git Bash's ~8 KiB -c limit when all 14 ORCA_* names are registered (#51914).
-// Pass only the token and CLI launcher here; `orca` reads the rest from the session file.
+// Pass only the token and CLI launcher here; `tarn` reads the rest from the session file.
 export const HERMES_SESSION_ENV_NAMES: readonly string[] = [
   ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
   'ORCA_CLI_COMMAND'
@@ -55,8 +55,8 @@ export function getPluginManifest(): string {
     `# ${HERMES_PLUGIN_MARKER}`,
     `name: ${HERMES_PLUGIN_NAME}`,
     'version: 1.0.0',
-    'description: "Reports Hermes Agent lifecycle events to Orca and runs each Orca chat\'s tools as that chat."',
-    'author: "Orca"',
+    'description: "Reports Hermes Agent lifecycle events to Tarn and runs each Tarn chat\'s tools as that chat."',
+    'author: "Tarn"',
     'kind: standalone',
     'provides_hooks:',
     ...HERMES_EVENTS.map((event) => `  - ${event}`),
@@ -101,14 +101,14 @@ except ImportError:
     _bound_session_value = None
 
 EVENTS = ${JSON.stringify(HERMES_EVENTS)}
-# Why: the gateway runs every chat's tools, so its own environment names no chat. Orca writes each
+# Why: the gateway runs every chat's tools, so its own environment names no chat. Tarn writes each
 # chat's here, by Hermes session id; only these names go through Hermes' bash wrapper (Windows'
-# bash -c caps at ~8 KiB), and \`orca\` loads the rest from the session file before connecting.
+# bash -c caps at ~8 KiB), and \`tarn\` loads the rest from the session file before connecting.
 SESSION_ENV_NAMES = ${JSON.stringify(HERMES_SESSION_ENV_NAMES)}
 # <home>/plugins/orca-status/__init__.py -> <home>/<sessions dir>
 SESSION_ENV_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "${HERMES_SESSION_ENV_DIR}")
 # Why: under \`plugins.isolation: host\` Hermes loads plugins in a child, so the mark name pairs the
-# served gateway pid with this writer's pid; Orca filters by served pid without reading other marks.
+# served gateway pid with this writer's pid; Tarn filters by served pid without reading other marks.
 _LOADED_SUFFIX = (
     "%d-%d" % (os.getppid(), os.getpid())
     if os.environ.get("HERMES_PLUGIN_HOST_PROCESS") == "1"
@@ -306,10 +306,10 @@ def _make_hook(event_name: str) -> Callable[..., None]:
 def register(ctx: Any) -> None:
     for event_name in EVENTS:
         ctx.register_hook(event_name, _make_hook(event_name))
-    # Hermes before 0.23.1 has no per-session env: its chats' tools keep no Orca identity.
+    # Hermes before 0.23.1 has no per-session env: its chats' tools keep no Tarn identity.
     if not hasattr(ctx, "register_session_env"):
         return
-    # Orca reads this process's mark to know its tools get this plugin's session env, so the mark
+    # Tarn reads this process's mark to know its tools get this plugin's session env, so the mark
     # exists only while the env is registered: gone before a retry, and when Hermes unloads it.
     _unmark_loaded()
     try:

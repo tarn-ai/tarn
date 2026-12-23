@@ -7,8 +7,8 @@ import { spec, WORKER_ONLY } from './plugin-host-method-spec'
 
 /**
  * Orca state and actions a full-access worker cannot reach from Node: its workspaces, terminals
- * and agents. Each runs the runtime method the `orca` CLI runs, on the host that owns the
- * workspace (local, WSL or SSH), so a mod acts exactly as `orca terminal create` would.
+ * and agents. Each runs the runtime method the `tarn` CLI runs, on the host that owns the
+ * workspace (local, WSL or SSH), so a mod acts exactly as `tarn terminal create` would.
  */
 
 /** Provisional release floor for host API 1.7, for plugins that require it in `engines.orca`
@@ -259,7 +259,7 @@ const commandsRunResult = lazyZodSchema(() => z.object({ ran: z.literal(true) })
 export const PLUGIN_WORKSPACE_ACTIONS_API = {
   'workspace.list': spec({
     summary:
-      "Lists every workspace, Git worktrees and folders, on every host Orca reaches; `includeStatus` (host API 1.7) adds each one's agent status. `hostId` is the host a row records (`local`, `ssh:…`, `runtime:…`), or null when it records none, as for a project-group folder on this machine.",
+      "Lists every workspace, Git worktrees and folders, on every host Tarn reaches; `includeStatus` (host API 1.7) adds each one's agent status. `hostId` is the host a row records (`local`, `ssh:…`, `runtime:…`), or null when it records none, as for a project-group folder on this machine.",
     since: 3,
     scope: 'any-workspace',
     capability: 'workspace:read',
@@ -281,7 +281,7 @@ export const PLUGIN_WORKSPACE_ACTIONS_API = {
   }),
   'workspace.open': spec({
     summary:
-      'Shows a workspace in Orca, as clicking it in the sidebar does; a folder workspace needs the desktop app.',
+      'Shows a workspace in Tarn, as clicking it in the sidebar does; a folder workspace needs the desktop app.',
     since: 3,
     scope: 'any-workspace',
     capability: 'workspace:write',
@@ -292,7 +292,7 @@ export const PLUGIN_WORKSPACE_ACTIONS_API = {
   }),
   'workspace.rename': spec({
     summary:
-      "Renames a workspace in Orca's sidebar, as renaming it by hand does; the name stays until it is renamed again.",
+      "Renames a workspace in Tarn's sidebar, as renaming it by hand does; the name stays until it is renamed again.",
     since: 5,
     scope: 'any-workspace',
     capability: 'workspace:write',
@@ -334,7 +334,7 @@ export const PLUGIN_WORKSPACE_ACTIONS_API = {
   }),
   'editor.open': spec({
     summary:
-      "Opens a file of a workspace in an editor tab of Orca's window; desktop app only. `workspace.open` shows the workspace.",
+      "Opens a file of a workspace in an editor tab of Tarn's window; desktop app only. `workspace.open` shows the workspace.",
     since: 3,
     scope: 'any-workspace',
     capability: 'workspace:write',
@@ -345,7 +345,7 @@ export const PLUGIN_WORKSPACE_ACTIONS_API = {
   }),
   'commands.run': spec({
     summary:
-      "Runs one of Orca's built-in actions in its window, never a plugin's replacement of it; desktop app only.",
+      "Runs one of Tarn's built-in actions in its window, never a plugin's replacement of it; desktop app only.",
     since: 3,
     scope: 'desktop',
     capability: 'workspace:write',

@@ -1,5 +1,5 @@
 /**
- * A switch-on desktop paired to a switch-on `orca serve` reports the group it shows in each server
+ * A switch-on desktop paired to a switch-on `tarn serve` reports the group it shows in each server
  * workspace its frames draw (`layout.reportView`), so a file the CLI opens on the server lands in
  * that group, whichever of the workspace's groups the server's saved view names (H5c-v).
  *

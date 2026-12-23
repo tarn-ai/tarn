@@ -9,8 +9,8 @@ describe('Claude PreToolUse hook timeout', () => {
   afterEach(() => hostPlatform && Object.defineProperty(process, 'platform', hostPlatform))
 
   // Claude refuses the tool call when the entry times out, so it must outlast the script's wait for Orca.
-  it('leaves at least 10 s past the POSIX script wait for Orca to answer', () => {
-    const scriptPath = '/home/u/.orca/agent-hooks/claude-hook.sh'
+  it('leaves at least 10 s past the POSIX script wait for Tarn to answer', () => {
+    const scriptPath = '/home/u/.tarn/agent-hooks/claude-hook.sh'
 
     expect(getManagedEventHook('PreToolUse', scriptPath).timeout).toBeGreaterThanOrEqual(
       CLAUDE_PRE_TOOL_USE_ANSWER_WAIT_SECONDS + 10

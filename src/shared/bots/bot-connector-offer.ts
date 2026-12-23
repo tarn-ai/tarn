@@ -1,4 +1,4 @@
-// The Connect card a bot asks Orca to put in its chat (`orca bot connectors --offer`). Older clients and
+// The Connect card a bot asks Orca to put in its chat (`tarn bot connectors --offer`). Older clients and
 // the phone paint its `text` as a plain line.
 import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
@@ -70,15 +70,15 @@ export function connectorOfferText(
   if (offer.signIn || offer.source === 'webhook') {
     const steps = serverSignInSteps(server, botName, 'owner')
     return steps
-      ? `${signInWhat(offer.source)} need Orca Cloud sign-in on ${server}. ${steps} Then tell ${botName}.`
-      : `${signInWhat(offer.source)} need Orca Cloud sign-in. Sign in to Orca Cloud on your computer, then tell ${botName}.`
+      ? `${signInWhat(offer.source)} need Tarn Cloud sign-in on ${server}. ${steps} Then tell ${botName}.`
+      : `${signInWhat(offer.source)} need Tarn Cloud sign-in. Sign in to Tarn Cloud on your computer, then tell ${botName}.`
   }
   const name = CONNECTOR_OFFER_NAMES[offer.source]
   if (offer.addAccess && offer.source !== 'google') {
-    return `${botName} asks to add ${addAccessWhat(offer.source)}. Add them from ${name} on ${botName}'s page in Orca on your computer.`
+    return `${botName} asks to add ${addAccessWhat(offer.source)}. Add them from ${name} on ${botName}'s page in Tarn on your computer.`
   }
   const what = offer.workspace ? `${name} (${offer.workspace})` : name
-  return `${botName} asks to connect ${what}. Connect it from Add connector on ${botName}'s page in Orca on your computer.`
+  return `${botName} asks to connect ${what}. Connect it from Add connector on ${botName}'s page in Tarn on your computer.`
 }
 
 export function connectorOfferBody(
@@ -142,7 +142,7 @@ export function signInOfferReply(
   if (status === undefined) {
     return {
       offered: false,
-      message: `${thisHost(server)} has no Orca Cloud connection, so it can't make webhooks; no card was shown.`
+      message: `${thisHost(server)} has no Tarn Cloud connection, so it can't make webhooks; no card was shown.`
     }
   }
   if (!signedOut) {
@@ -151,11 +151,11 @@ export function signInOfferReply(
       status === 'ok'
         ? 'Set up the webhook again.'
         : status === 'unreachable'
-          ? "It can't reach Orca Cloud right now; set up the webhook again once it can."
-          : 'Orca Cloud refuses its link right now; tell your owner instead of trying again.'
+          ? "It can't reach Tarn Cloud right now; set up the webhook again once it can."
+          : 'Tarn Cloud refuses its link right now; tell your owner instead of trying again.'
     return {
       offered: false,
-      message: `${thisHost(server)} is signed in to Orca Cloud, so webhooks need no card; no card was shown. ${why}`
+      message: `${thisHost(server)} is signed in to Tarn Cloud, so webhooks need no card; no card was shown. ${why}`
     }
   }
   return {
@@ -184,12 +184,12 @@ export function connectorOfferReply(
     return {
       offered: true,
       addAccess: true,
-      message: `${name} is already connected. Your owner now sees a card in this chat to add ${addAccessWhat(source)}${workspace ? ` (${workspace})` : ''}; don't ask which. Before using a new one, check with \`orca bot connectors\`.`
+      message: `${name} is already connected. Your owner now sees a card in this chat to add ${addAccessWhat(source)}${workspace ? ` (${workspace})` : ''}; don't ask which. Before using a new one, check with \`tarn bot connectors\`.`
     }
   }
   return {
     offered: true,
-    message: `Your owner now sees a Connect card for ${name}${workspace ? ` (${workspace})` : ''} in this chat; it turns to Connected once they connect it.${CONNECTOR_OFFER_NO_DIRECTIONS} Before using it, check with \`orca bot connectors\`.`
+    message: `Your owner now sees a Connect card for ${name}${workspace ? ` (${workspace})` : ''} in this chat; it turns to Connected once they connect it.${CONNECTOR_OFFER_NO_DIRECTIONS} Before using it, check with \`tarn bot connectors\`.`
   }
 }
 

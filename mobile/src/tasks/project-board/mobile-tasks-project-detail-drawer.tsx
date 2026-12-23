@@ -281,7 +281,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                     ? undefined
                     : t(
                         'tasks.projectDetailDrawer.mergeRepositoryRequirement',
-                        'Merge requires this repository in Orca.'
+                        'Merge requires this repository in Tarn.'
                       )
                 }
                 leading={<GitBranch size={16} color={colors.textPrimary} />}

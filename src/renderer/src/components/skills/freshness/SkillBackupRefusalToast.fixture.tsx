@@ -49,14 +49,14 @@ const movedAside = result({
   }
 })
 const putBack = result({
-  'orca-cli': {
-    path: `${SKILLS}/orca-cli`,
+  'tarn-cli': {
+    path: `${SKILLS}/tarn-cli`,
     kind: 'keep',
     status: 'failed',
     error: 'EXDEV',
     currentConfirmed: true,
     backupRefusal: {
-      path: '/Users/sam/.gemini/skills/orca-cli',
+      path: '/Users/sam/.gemini/skills/tarn-cli',
       source: 'in-place',
       onlyNotice: true
     }

@@ -386,7 +386,7 @@ var PLUGIN_DECLARATIVE_MESSAGES = {
   persist: "ui.persist",
   /** guest → host, `{ document, entries: [{ key, version, value? }] }`: keyed memory atoms changed. */
   retain: "ui.retain",
-  /** host → guest, `{ document }`: remember every atom's value before `orca plugin shot --act`. */
+  /** host → guest, `{ document }`: remember every atom's value before `tarn plugin shot --act`. */
   snapshot: "ui.snapshot",
   /** host → guest, `{ document }`: put the atoms back to the last `ui.snapshot`. */
   restore: "ui.restore"
@@ -686,9 +686,7 @@ function evaluateOrcaTree(component, editsSeen = /* @__PURE__ */ new Map()) {
   }
   function hostNode(type, props, key, parentPath, depth) {
     if (!/^[A-Z]/.test(type)) {
-      throw new TypeError(
-        `<${type.slice(0, 64)}> is not an Orca component; panels never render DOM`
-      );
+      throw new TypeError(`<${type.slice(0, 64)}> is not a Tarn component; panels never render DOM`);
     }
     const path = `${parentPath}/${key}`;
     const wireProps = {};
@@ -1341,7 +1339,7 @@ function hostError(code, message) {
   return Object.assign(new Error(message), { code, retryable: code === "timeout" });
 }
 function unavailable(what) {
-  return Promise.reject(hostError("unavailable", `${what} is not available in this Orca`));
+  return Promise.reject(hostError("unavailable", `${what} is not available in this Tarn`));
 }
 function isComponentTag(name) {
   return Object.hasOwn(PLUGIN_DECLARATIVE_COMPONENT_PROPS, name);
@@ -1434,7 +1432,7 @@ function createOrcaSdk(source) {
 // src/shared/plugins/declarative/runtime/declarative-data-sdk.ts
 function unavailable2(what) {
   return Promise.reject(
-    Object.assign(new Error(`${what} is not available in this Orca`), {
+    Object.assign(new Error(`${what} is not available in this Tarn`), {
       code: "unavailable",
       retryable: false
     })

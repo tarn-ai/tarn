@@ -22,7 +22,7 @@ export function pluginInstallErrorMessage(cause: unknown): string {
   if (detail.includes('requires orca')) {
     return translate(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Orca version.'
+      'This plugin requires a different Tarn version.'
     )
   }
   if (/(symlink|outside|absolute|path traversal|drive prefix)/.test(detail)) {
@@ -34,22 +34,22 @@ export function pluginInstallErrorMessage(cause: unknown): string {
   if (/(exceeds|too many)/.test(detail)) {
     return translate(
       'auto.components.settings.pluginError.installLimit',
-      "The plugin exceeds Orca's install size or file-count limits."
+      "The plugin exceeds Tarn's install size or file-count limits."
     )
   }
   if (detail.includes('moved after it was checked')) {
     return translate(
       'auto.components.settings.pluginError.installGitMoved',
-      'The repository changed after Orca checked it. Try again.'
+      'The repository changed after Tarn checked it. Try again.'
     )
   }
   // Why: a fork of an official template keeps its reserved id/publisher, and this refusal used to
   // fall through to a generic failure with no hint to rename (#12598). Checked before the Git
   // heuristic because a reserved key such as `github.x` contains "git".
-  if (detail.includes('reserved for official orca plugins')) {
+  if (detail.includes('reserved for official tarn plugins')) {
     return translate(
       'auto.components.settings.pluginError.installReservedIdentity',
-      'This plugin uses a name reserved for official Orca plugins, which install only from Orca’s catalog. For your own copy or fork, change "id" in orca-plugin.json so it doesn’t start with "orca-", and set "publisher" to your own name.'
+      'This plugin uses a name reserved for official Tarn plugins, which install only from Tarn’s catalog. For your own copy or fork, change "id" in orca-plugin.json so it doesn’t start with "orca-", and set "publisher" to your own name.'
     )
   }
   if (/(git|repository|fetch|clone|checkout|remote)/.test(detail)) {
@@ -75,7 +75,7 @@ export function invalidPluginErrorMessage(
   if (installed && !detail.includes('requires orca')) {
     return t(
       'auto.components.settings.pluginError.installedManifestUnloadable',
-      "This version can't load in this Orca. Update or reinstall it."
+      "This version can't load in this Tarn. Update or reinstall it."
     )
   }
   if (detail.includes('missing orca-plugin.json')) {
@@ -99,7 +99,7 @@ export function invalidPluginErrorMessage(
   if (detail.includes('requires orca')) {
     return t(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Orca version.'
+      'This plugin requires a different Tarn version.'
     )
   }
   return t(

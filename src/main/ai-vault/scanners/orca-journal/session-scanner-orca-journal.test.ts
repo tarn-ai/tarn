@@ -194,7 +194,7 @@ function seedJournalDb(dbPath: string, chats: readonly SeedChat[]): void {
   }
 }
 
-describe('Orca journal session scanner & search indexing', () => {
+describe('Tarn journal session scanner & search indexing', () => {
   let root: string
 
   beforeEach(async () => {
@@ -359,7 +359,7 @@ describe('Orca journal session scanner & search indexing', () => {
     ])
   })
 
-  it('deduplicates against native Devin transcripts and prefers Orca journal over Cursor ACP metadata-only store.db', async () => {
+  it('deduplicates against native Devin transcripts and prefers Tarn journal over Cursor ACP metadata-only store.db', async () => {
     const roots = isolatedScanRoots(root)
     const worktreePath = join(root, 'repo-dedup')
     const nativeDevinId = 'devin-cli-transcript-1'
@@ -766,7 +766,7 @@ describe('Orca journal session scanner & search indexing', () => {
     }
   })
 
-  it('suppresses unowned and unprojected Orca journal hits before relay redaction strips filePath', async () => {
+  it('suppresses unowned and unprojected Tarn journal hits before relay redaction strips filePath', async () => {
     const dbPath = '/tmp/agent-sessions.sqlite'
     const journalPath = `${dbPath}#orca-journal:orca-mobile-deleted`
     const nativePath = '/tmp/.claude/projects/ws/native-1.jsonl'

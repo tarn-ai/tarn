@@ -93,7 +93,7 @@ export type BotsRootPaths = {
 // A shared-home SSH server's per-machine data root, `~/.orca-<machine key prefix>`.
 const MACHINE_DATA_ROOT = /^\.orca-[a-f0-9]{8}$/u
 
-/** The hidden Bots project group's folder: `~/.orca/bots` for every profile a real setup runs on
+/** The hidden Bots project group's folder: `~/.tarn/bots` for every profile a real setup runs on
  *  (desktop, shared dev, orcad's defaults, shared-home servers), `<userData>/bots` for any other
  *  data folder, so isolated runs never write into the real setup. */
 export function botsRootFolder(paths: BotsRootPaths = currentBotsRootPaths()): string {
@@ -101,16 +101,16 @@ export function botsRootFolder(paths: BotsRootPaths = currentBotsRootPaths()): s
   const comparable = (path: string) => normalizeRuntimePathForComparison(path).toLowerCase()
   const userData = comparable(paths.userData)
   const standardProfiles = [
-    join(paths.appData, 'orca'),
-    join(paths.appData, 'orca-dev'),
-    join(paths.home, '.orca'),
-    ...(paths.xdgDataHome ? [join(paths.xdgDataHome, 'Orca')] : [])
+    join(paths.appData, 'Tarn'),
+    join(paths.appData, 'tarn-dev'),
+    join(paths.home, '.tarn'),
+    ...(paths.xdgDataHome ? [join(paths.xdgDataHome, 'Tarn')] : [])
   ].map(comparable)
   const machineDataRoot =
     comparable(dirname(paths.userData)) === comparable(paths.home) &&
     MACHINE_DATA_ROOT.test(basename(userData))
   return standardProfiles.includes(userData) || machineDataRoot
-    ? join(paths.home, '.orca', 'bots')
+    ? join(paths.home, '.tarn', 'bots')
     : join(paths.userData, 'bots')
 }
 
@@ -161,13 +161,13 @@ export function generatedBotHomeFiles(bot: Bot): BotHomeFile[] {
       text: [
         `# ${bot.name}`,
         '',
-        `You are ${bot.name}, a bot that runs in Orca. This folder is your home.`,
+        `You are ${bot.name}, a bot that runs in Tarn. This folder is your home.`,
         '',
         '- SOUL.md says who you are and how you work. Change it only when your owner asks.',
         '- MEMORY.md is your memory: one line per fact, details in memory/<topic>.md.',
-        `- Keep it current: date new lines, never store secrets. Remove or replace a line with \`orca bot memory forget --fact '<its words>'\` (single quotes, so the shell runs nothing in them; ${BOT_SHELL_QUOTING}); a line taken out any other way is put back.`,
+        `- Keep it current: date new lines, never store secrets. Remove or replace a line with \`tarn bot memory forget --fact '<its words>'\` (single quotes, so the shell runs nothing in them; ${BOT_SHELL_QUOTING}); a line taken out any other way is put back.`,
         '',
-        'Orca writes this file, CLAUDE.md and bot.json; edits to them are replaced.',
+        'Tarn writes this file, CLAUDE.md and bot.json; edits to them are replaced.',
         ''
       ].join('\n')
     },

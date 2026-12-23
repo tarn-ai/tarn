@@ -127,7 +127,7 @@ const BOT_CHATS_OPEN_METHOD = defineMethod({
     const chat = await botChatForOpen(runtime, bot, chatId)
     if (!chat) {
       throw new InvalidArgumentError(
-        `${bot.name} has no chat ${chatId}. \`orca bot chats --bot ${bot.name} --all\` lists them.`
+        `${bot.name} has no chat ${chatId}. \`tarn bot chats --bot ${bot.name} --all\` lists them.`
       )
     }
     const provider = readAgentSessionRecordStore()?.getRecord(chat.sessionId)?.provider

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { BundledSkillOpOutcome } from './bundled-skill-plan'
 import { summarizeBundledSkillOutcomes } from './bundled-skill-summary'
 
-const shared = '/fixture-home/.agents/skills/orca-cli'
-const agent = '/fixture-home/.claude/skills/orca-cli'
+const shared = '/fixture-home/.agents/skills/tarn-cli'
+const agent = '/fixture-home/.claude/skills/tarn-cli'
 const backup = '/fixture-home/.agents/.orca-skill-backups/orca-cli-backup'
 const replaced: BundledSkillOpOutcome = { path: shared, kind: 'replace', status: 'done' }
 const linked: BundledSkillOpOutcome = { path: agent, kind: 'link', status: 'done' }
@@ -12,7 +12,7 @@ const restored: BundledSkillOpOutcome = { path: shared, kind: 'restore', status:
 function summarize(...ops: BundledSkillOpOutcome[]) {
   return summarizeBundledSkillOutcomes({
     scope: 'global',
-    skills: [{ name: 'orca-cli', status: 'ran', ops }]
+    skills: [{ name: 'tarn-cli', status: 'ran', ops }]
   })
 }
 
@@ -38,12 +38,12 @@ describe('summarizeBundledSkillOutcomes changedCount', () => {
       summarizeBundledSkillOutcomes({
         scope: 'global',
         skills: [
-          { name: 'orca-cli', status: 'ran', ops: [replaced, linked] },
+          { name: 'tarn-cli', status: 'ran', ops: [replaced, linked] },
           {
-            name: 'orca-linear',
+            name: 'tarn-linear',
             status: 'ran',
             ops: [
-              { path: '/fixture-home/.agents/skills/orca-linear', kind: 'link', status: 'done' }
+              { path: '/fixture-home/.agents/skills/tarn-linear', kind: 'link', status: 'done' }
             ]
           }
         ]
@@ -105,7 +105,7 @@ describe('summarizeBundledSkillOutcomes changedCount', () => {
     expect(
       summarizeBundledSkillOutcomes({
         scope: 'global',
-        skills: [{ name: 'orca-cli', status, ops: [] }]
+        skills: [{ name: 'tarn-cli', status, ops: [] }]
       })
     ).toMatchObject({
       changedCount: 0,

@@ -17,9 +17,9 @@ import {
 skipUnlessManagedDockerHost()
 test.skip(process.platform === 'win32', 'The Docker SSH host uses POSIX tooling')
 
-const DEVICES = '/root/.orca/orca-devices.json'
-const KEYPAIR = '/root/.orca/orca-e2ee-keypair.json'
-const KILL_ORCAD = 'kill -TERM $(cat /root/.orca-remote/orcad-*/.orcad-pid)'
+const DEVICES = '/root/.tarn/orca-devices.json'
+const KEYPAIR = '/root/.tarn/orca-e2ee-keypair.json'
+const KILL_ORCAD = 'kill -TERM $(cat /root/.tarn-remote/orcad-*/.orcad-pid)'
 // Ids only: the rows also hold device tokens, which must stay out of CI logs.
 const DEVICE_IDS =
   `node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))` +
@@ -131,7 +131,7 @@ test('a server that now holds another host key is never paired, and connecting s
 
 // Restart behind the network cut so the first client observation is the refusal from the deliberately staged offer.
 const CAPTURE_LAUNCH =
-  'f=$(ls /root/.orca-remote/orcad-*/.orcad-pid) && pid=$(cat "$f") && echo "$pid" > /tmp/orcad-old-pid && dirname "$f" > /tmp/orcad-dir && ' +
+  'f=$(ls /root/.tarn-remote/orcad-*/.orcad-pid) && pid=$(cat "$f") && echo "$pid" > /tmp/orcad-old-pid && dirname "$f" > /tmp/orcad-dir && ' +
   "tr '\\0' '\\n' < /proc/$pid/cmdline > /tmp/orcad-cmd && tr '\\0' '\\n' < /proc/$pid/environ > /tmp/orcad-env"
 const RELAUNCH =
   'd=$(cat /tmp/orcad-dir) && cd "$d" && : > .orcad-readiness && ' +

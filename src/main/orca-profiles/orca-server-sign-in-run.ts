@@ -74,13 +74,13 @@ export async function runServerSignIn(
   const config = configState.config
   const storage = readOrcaAccountStorage()
   if (storage.kind === 'refused') {
-    throw new Error(`Orca can't save your sign-in on this server: ${storage.reason}`)
+    throw new Error(`Tarn can't save your sign-in on this server: ${storage.reason}`)
   }
   assertMayStart(deps, intentOf(provider))
   const clientId = deps.env?.ORCA_CLOUD_SERVER_CLIENT_ID?.trim() || DEFAULT_SERVER_CLIENT_ID
   const probe = deps.probe ?? probeOrcaServerSignIn
   if (!(await probe(config, clientId))) {
-    throw new Error("Orca Cloud doesn't support server sign-in yet.")
+    throw new Error("Tarn Cloud doesn't support server sign-in yet.")
   }
   const pkce = createOrcaCloudPkceSecrets()
   const authorizeOrigin = new URL(config.authorizeEndpoint).origin
@@ -157,7 +157,7 @@ async function awaitApproval(
   )
   // Only show a link on the Orca Cloud this host signs in to.
   if (!isOnOrigin(request.verificationUrl, new URL(config.authorizeEndpoint).origin)) {
-    throw new Error('Orca Cloud sent a sign-in link for another site. Start again.')
+    throw new Error('Tarn Cloud sent a sign-in link for another site. Start again.')
   }
   channel.onPrompt({
     kind: 'approve-in-browser',
@@ -227,7 +227,7 @@ function isOnOrigin(url: string, origin: string): boolean {
 function describeExchangeFailure(error: string): string {
   // The cloud spends the code on first use and expires it after five minutes.
   return /^orca_cloud_request_failed_4\d\d$/.test(error)
-    ? "Orca Cloud didn't accept that code. It may have expired or already been used. Start again."
+    ? "Tarn Cloud didn't accept that code. It may have expired or already been used. Start again."
     : error
 }
 

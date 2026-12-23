@@ -80,7 +80,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
 
   it('recovers a scrubbed token from a literal percent path by port', async () => {
     const appData = join(root, 'AppData %ORCA_TEST_PATH%')
-    const endpointDir = join(appData, 'orca-dev-wt', 'profile %ORCA_TEST_PATH%', 'agent-hooks')
+    const endpointDir = join(appData, 'tarn-dev-wt', 'profile %ORCA_TEST_PATH%', 'agent-hooks')
     expect(
       writeEndpointFile(endpointDir, join(endpointDir, 'endpoint.cmd'), {
         port,
@@ -104,7 +104,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
 
   it('silently skips a disappearing endpoint and delivers once with the later token', async () => {
     const appData = join(root, 'AppData')
-    const staleDir = join(appData, 'orca-dev', 'agent-hooks')
+    const staleDir = join(appData, 'tarn-dev', 'agent-hooks')
     const stalePath = join(staleDir, 'endpoint.cmd')
     const liveDir = join(appData, 'orca', 'agent-hooks')
     const fields = { port, env: 'fixture', version: '1' }
@@ -142,7 +142,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
   })
 
   // Why (#62176): curl has no implicit loopback exemption, so HTTP_PROXY would send the post and the hook token to the proxy.
-  it('posts straight to Orca when HTTP_PROXY is set', async () => {
+  it('posts straight to Tarn when HTTP_PROXY is set', async () => {
     const proxied: string[] = []
     const proxy = createServer((request, response) => {
       proxied.push(`${request.method} ${request.url}`)

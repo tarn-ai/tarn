@@ -28,24 +28,24 @@ const LEGS = [
     file: 'Orca-1.0.0-arm64-mac.zip',
     yml: 'latest-mac.yml'
   },
-  { platform: Platform.WINDOWS, arch: Arch.x64, file: 'orca-windows-setup.exe', yml: 'latest.yml' },
+  { platform: Platform.WINDOWS, arch: Arch.x64, file: 'tarn-windows-setup.exe', yml: 'latest.yml' },
   {
     platform: Platform.WINDOWS,
     arch: Arch.arm64,
-    file: 'orca-windows-setup-arm64.exe',
+    file: 'tarn-windows-setup-arm64.exe',
     yml: 'latest-arm64.yml',
     channel: 'latest-arm64'
   },
   {
     platform: Platform.LINUX,
     arch: Arch.x64,
-    file: 'orca-linux.AppImage',
+    file: 'tarn-linux.AppImage',
     yml: 'latest-linux.yml'
   },
   {
     platform: Platform.LINUX,
     arch: Arch.arm64,
-    file: 'orca-linux-arm64.AppImage',
+    file: 'tarn-linux-arm64.AppImage',
     yml: 'latest-linux-arm64.yml'
   }
 ]

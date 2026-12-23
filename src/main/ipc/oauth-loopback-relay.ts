@@ -109,13 +109,13 @@ const outcomeHtml = ({ ok, heading, line }: OauthLoopbackOutcome): string =>
     ok,
     heading: heading ?? (ok ? 'Signed in' : 'Couldn’t sign in'),
     line:
-      line ?? (ok ? 'You can close this tab and return to Orca.' : 'Return to Orca and try again.')
+      line ?? (ok ? 'You can close this tab and return to Tarn.' : 'Return to Tarn and try again.')
   })
 
 const HOLD_PENDING_HTML = orcaCallbackOutcome({
   ok: null,
-  heading: 'Finishing in Orca',
-  line: 'Return to Orca to check whether sign-in completed.'
+  heading: 'Finishing in Tarn',
+  line: 'Return to Tarn to check whether sign-in completed.'
 })
 
 export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
@@ -206,7 +206,7 @@ export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
       read: (url) =>
         isValidCallbackQuery(url.searchParams, entry.armed, entry.expectedState)
           ? { kind: 'accept', value: { query: url.search.slice(1), rawSearch: url.search } }
-          : { kind: 'stray', message: 'Nothing to finish here. Return to Orca.' },
+          : { kind: 'stray', message: 'Nothing to finish here. Return to Tarn.' },
       onListening: (port) => {
         boundPort = port
         opened.resolve(port)

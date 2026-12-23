@@ -65,17 +65,17 @@ export function PageRouteUnavailableScreen({
         // The app's route with no screen on either side: the phone or the computer may be behind.
         <MobileStateView
           icon={CircleAlert}
-          title={t('webShell.pageRouteUnavailable.updateTitle', 'Update Orca')}
+          title={t('webShell.pageRouteUnavailable.updateTitle', 'Update Tarn')}
           message={
             host
               ? t(
                   'webShell.pageRouteUnavailable.updateMessage',
-                  'This screen needs a newer Orca on your phone or on {{host}}.',
+                  'This screen needs a newer Tarn on your phone or on {{host}}.',
                   { host }
                 )
               : t(
                   'webShell.pageRouteUnavailable.updateMessageNoHost',
-                  'This screen needs a newer Orca.'
+                  'This screen needs a newer Tarn.'
                 )
           }
           action={{ label: update.label, onPress: () => openExternalLink(update.url) }}

@@ -1,7 +1,7 @@
 // Which paired computers are taking asks from this Orca's agents right now. A computer listens from
 // its first pull in a session until a pull's caller goes away or it leaves; an answered pull keeps it,
 // since it pulls again at once, and a server restart starts with none. A computer seen within the last
-// minute is live: both `orca bot list` and `send --on-client` use the same live-listener rule, so one
+// minute is live: both `tarn bot list` and `send --on-client` use the same live-listener rule, so one
 // that crashed or lost its network between pulls stops showing, never hides or blocks a live one, and
 // fails fast as offline before anything is queued.
 import type { z } from 'zod'
@@ -47,7 +47,7 @@ export type ClientAskPull = {
 // state a newer one installed.
 let lastPullId = 0
 
-/** How recently a computer must have pulled for `orca bot list` to show it: over twice the longest
+/** How recently a computer must have pulled for `tarn bot list` to show it: over twice the longest
  *  pull's wait, so one pulling steadily is never missed between pulls. */
 export const CLIENT_ROSTER_LIVE_MS = 60_000
 
@@ -232,7 +232,7 @@ function resolveLiveClients(
 // claims is never printed where a server's agent reads it as text or a command.
 const PLAIN_ID = /^[\w-]{1,100}$/
 
-/** Every live computer reachable by the asking agent, as `orca bot list` names it: by its
+/** Every live computer reachable by the asking agent, as `tarn bot list` names it: by its
  *  installation id (`--on-client`), with the agents there it lets this Orca ask without a card.
  *  Uses the exact same resolution rule as `requireListeningClient` so listed entries and sends agree. */
 export function connectedClientRosters(

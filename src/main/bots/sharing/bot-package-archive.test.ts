@@ -80,7 +80,7 @@ async function writeHome(home: string): Promise<void> {
     ['memory/area-owners.md', 'Web: Dara\n'],
     ['memory/imported-hermes.md', 'From Hermes\n'],
     [
-      '.orca/bot-tools.json',
+      '.tarn/bot-tools.json',
       JSON.stringify({
         servers: [
           {
@@ -396,13 +396,13 @@ describe('what a bot export may read', () => {
       )
       const linkedFile = join(root, 'home-a')
       await writeHome(linkedFile)
-      await rm(join(linkedFile, '.orca', 'bot-tools.json'))
-      await symlink(join(outside, 'bot-tools.json'), join(linkedFile, '.orca', 'bot-tools.json'))
+      await rm(join(linkedFile, '.tarn', 'bot-tools.json'))
+      await symlink(join(outside, 'bot-tools.json'), join(linkedFile, '.tarn', 'bot-tools.json'))
       const shareable = await readBotShareable({ bot, home: linkedFile, automations: [] })
       expect(shareable.tools).toEqual([])
       expect(shareable.leftOut).toContainEqual({
         kind: 'tool',
-        name: '.orca/bot-tools.json',
+        name: '.tarn/bot-tools.json',
         why: 'linked'
       })
     }
@@ -417,13 +417,13 @@ describe('what a bot export may read', () => {
     )
     const linkedFolder = join(root, 'home-b')
     await writeHome(linkedFolder)
-    await rm(join(linkedFolder, '.orca'), { recursive: true })
-    await symlink(outside, join(linkedFolder, '.orca'), 'junction')
+    await rm(join(linkedFolder, '.tarn'), { recursive: true })
+    await symlink(outside, join(linkedFolder, '.tarn'), 'junction')
     const shareable = await readBotShareable({ bot, home: linkedFolder, automations: [] })
     expect(shareable.tools).toEqual([])
     expect(shareable.leftOut).toContainEqual({
       kind: 'tool',
-      name: '.orca/bot-tools.json',
+      name: '.tarn/bot-tools.json',
       why: 'linked'
     })
   })
@@ -704,7 +704,7 @@ describe('the transport manifest', () => {
 
   it('refuses a name or purpose the landing page could not show', () => {
     for (const [displayName, description] of [
-      [`Orca${String.fromCodePoint(0x202e)} help`, ''],
+      [`Tarn${String.fromCodePoint(0x202e)} help`, ''],
       [`Release${String.fromCodePoint(0x061c)} notes`, ''],
       ['Release notes', `Drafts${String.fromCodePoint(0x061c)} notes`],
       ['x'.repeat(81), ''],

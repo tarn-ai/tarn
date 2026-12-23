@@ -89,7 +89,7 @@ describe('orchestration.brief RPC and CLI command', () => {
       terminalOwnership: 'created'
     })
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'tarn',
       runsOnNativeWindows: true,
       runsInAntigravity: false
     })
@@ -129,7 +129,7 @@ describe('orchestration.brief RPC and CLI command', () => {
         coordinatorHandle: 'term_coord',
         workerHandle: 'term_worker',
         devMode: false,
-        cliCommand: 'orca',
+        cliCommand: 'tarn',
         runsOnNativeWindows: true,
         runsInAntigravity: false,
         baseDrift,
@@ -205,7 +205,7 @@ describe('orchestration.brief RPC and CLI command', () => {
       'orca_session_id:11111111-1111-4111-8111-111111111111'
     )
     if (!foreignSessionId) {
-      throw new Error('Expected valid Orca session address')
+      throw new Error('Expected valid Tarn session address')
     }
     await expect(
       callBrief(
@@ -279,7 +279,7 @@ describe('orchestration.brief RPC and CLI command', () => {
       'orca_session_id:33333333-3333-4333-8333-333333333333'
     )
     if (!coordSessionId || !workerSessionId) {
-      throw new Error('Expected valid Orca session addresses')
+      throw new Error('Expected valid Tarn session addresses')
     }
     const sessionRun = db.createRun({
       objective: 'Session brief access run',
@@ -371,7 +371,7 @@ describe('orchestration.brief RPC and CLI command', () => {
     })
     db.recordDispatchBriefContext(existingDispatch.id, { runsInAntigravity: true })
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'tarn',
       runsOnNativeWindows: true
     })
 

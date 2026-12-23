@@ -16,42 +16,44 @@ import {
   structuredWorkerSession
 } from '../../terminal-authority/structured-sessions/structured-worker-authority'
 
-export type OrchestrationCliCommand = 'orca' | 'orca-dev' | 'orca-ide'
+export type OrchestrationCliCommand = 'tarn' | 'tarn-dev'
 
-/** Dev builds run the CLI as `orca-dev`; a packaged app, or a process with no app, must not advertise it. */
+/** Dev builds run the CLI as `tarn-dev`; a packaged app, or a process with no app, must not advertise it. */
 export function runtimeOrchestrationCliCommand(): OrchestrationCliCommand | undefined {
-  return hasAppEnvironment() && !getAppEnvironment().isPackaged() ? 'orca-dev' : undefined
+  return hasAppEnvironment() && !getAppEnvironment().isPackaged() ? 'tarn-dev' : undefined
 }
 
 /** What a local, non-WSL terminal is told to run; a structured session is always one. */
 export function localOrchestrationCliCommand(): OrchestrationCliCommand {
-  return runtimeOrchestrationCliCommand() ?? 'orca'
+  return runtimeOrchestrationCliCommand() ?? 'tarn'
 }
 
-export function resolveTerminalOrchestrationCliCommand(args: {
+type TerminalLocation = {
   connectionId: string | null
   isWsl: boolean | null | undefined
   worktreeId: string
   /** Read only when nothing cheaper decides: it searches the project catalog. */
   getProjectRuntime?: () => ProjectExecutionRuntimeResolution | undefined
-  runtimeCliCommand?: OrchestrationCliCommand
-}): OrchestrationCliCommand {
-  if (args.connectionId) {
-    return 'orca'
-  }
-  if (args.runtimeCliCommand) {
-    return args.runtimeCliCommand
-  }
+}
+
+function terminalRunsInWsl(args: TerminalLocation): boolean {
   if (args.isWsl !== null && args.isWsl !== undefined) {
-    return args.isWsl ? 'orca-ide' : 'orca'
+    return args.isWsl
   }
   const projectRuntime = args.getProjectRuntime?.()
   if (projectRuntime?.status === 'resolved' && projectRuntime.runtime.kind === 'wsl') {
-    return 'orca-ide'
+    return true
   }
-
   const worktreePath = splitWorktreeIdForFilesystem(args.worktreeId)?.worktreePath
-  return worktreePath && isWslUncPath(worktreePath) ? 'orca-ide' : 'orca'
+  return Boolean(worktreePath && isWslUncPath(worktreePath))
+}
+
+/** An SSH host's server publishes `tarn`, even for a dev desktop. */
+export function resolveTerminalOrchestrationCliCommand(args: {
+  connectionId: string | null
+  runtimeCliCommand?: OrchestrationCliCommand
+}): OrchestrationCliCommand {
+  return args.connectionId ? 'tarn' : (args.runtimeCliCommand ?? 'tarn')
 }
 
 export type OrchestrationCliTarget = {
@@ -101,7 +103,7 @@ export async function resolveDeliveryDispatchCliTarget(
 }
 
 const UNRESOLVED_TERMINAL_CLI_TARGET: OrchestrationCliTarget = {
-  cliCommand: 'orca',
+  cliCommand: 'tarn',
   runsOnNativeWindows: false
 }
 
@@ -171,19 +173,15 @@ export function resolveRuntimeTerminalOrchestrationCliTarget(
     getProjectRuntime: () => source.getProjectRuntime(pty)
   }
   const cliCommand = resolveTerminalOrchestrationCliCommand({
-    ...terminal,
+    connectionId: pty.connectionId,
     runtimeCliCommand: runtimeOrchestrationCliCommand()
   })
   const terminalAgent = pty.foregroundAgent ?? pty.launchAgent ?? pty.launchCommandAgent
   return {
     cliCommand,
-    // Native means this host, not SSH or WSL; dev builds name every pane orca-dev, so WSL is resolved without it.
+    // Native means this host, not SSH or WSL.
     runsOnNativeWindows:
-      process.platform === 'win32' &&
-      !pty.connectionId &&
-      (cliCommand === 'orca-dev'
-        ? resolveTerminalOrchestrationCliCommand(terminal)
-        : cliCommand) === 'orca',
+      process.platform === 'win32' && !pty.connectionId && !terminalRunsInWsl(terminal),
     ...(terminalAgent
       ? { agent: terminalAgent, runsInAntigravity: terminalAgent === 'antigravity' }
       : {})

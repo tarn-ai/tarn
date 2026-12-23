@@ -64,7 +64,6 @@ export function resolveBareAgentLaunchCommand(args: {
     disabledTuiAgents?: Iterable<unknown> | null
   }
   platform: NodeJS.Platform
-  isRemote: boolean
 }): TuiAgent | null {
   const command = args.command ? normalizeAgentLaunchCommandForMatch(args.command) : ''
   if (!command) {
@@ -77,9 +76,7 @@ export function resolveBareAgentLaunchCommand(args: {
       continue
     }
     const override = cmdOverrides[agent]?.trim()
-    const defaultLaunchCommand = getTuiAgentLaunchCommand(TUI_AGENT_CONFIG[agent], args.platform, {
-      isRemote: args.isRemote
-    })
+    const defaultLaunchCommand = getTuiAgentLaunchCommand(TUI_AGENT_CONFIG[agent], args.platform)
     const launchCommands = override ? [defaultLaunchCommand, override] : [defaultLaunchCommand]
     if (
       launchCommands.some((candidate) => command === normalizeAgentLaunchCommandForMatch(candidate))

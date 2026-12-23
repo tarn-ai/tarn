@@ -42,10 +42,10 @@ function ok(args) {
   const r = cli(args)
   const parsed = parseJsonLine(r)
   if (!parsed) {
-    throw new Error(`orca ${args.join(' ')} produced no JSON:\n${r.stdout}\n${r.stderr}`)
+    throw new Error(`tarn ${args.join(' ')} produced no JSON:\n${r.stdout}\n${r.stderr}`)
   }
   if (parsed.ok === false) {
-    throw new Error(`orca ${args.join(' ')} failed: ${parsed.error?.code} ${parsed.error?.message}`)
+    throw new Error(`tarn ${args.join(' ')} failed: ${parsed.error?.code} ${parsed.error?.message}`)
   }
   return parsed.result
 }
@@ -235,7 +235,7 @@ async function main() {
     out(`worktree: ${wt1.path}`)
     const before = evidence(wt1.repoPath, wt1.path)
 
-    out('\n$ orca worktree rm --worktree <id> --run-hooks     (human output)')
+    out('\n$ tarn worktree rm --worktree <id> --run-hooks     (human output)')
     const human = cli(['worktree', 'rm', '--worktree', wt1.id, '--run-hooks'], { json: false })
     out(`  exit code: ${human.status}`)
     out('  --- stdout ---')
@@ -256,7 +256,7 @@ async function main() {
     )
 
     out(
-      '\n$ orca worktree rm --worktree <id> --force --run-hooks --json   (--force must NOT waive)'
+      '\n$ tarn worktree rm --worktree <id> --force --run-hooks --json   (--force must NOT waive)'
     )
     const forced = cli(['worktree', 'rm', '--worktree', wt1.id, '--force', '--run-hooks'])
     const forcedJson = parseJsonLine(forced)
@@ -296,7 +296,7 @@ async function main() {
       before.dirExists === after1.dirExists && before.registered === after1.registered
     )
     const shown = ok(['worktree', 'show', '--worktree', wt1.id]).worktree
-    check('Orca still resolves the worktree', shown?.id === wt1.id)
+    check('Tarn still resolves the worktree', shown?.id === wt1.id)
     check(
       'the hook really ran (twice: plain + --force)',
       hookRuns().length >= 2,
@@ -451,7 +451,7 @@ async function main() {
     ]).worktree
     out(`folder workspace: ${folderChild.id}`)
     const runsBeforeFolder = hookRuns().length
-    out(`\n$ orca worktree rm --worktree <folder workspace> --force --run-hooks`)
+    out(`\n$ tarn worktree rm --worktree <folder workspace> --force --run-hooks`)
     const folderRm = cli(['worktree', 'rm', '--worktree', folderChild.id, '--force', '--run-hooks'])
     const folderJson = parseJsonLine(folderRm)
     out(`  exit code: ${folderRm.status}`)

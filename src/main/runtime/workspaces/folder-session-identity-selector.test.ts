@@ -1,4 +1,4 @@
-// `orca reference add` writes through the identity `reference.list` reports (#53244).
+// `tarn reference add` writes through the identity `reference.list` reports (#53244).
 import { expect, it } from 'vitest'
 import { partialRuntimeStore } from '../construction/test-context/runtime-store-partial-fixture'
 import { OrcaRuntimeService } from '../orca-runtime'

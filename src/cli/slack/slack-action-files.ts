@@ -148,7 +148,7 @@ async function downloadRefusal(response: Response, name: string): Promise<Runtim
   return response.status === 401 || response.status === 403
     ? new RuntimeClientError(
         'download_expired',
-        `The link to ${name} expired; run the same \`orca slack read --download\` again.`
+        `The link to ${name} expired; run the same \`tarn slack read --download\` again.`
       )
     : new RuntimeClientError(
         'unavailable',
@@ -170,7 +170,7 @@ export async function saveDownload(
   if (file.data === undefined && !link) {
     throw new RuntimeClientError(
       'cloud_lacks_direct_files',
-      "Orca Cloud didn't send a link to the file; update Orca and try again."
+      "Tarn Cloud didn't send a link to the file; update Tarn and try again."
     )
   }
   const { path, handle } = await openDownload(cwd, out, file)
@@ -212,7 +212,7 @@ async function streamDownload(
       }
       throw new RuntimeClientError(
         'unavailable',
-        "Orca Cloud didn't answer; nothing was saved. Try again in a moment."
+        "Tarn Cloud didn't answer; nothing was saved. Try again in a moment."
       )
     }
     if (!response.ok || !response.body) {

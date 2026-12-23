@@ -1,5 +1,5 @@
 /**
- * A switch-on desktop paired to a switch-on `orca serve` sends its tab moves on a server workspace
+ * A switch-on desktop paired to a switch-on `tarn serve` sends its tab moves on a server workspace
  * to the server's main (H5c-1): a tab drag and a move into a new split change the server's own
  * layout, and the desktop draws the result from the server's frames, never the session.tabs mirror.
  *

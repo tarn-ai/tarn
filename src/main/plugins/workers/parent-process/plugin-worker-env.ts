@@ -34,10 +34,10 @@ const WORKER_ENV_ALLOWLIST = [
   'PATHEXT',
   'PROCESSOR_ARCHITECTURE',
   'NUMBER_OF_PROCESSORS',
-  // Windows profile folders (paths, not credentials): the `orca` CLI finds the running app under %APPDATA%.
+  // Windows profile folders (paths, not credentials): the `tarn` CLI finds the running app under %APPDATA%.
   'APPDATA',
   'LOCALAPPDATA',
-  // The profile Orca runs from (a path, not a credential), so a worker's `orca` CLI reaches this app.
+  // The profile Orca runs from (a path, not a credential), so a worker's `tarn` CLI reaches this app.
   'ORCA_USER_DATA_PATH',
   // The user's TLS trust settings (paths and a flag, not credentials), so corporate CAs verify
   // for Node and for the git, curl and Python requests children a worker runs.

@@ -77,7 +77,7 @@ export async function readBaseTarballManifest(
   try {
     const [raw] = await Promise.all([
       readFile(join(appRoot, 'VERSION'), 'utf8'),
-      stat(join(appRoot, 'bin', 'orca-ide'))
+      stat(join(appRoot, 'bin', 'tarn'))
     ])
     return parseOrcadServerTarballManifest(raw)
   } catch {

@@ -248,7 +248,7 @@ for (const [crateName, binName, required] of [
   verifyNativeBinaryFormat(dest, targetPlatform, targetArch, formatOptions)
 }
 
-// 3. Build child worker scripts flat beside `orcad` and the bundled `orca` CLI entry.
+// 3. Build child worker scripts flat beside `orcad` and the bundled `tarn` CLI entry.
 await Promise.all([
   ...Object.values(ORCAD_CHILD_ENTRY_POINTS).map((entry) =>
     build({
@@ -281,7 +281,7 @@ writeFileSync(
 )
 writeFileSync(join(outDir, ORCAD_SERVER_TARGET_FILENAME), `${serverTarget}\n`)
 
-// 3b. On Windows targets, stage N-API addons, `bin/orca.exe`, and bundled ConPTY (`bin/conpty/{conpty.dll,OpenConsole.exe}`).
+// 3b. On Windows targets, stage N-API addons, `bin/tarn.exe`, and bundled ConPTY (`bin/conpty/{conpty.dll,OpenConsole.exe}`).
 if (isWindowsTarget) {
   stageOrcadWindowsProcessTree(ROOT, outDir, buildTargetKey)
   stageOrcadWindowsSecurity(ROOT, outDir, buildTargetKey)

@@ -14,7 +14,7 @@ import {
 import { dirname, extname, join, resolve } from 'node:path'
 
 const UNINSTALLER_REL_PATH = 'uninstaller/orca-uninstaller.exe'
-const ALWAYS_STAGE_PER_ARCH = new Set(['Orca.exe', UNINSTALLER_REL_PATH])
+const ALWAYS_STAGE_PER_ARCH = new Set(['Tarn.exe', UNINSTALLER_REL_PATH])
 const PE32_MAGIC = 0x10b
 const PE32PLUS_MAGIC = 0x20b
 
@@ -168,8 +168,8 @@ export function combineInnerSigningBatch({
     }
 
     const listedRelPaths = readSigningList(listPath).map(toPosixPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      throw new Error(`Missing Orca.exe in ${arch} inner signing list`)
+    if (!listedRelPaths.includes('Tarn.exe')) {
+      throw new Error(`Missing Tarn.exe in ${arch} inner signing list`)
     }
     const allRelPaths = [...listedRelPaths, UNINSTALLER_REL_PATH]
     const archEntries = {}
