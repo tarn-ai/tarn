@@ -1,6 +1,5 @@
 export const APP_ICON_OPTIONS = [
   { id: 'classic', label: 'Classic Tarn' },
-  { id: 'watercolor', label: 'Watercolor Tarn' },
   { id: 'blue', label: 'Blue Tarn' }
 ] as const
 
